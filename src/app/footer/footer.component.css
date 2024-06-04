@@ -4,7 +4,7 @@
     padding: 40px 0;
     font-family: Arial, sans-serif;
     border-top:2px solid gray;
-    margin-top: 30px;
+    /* margin-top: 10px; */
   }
   
   .site-footer .container {
@@ -39,7 +39,7 @@
     margin: 0;
     padding: 0;
     list-style: none;
-    line-height: 1.6;
+    line-height: 1.4;
   }
   
   .footer-col ul li {
@@ -53,7 +53,8 @@
   }
   
   .footer-col ul li a:hover {
-    color: #f39c12;
+    /* color: #f39c12; */
+    color: #1e7e34;
   }
   
   .footer-col .social-links {
@@ -74,14 +75,17 @@
   
   .footer-bottom {
     /* border-top: 1px solid #4a4a4a; */
-    padding-top: 20px;
-    margin-top: 20px;
+    /* padding-top: 10px; */
+    /* margin-top: 10px; */
     text-align: center;
     width: 100%;
+   
   }
   
   .footer-bottom p {
     margin: 0;
     font-size: 0.9em;
+    text-align: center;
+    align-items: center;
   }
   
