@@ -29,6 +29,14 @@ body {
   transform: translateX(100%);
   transition: transform 1s ease-out;
 }
+.erp-writeup-right h2{
+  margin-top: 60px;
+  text-align: center;
+}
+.erp-writeup-right p{
+  text-align: justify;
+  font-size: 18px;
+}
 
 .slide-in-left {
   transform: translateX(0);
