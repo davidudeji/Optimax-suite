@@ -1,0 +1,35 @@
+body{
+  font-family:'Inter', sans-serif; 
+ }
+.container{
+    width: 80%;
+    margin: 0 auto;
+}
+.container h3{
+    text-align: center;
+}
+.marquee {
+    display: flex;
+    overflow: hidden;
+    white-space: nowrap;
+    width: 80%;
+    box-sizing: border-box;
+    margin: 0 auto;
+  }
+  
+  .marquee-content {
+    display: inline-block;
+    padding: 0 10px;
+    animation: marquee 8s linear infinite;
+  }
+  
+  .logo {
+    width: 120px; 
+    height: auto;
+  }
+  
+  @keyframes marquee {
+    0% { transform: translateX(100%); }
+    100% { transform: translateX(-100%); }
+  }
+  

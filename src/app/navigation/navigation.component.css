@@ -1,0 +1,134 @@
+body {
+  font-family: 'Inter', sans-serif;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-align: center;
+  padding: 0.5rem;
+  background-color: #224957;
+  color: #ffffff;
+  box-sizing: border-box;
+  height: 50px;
+}
+
+.navbar-left{
+  align-items: center;
+  text-align: center;
+}
+.navbar-left .logo {
+  height: 80px;
+  text-align: center;
+  align-items: center;
+  margin-top: 20px;
+}
+
+.navbar-middle {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.nav-item {
+  margin: 0 1rem;
+}
+
+.nav-item a {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 1rem;
+  transition: color 0.3s ease;
+}
+
+.nav-item a:hover {
+  color: #28a745;
+}
+
+.navbar-right button,
+.mobile-menu button {
+  padding: 0.5rem 1rem;
+  font-size: 1rem;
+  border: none;
+  background-color: #28a745;
+  color: white;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.navbar-right button:hover,
+.mobile-menu button:hover {
+  background-color: #67c97c;
+}
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+}
+
+.hamburger .bar {
+  width: 25px;
+  height: 3px;
+  background-color: white;
+  margin: 3px 0;
+}
+
+.hamburger .cancel {
+  font-size: 25px;
+  color: white;
+}
+
+.mobile-menu {
+  display: none;
+  flex-direction: column;
+  /* align-items: center; */
+  background-color: rgba(0, 0, 0, 0.6); 
+  /* background-color: #224957; */
+  padding: 1rem;
+  position: absolute;
+  top: 70px;
+  left: 0;
+  width: 100%;
+  box-sizing: border-box;
+  z-index: 1000;
+  padding-left: 10px;
+}
+
+.mobile-menu .nav-links {
+  flex-direction: column;
+}
+
+.mobile-menu .nav-item {
+  margin: 1rem 0;
+}
+
+/* Media Queries for responsiveness */
+@media (max-width: 768px) {
+  .navbar-middle,
+  .navbar-right {
+    display: none;
+  }
+  
+  .hamburger {
+    display: flex;
+  }
+}
+
+@media (max-width: 768px) {
+  .mobile-menu {
+    display: none;
+  }
+
+  .mobile-menu.active {
+    display: flex;
+  }
+}
