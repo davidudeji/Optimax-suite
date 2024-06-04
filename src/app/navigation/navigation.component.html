@@ -1,0 +1,38 @@
+<nav class="navbar">
+  <div class="navbar-left">
+    <img src="/assets/images/logo.png" alt="Logo" class="logo">
+  </div>
+  <div class="navbar-middle">
+    <ul class="nav-links">
+      <li class="nav-item"><a routerLink="/dashboard">Dashboard</a></li>
+      <li class="nav-item"><a routerLink="/inventory">Inventory</a></li>
+      <li class="nav-item"><a routerLink="/sales">Sales</a></li>
+      <li class="nav-item"><a routerLink="/accounting">Accounting</a></li>
+      <li class="nav-item"><a routerLink="/hr">HR</a></li>
+      <li class="nav-item"><a routerLink="/reports">Reports</a></li>
+      <li class="nav-item"><a routerLink="/settings">Settings</a></li>
+    </ul>
+  </div>
+  <div class="navbar-right">
+    <button>Contact Us</button>
+  </div>
+  <div class="hamburger" (click)="toggleMobileMenu()">
+    <div class="bar" *ngIf="!mobileMenuActive"></div>
+    <div class="bar" *ngIf="!mobileMenuActive"></div>
+    <div class="bar" *ngIf="!mobileMenuActive"></div>
+    <div class="cancel" *ngIf="mobileMenuActive">&#10005;</div>
+  </div>
+</nav>
+
+<div class="mobile-menu" [ngClass]="{'active': mobileMenuActive}">
+  <ul class="nav-links">
+    <li class="nav-item"><a routerLink="/dashboard" (click)="toggleMobileMenu()">Dashboard</a></li>
+    <li class="nav-item"><a routerLink="/inventory" (click)="toggleMobileMenu()">Inventory</a></li>
+    <li class="nav-item"><a routerLink="/sales" (click)="toggleMobileMenu()">Sales</a></li>
+    <li class="nav-item"><a routerLink="/accounting" (click)="toggleMobileMenu()">Accounting</a></li>
+    <li class="nav-item"><a routerLink="/hr" (click)="toggleMobileMenu()">HR</a></li>
+    <li class="nav-item"><a routerLink="/reports" (click)="toggleMobileMenu()">Reports</a></li>
+    <li class="nav-item"><a routerLink="/settings" (click)="toggleMobileMenu()">Settings</a></li>
+  </ul>
+  <button (click)="toggleMobileMenu()">Contact Us</button>
+</div>
