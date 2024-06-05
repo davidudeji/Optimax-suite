@@ -14,6 +14,8 @@ import { FirstBannerComponent } from './first-banner/first-banner.component';
 import { AngularAnimateComponent } from './angular-animate/angular-animate.component';
 import { AnimateFeatureComponent } from './animate-feature/animate-feature.component';
 import { SecondBannerComponent } from './second-banner/second-banner.component';
+import { ERPModuleSelectionComponent } from './erpmodule-selection/erpmodule-selection.component';
+import { ERPServiceComponent } from './erp-service/erp-service.component';
 
 @NgModule({
   declarations: [
@@ -28,7 +30,9 @@ import { SecondBannerComponent } from './second-banner/second-banner.component';
     FirstBannerComponent,
     AngularAnimateComponent,
     AnimateFeatureComponent,
-    SecondBannerComponent
+    SecondBannerComponent,
+    ERPModuleSelectionComponent,
+    ERPServiceComponent,
   ],
   imports: [
     BrowserModule,

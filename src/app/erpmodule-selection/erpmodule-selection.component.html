@@ -1,0 +1,15 @@
+<div class="erp-module-container">
+    <h2>Select ERP Module</h2>
+    <div class="erp-modules">
+      <div class="erp-module" *ngFor="let module of modules" (click)="selectModule(module)" #erpModule>
+        <div class="module-image-container">
+          <img [src]="module.image" alt="{{ module.name }}" class="module-image">
+        </div>
+        <div class="module-content">
+          <div class="module-name">{{ module.name }}</div>
+          <p class="module-description">{{ module.description }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  

@@ -14,7 +14,11 @@
     </ul>
   </div>
   <div class="navbar-right">
-    <button>Contact Us</button>
+    <!-- <button>Contact Us</button> -->
+    <div class="container">
+      <button class="btn signup"><a class="btn signup" href="https://app.optimaxsuites.com/register">Sign Up</a></button>
+      <button class="btn signin"><a class="btn signin" href="https://app.optimaxsuites.com/">Login</a></button>
+  </div>
   </div>
   <div class="hamburger" (click)="toggleMobileMenu()">
     <div class="bar" *ngIf="!mobileMenuActive"></div>
@@ -34,5 +38,7 @@
     <li class="nav-item"><a routerLink="/reports" (click)="toggleMobileMenu()">Reports</a></li>
     <li class="nav-item"><a routerLink="/settings" (click)="toggleMobileMenu()">Settings</a></li>
   </ul>
-  <button (click)="toggleMobileMenu()">Contact Us</button>
+  <!-- <button (click)="toggleMobileMenu()">Contact Us</button> -->
+  <button (click)="toggleMobileMenu()">Sign Up</button>
+  <button (click)="toggleMobileMenu()">Login</button>
 </div>

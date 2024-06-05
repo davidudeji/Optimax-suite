@@ -12,7 +12,7 @@ body {
   /* background-color: #224957; */
   color: #28a745;
   box-sizing: border-box;
-  height: 50px;
+  height: 50px;  
 }
 
 .navbar-left{
@@ -57,12 +57,12 @@ body {
   color: #28a745;
 }
 
-.navbar-right button,
+/* .navbar-right button,
 .mobile-menu button {
   padding: 0.5rem 1rem;
   font-size: 1rem;
   border: none;
-  /* background-color: #224957; */
+  background-color: #224957;
   background-color: #28a745;
   color: white;
   cursor: pointer;
@@ -72,6 +72,51 @@ body {
 .navbar-right button:hover,
 .mobile-menu button:hover {
   background-color: #67c97c;
+} */
+
+.container {
+  display: flex;
+  gap: 20px;
+}
+
+.btn {
+  padding: 0.5rem 1rem;
+  font-size: 1rem;
+  border: none;
+  /* background-color: #224957; */
+  background-color: #28a745;
+  color: white;
+  /* padding: 15px 30px;
+  font-size: 16px;
+  font-weight: bold;
+  border: none;
+  border-radius: 5px; */
+  cursor: pointer;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.btn.signup {
+  /* background-color: #28a745; */
+  background-color: #28a745;
+  color: white;
+  text-decoration: none;
+}
+
+.btn.signin {
+  /* background-color: #007bff; */
+  background-color: #28a745;
+  color: white;
+   text-decoration: none;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  /* box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); */
+}
+
+.btn:active {
+  transform: translateY(1px);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
 }
 
 .hamburger {
