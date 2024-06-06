@@ -11,15 +11,19 @@ body {
   border-radius: 10px;
   /* box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); */
   /* max-width: 800px; */
-  width: 95%;
+  width: 100%;
   margin: 0 auto;
 }
 
 .erp-module-container h2 {
-  margin-bottom: 20px;
+  margin-bottom: 40px;
   font-size: 24px;
   color: #333;
   text-align:justify;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+  border-bottom: 2px solid #ccc;
+  padding-bottom: 5px;
+  transition: color 0.3s ease;
 }
 
 .module-name{
@@ -27,6 +31,8 @@ body {
 }
 .module-description{
   text-align:justify;
+  font-size: 1em;
+  font-weight: 500;
 }
 .erp-modules {
   display: flex;
