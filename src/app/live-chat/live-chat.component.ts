@@ -7,9 +7,4 @@ import { Component } from '@angular/core';
 })
 export class LiveChatComponent {
 
-  isChatVisible = false;
-
-  toggleChat() {
-    this.isChatVisible = !this.isChatVisible;
-  }
 }
