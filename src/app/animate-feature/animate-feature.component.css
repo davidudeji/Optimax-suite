@@ -9,6 +9,11 @@
     margin-bottom: 40px;
     color: #333;
   }
+
+  .bold{
+    color: #2eb772;
+    font-style: italic;
+  }
   
   .feature-list {
     display: flex;
@@ -19,7 +24,7 @@
   }
   
   .feature-item {
-    background-color: #f7f7f7; /* Change background color for contrast */
+    background-color: #f7f7f7;
     border-radius: 10px;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
     padding: 20px;
@@ -29,7 +34,7 @@
     position: relative;
     opacity: 0;
     transform: translateY(-60px);
-    animation: fadeInUp 5s ease forwards; /* Slowed down the fadeInUp animation */
+    animation: fadeInUp 5s ease forwards;
   }
   
   @keyframes fadeInUp {
@@ -67,5 +72,11 @@
   .feature-item p {
     font-size: 1em;
     color: #666;
+  }
+
+  @media (max-width: 678px){
+    .feature-item{
+      width: 90%;
+    }
   }
   

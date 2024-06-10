@@ -35,7 +35,9 @@ body {
 }
 .erp-writeup-right p{
   text-align: justify;
-  font-size: 18px;
+  font-size: 17px;
+  color: #333;
+  font-weight: 500;
 }
 
 .slide-in-left {

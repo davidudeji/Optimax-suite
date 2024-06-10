@@ -7,6 +7,11 @@
     /* margin-top: 10px; */
   }
   
+   .bold{
+    color: #2eb772;
+    font-style: italic;
+  }
+
   .site-footer .container {
     display: flex;
     flex-direction: column;

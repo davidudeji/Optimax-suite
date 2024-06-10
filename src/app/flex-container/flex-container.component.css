@@ -99,5 +99,9 @@ body{
         height: auto;
         padding-top: 8px;
       }
+
+    .right-div h1{
+        text-align: start;
+    }
   }
   
