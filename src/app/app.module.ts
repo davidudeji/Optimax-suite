@@ -36,12 +36,10 @@ import { BannerComponent } from './banner/banner.component';
     ERPModuleSelectionComponent,
     ERPServiceComponent,
     TawkToComponent,
-    BannerComponent,
   ],
   imports: [
     BrowserModule,
-    AppRoutingModule,
-
+    AppRoutingModule
   ],
   providers: [],
   bootstrap: [AppComponent]

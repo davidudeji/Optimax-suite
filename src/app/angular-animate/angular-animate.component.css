@@ -6,15 +6,12 @@ body {
   justify-content: space-between;
   padding: 50px;
   position: relative;
-  text-align: justify;
 }
 
 .erp-image-left,
 .erp-writeup-right {
   width: 49%;
   overflow: hidden;
-  text-align: justify;
-  align-items: center;
 }
 
 .erp-image-left img {
@@ -33,7 +30,7 @@ body {
   transition: transform 1s ease-out;
 }
 .erp-writeup-right h2{
-  /* margin-top: 60px; */
+  margin-top: 60px;
   text-align: center;
 }
 .erp-writeup-right p{
