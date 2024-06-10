@@ -6,5 +6,9 @@ import { Component } from '@angular/core';
   styleUrl: './live-chat.component.css'
 })
 export class LiveChatComponent {
+isChatVisible: any;
+toggleChat() {
+throw new Error('Method not implemented.');
+}
 
 }
