@@ -19,6 +19,11 @@
 .live-chat-icon:hover {
   background-color: #224957;
 }
+/* button{
+  background-color: #224957;
+  color: white;
+  border: none;
+} */
 
 .chat-window {
   position: fixed;
@@ -71,4 +76,4 @@
 
 .chat-footer button:hover {
   background-color: #224957;
-}
+} 
