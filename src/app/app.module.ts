@@ -16,7 +16,6 @@ import { AnimateFeatureComponent } from './animate-feature/animate-feature.compo
 import { SecondBannerComponent } from './second-banner/second-banner.component';
 import { ERPModuleSelectionComponent } from './erpmodule-selection/erpmodule-selection.component';
 import { ERPServiceComponent } from './erp-service/erp-service.component';
-import { TawkToComponent } from './tawk-to/tawk-to.component';
 import { BannerComponent } from './banner/banner.component';
 
 @NgModule({
@@ -35,7 +34,7 @@ import { BannerComponent } from './banner/banner.component';
     SecondBannerComponent,
     ERPModuleSelectionComponent,
     ERPServiceComponent,
-    TawkToComponent,
+    BannerComponent,
   ],
   imports: [
     BrowserModule,
