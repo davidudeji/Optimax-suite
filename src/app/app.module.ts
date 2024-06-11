@@ -17,6 +17,7 @@ import { SecondBannerComponent } from './second-banner/second-banner.component';
 import { ERPModuleSelectionComponent } from './erpmodule-selection/erpmodule-selection.component';
 import { ERPServiceComponent } from './erp-service/erp-service.component';
 import { BannerComponent } from './banner/banner.component';
+import { QComponent } from './q/q.component';
 
 @NgModule({
   declarations: [
@@ -35,6 +36,7 @@ import { BannerComponent } from './banner/banner.component';
     ERPModuleSelectionComponent,
     ERPServiceComponent,
     BannerComponent,
+    QComponent,
   ],
   imports: [
     BrowserModule,

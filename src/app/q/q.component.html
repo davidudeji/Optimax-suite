@@ -1,0 +1,12 @@
+<div class="qa-container">
+    <div class="qa-item" *ngFor="let item of qaList">
+      <div class="question">
+        <p>{{ item.question }}</p>
+        <span (click)="toggleAnswer(item)" class="toggle-icon">{{ item.expanded ? '-' : '+' }}</span>
+      </div>
+      <div class="answer" [ngClass]="{ 'active': item.expanded }">
+        <p>{{ item.answer }}</p>
+      </div>
+    </div>
+  </div>
+  
