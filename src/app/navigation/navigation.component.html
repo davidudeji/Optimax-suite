@@ -4,19 +4,263 @@
   </div>
   <div class="navbar-middle">
     <ul class="nav-links">
-      <li class="nav-item"><a routerLink="/dashboard"> Features </a></li>
-      <li class="nav-item"><a routerLink="/inventory">Request a Demo </a></li>
-      <li class="nav-item"><a routerLink="/sales">Sales</a></li>
-      <li class="nav-item"><a routerLink="/sales">Pricing</a></li>
+      <li class="nav-item" (click)="toggleDropdown('features')">
+        <a routerLink="/inventory">Features</a>
+        <span class="dropdown-icon" [ngClass]="{'active': activeDropdown === 'features'}">&#9660;</span>
+        <ul class="dropdown-menu" [ngClass]="{'active': activeDropdown === 'features'}">
+          <li><a routerLink="/feature1">Feature 1</a>
+            <ul>
+              <li>come</li>
+              <li>come</li>
+              <li>come</li>
+              <li>come</li>
+            </ul>
+          </li>
+          <li><a routerLink="/feature2">Feature 2</a>
+            <ul>
+              <li>come</li>
+              <li>come</li>
+              <li>come</li>
+              <li>come</li>
+            </ul>
+          </li>
+          <li><a routerLink="/feature2">Feature 3</a>
+            <ul>
+              <li>come</li>
+              <li>come</li>
+              <li>come</li>
+              <li>come</li>
+            </ul>
+          </li>
+          <li><a routerLink="/feature2">Feature 4</a>
+            <ul>
+              <li>come</li>
+              <li>come</li>
+              <li>come</li>
+              <li>come</li>
+            </ul>
+          </li>
+          <li><a routerLink="/feature2">Feature 5</a>
+            <ul>
+              <li>come</li>
+              <li>come</li>
+              <li>come</li>
+              <li>come</li>
+            </ul>
+          </li>
+          <li><a routerLink="/feature2">Feature 6</a>
+            <ul>
+              <li>come</li>
+              <li>come</li>
+              <li>come</li>
+              <li>come</li>
+            </ul>
+          </li>
+          <li><a routerLink="/feature2">Feature 7</a>
+            <ul>
+              <li>come</li>
+              <li>come</li>
+              <li>come</li>
+              <li>come</li>
+            </ul>
+          </li>
+        </ul>
+      </li>
+      <li class="nav-item" (click)="toggleDropdown('demo')">
+        <a routerLink="/inventory">Request a Demo</a>
+        <!-- <span class="dropdown-icon" [ngClass]="{'active': activeDropdown === 'demo'}">&#9660;</span> -->
+        <ul class="dropdown-menu" [ngClass]="{'active': activeDropdown === 'demo'}">
+          <li><a routerLink="/demo1">Demo 1</a>
+            <ul>
+              <li>come</li>
+              <li>come</li>
+              <li>come</li>
+              <li>come</li>
+            </ul>
+          </li>
+          <li><a routerLink="/demo2">Demo 2</a>
+            <ul>
+              <li>come</li>
+              <li>come</li>
+              <li>come</li>
+              <li>come</li>
+            </ul>
+          </li>
+          <li><a routerLink="/demo2">Demo 2</a>
+            <ul>
+              <li>come</li>
+              <li>come</li>
+              <li>come</li>
+              <li>come</li>
+            </ul>
+          </li>
+          <li><a routerLink="/demo2">Demo 2</a>
+            <ul>
+              <li>come</li>
+              <li>come</li>
+              <li>come</li>
+              <li>come</li>
+            </ul>
+          </li>
+          <li><a routerLink="/demo2">Demo 2</a>
+            <ul>
+              <li>come</li>
+              <li>come</li>
+              <li>come</li>
+              <li>come</li>
+            </ul>
+          </li>
+          <li><a routerLink="/demo2">Demo 2</a>
+            <ul>
+              <li>come</li>
+              <li>come</li>
+              <li>come</li>
+              <li>come</li>
+            </ul>
+          </li>
+          <li><a routerLink="/demo2">Demo 2</a>
+            <ul>
+              <li>come</li>
+              <li>come</li>
+              <li>come</li>
+              <li>come</li>
+            </ul>
+          </li>
+        </ul>
+      </li>
+      <li class="nav-item" (click)="toggleDropdown('sales')">
+        <a routerLink="/sales">Sales</a>
+        <span class="dropdown-icon" [ngClass]="{'active': activeDropdown === 'sales'}">&#9660;</span>
+        <ul class="dropdown-menu" [ngClass]="{'active': activeDropdown === 'sales'}">
+          <li><a routerLink="/sales1">Sales 1</a>
+            <ul>
+              <li>come</li>
+              <li>come</li>
+              <li>come</li>
+              <li>come</li>
+            </ul>
+          </li>
+          <li><a routerLink="/sales1">Sales 1</a>
+            <ul>
+              <li>come</li>
+              <li>come</li>
+              <li>come</li>
+              <li>come</li>
+            </ul>
+          </li>
+          <li><a routerLink="/sales1">Sales 1</a>
+            <ul>
+              <li>come</li>
+              <li>come</li>
+              <li>come</li>
+              <li>come</li>
+            </ul>
+          </li>
+          <li><a routerLink="/sales1">Sales 1</a>
+            <ul>
+              <li>come</li>
+              <li>come</li>
+              <li>come</li>
+              <li>come</li>
+            </ul>
+          </li>
+          <li><a routerLink="/sales1">Sales 1</a>
+            <ul>
+              <li>come</li>
+              <li>come</li>
+              <li>come</li>
+              <li>come</li>
+            </ul>
+          </li>
+          <li><a routerLink="/sales1">Sales 1</a>
+            <ul>
+              <li>come</li>
+              <li>come</li>
+              <li>come</li>
+              <li>come</li>
+            </ul>
+          </li>
+          <li><a routerLink="/sales2">Sales 2</a>
+            <ul>
+              <li>come</li>
+              <li>come</li>
+              <li>come</li>
+              <li>come</li>
+            </ul>
+          </li>
+        </ul>
+      </li>
+      <li class="nav-item" (click)="toggleDropdown('pricing')">
+        <a routerLink="/pricing">Pricing</a>
+        <span class="dropdown-icon" [ngClass]="{'active': activeDropdown === 'pricing'}">&#9660;</span>
+        <ul class="dropdown-menu" [ngClass]="{'active': activeDropdown === 'pricing'}">
+          <li><a routerLink="/pricing1">Pricing 1</a>
+            <ul>
+              <li>come</li>
+              <li>come</li>
+              <li>come</li>
+              <li>come</li>
+            </ul>
+          </li>
+          <li><a routerLink="/pricing2">Pricing 2</a>
+            <ul>
+              <li>come</li>
+              <li>come</li>
+              <li>come</li>
+              <li>come</li>
+            </ul>
+          </li>
+          <li><a routerLink="/pricing2">Pricing 2</a>
+            <ul>
+              <li>come</li>
+              <li>come</li>
+              <li>come</li>
+              <li>come</li>
+            </ul>
+          </li>
+          <li><a routerLink="/pricing2">Pricing 2</a>
+            <ul>
+              <li>come</li>
+              <li>come</li>
+              <li>come</li>
+              <li>come</li>
+            </ul>
+          </li>
+          <li><a routerLink="/pricing2">Pricing 2</a>
+            <ul>
+              <li>come</li>
+              <li>come</li>
+              <li>come</li>
+              <li>come</li>
+            </ul>
+          </li>
+          <li><a routerLink="/pricing2">Pricing 2</a>
+            <ul>
+              <li>come</li>
+              <li>come</li>
+              <li>come</li>
+              <li>come</li>
+            </ul>
+          </li>
+          <li><a routerLink="/pricing2">Pricing 2</a>
+            <ul>
+              <li>come</li>
+              <li>come</li>
+              <li>come</li>
+              <li>come</li>
+            </ul>
+          </li>
+        </ul>
+      </li>
     </ul>
   </div>
   <div class="navbar-right">
     <div class="navbar-middle">
       <ul class="nav-links">
-        <li class="nav-item"><a href="https://app.optimaxsuites.com/">SignUp</a></li>   
-    </ul>
-    <button class="btn signin">Contact Us</button>
-  </div>
+        <li class="nav-item"><a href="https://app.optimaxsuites.com/">SignUp</a></li>
+      </ul>
+      <button class="btn signin">Contact Us</button>
+    </div>
   </div>
   <div class="hamburger" (click)="toggleMobileMenu()">
     <div class="bar" *ngIf="!mobileMenuActive"></div>
@@ -28,16 +272,35 @@
 
 <div class="mobile-menu" [ngClass]="{'active': mobileMenuActive}">
   <ul class="nav-links">
-    <li class="nav-item"><a routerLink="/dashboard" (click)="toggleMobileMenu()">Features</a></li>
-    <li class="nav-item"><a routerLink="/inventory" (click)="toggleMobileMenu()">Request a Demo</a></li>
-    <li class="nav-item"><a routerLink="/sales" (click)="toggleMobileMenu()">Sales</a></li>
+    <li class="nav-item">
+      <a routerLink="/dashboard" (click)="toggleMobileMenu()">Features</a>
+      <span class="dropdown-icon" (click)="toggleDropdown('features')">&#x25BC;</span>
+      <ul class="dropdown-menu" [ngClass]="{'active': activeDropdown === 'features'}">
+        <li><a routerLink="/feature1">Feature 1</a></li>
+        <li><a routerLink="/feature2">Feature 2</a></li>
+      </ul>
+    </li>
+    <li class="nav-item">
+      <a routerLink="/inventory" (click)="toggleMobileMenu()">Request a Demo</a>
+      <span class="dropdown-icon" (click)="toggleDropdown('demo')">&#x25BC;</span>
+      <ul class="dropdown-menu" [ngClass]="{'active': activeDropdown === 'demo'}">
+        <li><a routerLink="/demo1">Demo 1</a></li>
+        <li><a routerLink="/demo2">Demo 2</a></li>
+      </ul>
+    </li>
+    <li class="nav-item">
+      <a routerLink="/sales" (click)="toggleMobileMenu()">Sales</a>
+      <span class="dropdown-icon" (click)="toggleDropdown('sales')">&#x25BC;</span>
+      <ul class="dropdown-menu" [ngClass]="{'active': activeDropdown === 'sales'}">
+        <li><a routerLink="/sales1">Sales 1</a></li>
+        <li><a routerLink="/sales2">Sales 2</a></li>
+      </ul>
+    </li>
   </ul>
   <div class="navbar-middle">
     <ul class="nav-links">
-      <li class="nav-item"><a href="https://app.optimaxsuites.com/">Login</a></li>   
-  </ul>
-  <button class="btn signin">Contact Us</button>
-  <!-- <button (click)="toggleMobileMenu()">Contact Us</button> -->
-  <!-- <button (click)="toggleMobileMenu()">Sign Up</button> -->
-  <!-- <button (click)="toggleMobileMenu()">Login</button> -->
+      <li class="nav-item"><a href="https://app.optimaxsuites.com/">Login</a></li>
+    </ul>
+    <button class="btn signin">Contact Us</button>
+  </div>
 </div>
