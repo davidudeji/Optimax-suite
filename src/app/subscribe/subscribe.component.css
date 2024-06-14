@@ -1,0 +1,74 @@
+.subscribe-section {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    background-color: #f9f9f9;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px #0000001a;
+    margin-top: 40px;
+    margin-bottom: 40px;
+    height: 400px;
+  }
+  
+  .subscribe-left,
+  .subscribe-right {
+    flex: 1 1 50%;
+    box-sizing: border-box;
+    padding: 10px;
+  }
+  
+  .subscribe-left video {
+    width: 100%;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  }
+  
+  .subscribe-right {
+    max-width: 100%;
+  }
+  
+  .subscribe-right h3 {
+    margin-top: 0;
+    color: #224957;
+  }
+  
+  .subscribe-right p {
+    color: #555;
+  }
+  
+  .subscribe-right input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    box-sizing: border-box;
+  }
+  
+  .subscribe-right .btn {
+    padding: 10px 20px;
+    background-color: #28a745;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    width: 100%;
+  }
+  
+  .subscribe-right .btn:hover {
+    background-color: #218838;
+  }
+  
+  @media (max-width: 768px) {
+    .subscribe-left,
+    .subscribe-right {
+      flex: 1 1 100%;
+      padding: 10px 0;
+    }
+  }
+  
