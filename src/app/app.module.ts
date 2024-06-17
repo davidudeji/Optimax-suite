@@ -18,6 +18,9 @@ import { ERPModuleSelectionComponent } from './erpmodule-selection/erpmodule-sel
 import { ERPServiceComponent } from './erp-service/erp-service.component';
 import { BannerComponent } from './banner/banner.component';
 import { QComponent } from './q/q.component';
+import { SubscribeComponent } from './subscribe/subscribe.component';
+import { CounterSectionComponent } from './counter-section/counter-section.component';
+import { StaffsComponent } from './staffs/staffs.component';
 
 @NgModule({
   declarations: [
@@ -37,6 +40,9 @@ import { QComponent } from './q/q.component';
     ERPServiceComponent,
     BannerComponent,
     QComponent,
+    SubscribeComponent,
+    CounterSectionComponent,
+    StaffsComponent,
   ],
   imports: [
     BrowserModule,
