@@ -13,11 +13,7 @@ export class NavigationComponent {
     this.mobileMenuActive = !this.mobileMenuActive;
   }
 
-  toggleDropdown(dropdown: string) {
-    if (this.activeDropdown === dropdown) {
-      this.activeDropdown = null;
-    } else {
-      this.activeDropdown = dropdown;
-    }
+  toggleDropdown(dropdown: string | null) {
+    this.activeDropdown = dropdown;
   }
 }
