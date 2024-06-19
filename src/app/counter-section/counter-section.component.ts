@@ -23,7 +23,7 @@ export class CounterSectionComponent implements OnInit {
   }
 
   animateCounter(counter: { label?: string; value: any; target: any; }) {
-    const duration = 2000; // Duration in milliseconds
+    const duration = 2500; // Duration in milliseconds
     const stepTime = Math.abs(Math.floor(duration / counter.target));
     let current = 0;
 
@@ -38,5 +38,18 @@ export class CounterSectionComponent implements OnInit {
     };
 
     step();
+  }
+
+  getIconClass(label: string): string {
+    switch (label) {
+      case 'Visitors':
+        return 'fas fa-users';         // Icon for Visitors
+      case 'Clients':
+        return 'fas fa-briefcase';     // Icon for Clients
+      case 'Subscribers':
+        return 'fas fa-envelope';      // Icon for Subscribers
+      default:
+        return 'fas fa-info-circle';   // Default Icon
+    }
   }
 }

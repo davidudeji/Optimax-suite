@@ -111,7 +111,8 @@ body {
 .module-content {
   width: 100%;
   padding: 15px;
-  height: 50%;
+  height: auto;
+  /* height: 50%; */
   box-sizing: border-box;
 }
 
@@ -127,7 +128,7 @@ body {
   line-height: 1.5;
 }
 
-@media (min-width: 600px) {
+@media (min-width: 768px) {
   .erp-modules {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -137,4 +138,135 @@ body {
   .erp-module {
     height: 400px; 
   }
+  .module-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s;
+  }
 }
+
+
+
+
+
+/* body {
+  font-family: "Inter", sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+.erp-module-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: #f0f2f5;
+  padding: 20px;
+  border-radius: 10px;
+  width: 95%;
+  max-width: 1200px;
+  margin: 20px auto;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.erp-module-container h2 {
+  margin-bottom: 20px;
+  font-size: 24px;
+  color: #333;
+  text-align: center;
+}
+
+.erp-modules {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.erp-module {
+  display: flex;
+  flex-direction: column;
+  background-color: white;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.erp-module:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+}
+
+.module-image-container {
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+}
+
+.module-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s;
+}
+
+.erp-module:hover .module-image {
+  transform: scale(1.1);
+}
+
+.module-content {
+  padding: 15px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.module-name {
+  font-size: 20px;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 10px;
+}
+
+.module-description {
+  font-size: 16px;
+  color: #666;
+  line-height: 1.5;
+  flex-grow: 1;
+}
+
+.module-button {
+  padding: 10px 20px;
+  background-color: #28a745;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  align-self: flex-end;
+  transition: background-color 0.3s;
+}
+
+.module-button:hover {
+  background-color: #218838;
+}
+
+@media (max-width: 768px) {
+  .erp-modules {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  }
+
+  .module-image-container {
+    height: 150px;
+  }
+
+  .module-name {
+    font-size: 18px;
+  }
+
+  .module-description {
+    font-size: 14px;
+  }
+} */

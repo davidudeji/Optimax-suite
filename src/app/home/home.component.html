@@ -9,43 +9,48 @@
 <app-erp-service></app-erp-service>
 
 <section class="pricing-section">
-  <h2>Choose Your Plan</h2>
+  <h2>Pricing plans for every ERP program</h2>
+  <p>Explore which features are right for your team.</p>
   <div class="pricing-cards">
     <div class="pricing-card">
+      <i class="fa fa-bookmark" aria-hidden="true" id="basic"></i>
       <h3>Basic</h3>
-      <div class="price">29<span>/month</span></div>
+      <div class="price" id="basic">&#8358;29<span id="basic">/month</span></div>
       <ul>
-        <li>Feature 1</li>
-        <li>Feature 2</li>
-        <li>Feature 3</li>
-        <!-- Add more features -->
+        <li><i class="fa-solid fa-check" id="basic"></i> First 3 users free</li>
+        <li><i class="fa-solid fa-check" id="basic"></i> Instant mock servers</li>
+        <li><i class="fa-solid fa-check" id="basic"></i> Instant mock servers</li>
       </ul>
-      <a href="#" class="btn">Get Started</a>
+      <p id="basic">14-day free trial included</p>
+      <a href="#" class="btn">Get Started with Basic</a>
     </div>
-    <div class="pricing-card recommended">
+    <div class="pricing-card recommended" id="pro">
+      <i class="fa fa-balance-scale" aria-hidden="true" id="pro"></i>
       <h3>Pro</h3>
-      <div class="price">59<span>/month</span></div>
+      <div class="price" id="pro">&#8358;59<span id="pro">/month</span></div>
       <ul>
-        <li>Feature 1</li>
-        <li>Feature 2</li>
-        <li>Feature 3</li>
-        <!-- Add more features -->
+        <li><i class="fa-solid fa-check" id="pro"></i> First 8 users free</li>
+        <li><i class="fa-solid fa-check" id="pro"></i> Up to 10 projects</li>
+        <li><i class="fa-solid fa-check" id="pro"></i> Approved email domains</li>
       </ul>
-      <a href="#" class="btn">Get Started</a>
+      <p id="pro">14-day free trial included</p>
+      <a href="#" class="btn">Get Started with Pro</a>
     </div>
-    <div class="pricing-card">
+    <div class="pricing-card" id="premium">
+      <i class="fa fa-users" aria-hidden="true" id="premium"></i>
       <h3>Premium</h3>
-      <div class="price">99<span>/month</span></div>
+      <div class="price" id="premium">&#8358;99<span id="premium">/month</span></div>
       <ul>
-        <li>Feature 1</li>
-        <li>Feature 2</li>
-        <li>Feature 3</li>
-        <!-- Add more features -->
+        <li><i class="fa-solid fa-check" id="premium"></i> First 15 users free</li>
+        <li><i class="fa-solid fa-check" id="premium"></i> Up to 100 projects</li>
+        <li><i class="fa-solid fa-check" id="premium"></i> Up to 20 teams</li>
       </ul>
-      <a href="#" class="btn">Get Started</a>
+      <p id="premium">14-day free trial included</p>
+      <a href="#" class="btn">Get Started with Premium</a>
     </div>
   </div>
 </section>
+
 
 <section class="testimonials">
   <div class="container">
@@ -97,13 +102,12 @@
     </div>
   </div>
 </section>
-
 <app-erpmodule-selection></app-erpmodule-selection>
-
 <app-staffs></app-staffs>
 <app-counter-section></app-counter-section>
 <app-logo-marquee></app-logo-marquee>
 <app-subscribe></app-subscribe>
+<app-live-chat></app-live-chat>
 <!-- <app-q></app-q> -->
 <app-footer></app-footer>
-<app-live-chat></app-live-chat>
+
