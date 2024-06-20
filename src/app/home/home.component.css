@@ -1,78 +1,6 @@
 body{
  font-family:'Inter', sans-serif; 
 }
-/* .banner {
-  position: relative;
-  width: 100%;
-  height: 100vh; 
-  background: url('/assets/images/background_img.jpg') no-repeat center center/cover; 
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-sizing: border-box;
-}
-
-.banner::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-color: rgba(0, 0, 0, 0.6); 
-  z-index: 1;
-}
-
-.banner-content {
-  width: 100%;
-  position: relative;
-  z-index: 2;
-  text-align: center;
-  color: white; 
-  padding: 20px;
-  border-radius: 8px;
-}
-
-.banner h1 {
-  font-size: 3em;
-  margin: 0;
-  font-family: 'Open Sans', sans-serif;
-}
-
-.bold{
-  color: #2eb772;
-  font-style: italic;
-}
-
-hr {
-  width: 30%;
-  text-align: center;
-  margin-top: 30px;
-  margin-bottom: 30px;
-}
-
-.banner p {
-  font-size: 1.5em;
-  margin: 10px 0;
-}
-
-.cta-button {
-  padding: 10px 20px;
-  font-size: 1em;
-  color: #fff;
-  background-color: #007bff;
-  background-color: #28a745;
-  border: none;
-  border-radius: 5px;
-  cursor: pointer;
-  margin-top: 40px;
-}
-
-.cta-button:hover {
-  background-color: #67c97c;
-} */
-
-
 /* SERVICES */
 
 .services {
@@ -211,6 +139,10 @@ hr {
 
 @media (max-width: 678px){
 
+  .testimonials {
+    padding: 10px;
+  }
+
   .testimonials h2{
     width: 95%;
     padding-bottom: 10px;
@@ -238,20 +170,20 @@ hr {
 
 /* Pricing Section */
 .pricing-section {
-  width: 90%;
+  width: 85%;
   margin: 0 auto;
-  text-align: center;
+  /* text-align: center; */
   padding: 50px 0;
   background-color: white;
 }
 
 .pricing-section h2 {
   margin-bottom: 5px;
-  color: #555;
+  color: #333;
 }
 
 .pricing-section p {
-  color: #555;
+  color: #333;
   margin-bottom: 15px;
 }
 
@@ -280,6 +212,7 @@ hr {
 
 .pricing-card i{
   font-size: 30px;
+  color: #ADD8E6;
 }
 
 #basic {
@@ -287,9 +220,20 @@ hr {
   font-size: 18px;
 }
 
+#pr{
+  font-size: 30px;
+  color: #4682B4; 
+}
+
+
 #pro {
   color: #4682B4;
   font-size: 18px;
+}
+
+#pre{
+  font-size: 18px;
+  color: #00008B;
 }
 
 #premium {
@@ -395,6 +339,13 @@ hr {
     margin-bottom: 8px;
   }
 }
+
+@media (max-width: 768px) {
+  .hide-on-mobile {
+    display: none;
+  }
+}
+
 
 
 

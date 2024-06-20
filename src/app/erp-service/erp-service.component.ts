@@ -10,9 +10,19 @@ export class ERPServiceComponent implements AfterViewInit {
 
   services = [
     {
+      iconClass: 'fas fa-chart-pie',
+      title: ' Generate Your Financial Statement',
+      description: 'Seamlessly migrate your existing data to the new ERP system with minimal downtime.'
+    },
+    {
       iconClass: 'fas fa-cogs',
       title: 'Customization',
       description: 'Tailor the ERP system to fit your specific business needs and workflows.'
+    },
+    {
+      iconClass: 'fas fa-chart-pie',
+      title: 'Keep Your Books Up to Date',
+      description: 'Seamlessly migrate your existing data to the new ERP system with minimal downtime.'
     },
     {
       iconClass: 'fas fa-cloud',
@@ -28,17 +38,8 @@ export class ERPServiceComponent implements AfterViewInit {
       iconClass: 'fas fa-chart-pie',
       title: 'Data Migration',
       description: 'Seamlessly migrate your existing data to the new ERP system with minimal downtime.'
-    },
-    {
-      iconClass: 'fas fa-chart-pie',
-      title: 'Data Migration',
-      description: 'Seamlessly migrate your existing data to the new ERP system with minimal downtime.'
-    },
-    {
-      iconClass: 'fas fa-chart-pie',
-      title: 'Data Migration',
-      description: 'Seamlessly migrate your existing data to the new ERP system with minimal downtime.'
     }
+
   ];
 
   animationTriggered = false;

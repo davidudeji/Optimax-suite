@@ -1,6 +1,7 @@
 body {
   font-family: "Inter", sans-serif;
 }
+
 .erp-section {
   display: flex;
   justify-content: space-between;
@@ -29,11 +30,13 @@ body {
   transform: translateX(100%);
   transition: transform 1s ease-out;
 }
-.erp-writeup-right h2{
-  margin-top: 60px;
+
+.erp-writeup-right h2 {
+  /* margin-top: 10px; */
   text-align: center;
 }
-.erp-writeup-right p{
+
+.erp-writeup-right p {
   text-align: justify;
   font-size: 17px;
   color: #333;
@@ -61,13 +64,23 @@ body {
     margin-bottom: 10px;
   }
 
-  .erp-image-left,
+  .erp-image-left {
+    transform: translateX(0); /* Ensure the transformations are reset on mobile */
+  }
+
   .erp-writeup-right {
-    transform: translateX(0);
+    transform: translateX(0); /* Ensure the transformations are reset on mobile */
   }
 
   .slide-in-left,
   .slide-in-right {
-    transform: none;
+    transform: translateX(0); /* Ensure the transformations are reset on mobile */
+  }
+
+  .erp-writeup-right h2 {
+    margin-top: 20px; /* Adjust the margin for smaller screens */
+  }
+  .content-wrapper p{
+    text-align: start;
   }
 }

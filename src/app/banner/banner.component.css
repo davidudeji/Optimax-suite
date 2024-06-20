@@ -1,7 +1,7 @@
 .banner {
   position: relative;
   width: 100%;
-  height: 95vh; 
+  height: 95vh; /* Adjust height as needed for mobile */
   display: flex;
   align-items: center;
   justify-content: center;
@@ -14,14 +14,18 @@
   top: 0;
   left: 0;
   width: 100%;
-  height: 90%;
+  height: 100%; /* Ensures carousel covers the full height */
   z-index: 0;
+}
+
+.carousel div {
+  height: 100%; /* Ensures each div inside the carousel takes the full height */
 }
 
 .carousel img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: cover; /* Ensures the image covers the entire area */
 }
 
 .banner::before {
@@ -81,4 +85,74 @@ hr {
 
 .cta-button:hover {
   background-color: #67c97c;
+}
+
+/* Responsive styles for tablets */
+@media (max-width: 1024px) {
+  .banner-content {
+    padding: 15px;
+  }
+  
+  .banner h1 {
+    font-size: 2.5em;
+  }
+  
+  .banner p {
+    font-size: 1.3em;
+  }
+  
+  hr {
+    width: 40%;
+  }
+  
+  .cta-button {
+    padding: 8px 16px;
+    font-size: 0.9em;
+    margin-top: 30px;
+  }
+
+  .carousel {
+    height: 100vh; 
+  }
+
+  .carousel div {
+    height: 100vh; 
+  }
+}
+
+/* Responsive styles for mobile phones */
+@media (max-width: 767px) {
+  .banner {
+    height: 85vh; 
+  }
+  
+  .banner-content {
+    padding: 10px;
+  }
+  
+  .banner h1 {
+    font-size: 2em; 
+  }
+  
+  .banner p {
+    font-size: 1em; 
+    }
+  
+  hr {
+    width: 50%;
+  }
+  
+  .cta-button {
+    padding: 6px 12px;
+    font-size: 0.8em;
+    margin-top: 20px;
+  }
+
+  .carousel {
+    height: 85vh; 
+  }
+
+  .carousel div {
+    height: 85vh; 
+  }
 }

@@ -103,16 +103,6 @@ body {
   color: black;
 }
 
-ul.dropdown_list{
-  background-color: red;
-  justify-content: space-between;
-  align-items: start;
-  width: 100%;
-}
-
-li.dropdown_list{
-  width: 100%;
-}
 
 .btn {
   padding: 0.5rem 1rem;
@@ -175,6 +165,7 @@ li.dropdown_list{
 
 .mobile-menu .nav-item {
   margin: 1rem 0;
+  color: white;
 }
 
 @media (max-width: 768px) {
@@ -196,10 +187,14 @@ li.dropdown_list{
   }
 
   .hamburger .bar{
-    margin-right: 30px;
+    margin-right: 10px;
   }
   
   .hamburger .cancel {
-    margin-right: 30px;
+    margin-right: 10px;
+  }
+
+  .mobile-menu .nav-item a{
+    color: white;
   }
 }
