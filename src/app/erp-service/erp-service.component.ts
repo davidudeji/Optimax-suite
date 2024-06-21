@@ -10,9 +10,9 @@ export class ERPServiceComponent implements AfterViewInit {
 
   services = [
     {
-      iconClass: 'fas fa-chart-pie',
+      iconClass: 'fa fa-certificate',
       title: ' Generate Your Financial Statement',
-      description: 'Seamlessly migrate your existing data to the new ERP system with minimal downtime.'
+      description: 'Consolidates all your financial data from various departments, ensuring all income, expenses, assets, and liabilities are accurately recorded.'
     },
     {
       iconClass: 'fas fa-cogs',
@@ -20,9 +20,10 @@ export class ERPServiceComponent implements AfterViewInit {
       description: 'Tailor the ERP system to fit your specific business needs and workflows.'
     },
     {
-      iconClass: 'fas fa-chart-pie',
+      iconClass: 'fa fa-book',
+      // iconClass: 'fas fa-chart-pie',
       title: 'Keep Your Books Up to Date',
-      description: 'Seamlessly migrate your existing data to the new ERP system with minimal downtime.'
+      description: 'OptimaX simplifies bookkeeping, ensuring your financial records are accurate, up-to-date, and compliant with industry standards.'
     },
     {
       iconClass: 'fas fa-cloud',

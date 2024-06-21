@@ -21,6 +21,13 @@ import { QComponent } from './q/q.component';
 import { SubscribeComponent } from './subscribe/subscribe.component';
 import { CounterSectionComponent } from './counter-section/counter-section.component';
 import { StaffsComponent } from './staffs/staffs.component';
+import { ErpPriceComponent } from './erp-price/erp-price.component';
+import { SignupComponent } from './signup/signup.component';
+import { ChoosePlanStep1Component } from './choose-plan-step1/choose-plan-step1.component';
+import { ChoosePlanStep2Component } from './choose-plan-step2/choose-plan-step2.component';
+import { ChoosePlanStep3Component } from './choose-plan-step3/choose-plan-step3.component';
+import { PlanNavigationComponent } from './plan-navigation/plan-navigation.component';
+
 
 @NgModule({
   declarations: [
@@ -43,6 +50,12 @@ import { StaffsComponent } from './staffs/staffs.component';
     SubscribeComponent,
     CounterSectionComponent,
     StaffsComponent,
+    ErpPriceComponent,
+    SignupComponent,
+    ChoosePlanStep1Component,
+    ChoosePlanStep2Component,
+    ChoosePlanStep3Component,
+    PlanNavigationComponent,
   ],
   imports: [
     BrowserModule,
