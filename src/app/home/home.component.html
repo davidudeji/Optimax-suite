@@ -8,49 +8,7 @@
 
 <app-erp-service></app-erp-service>
 
-<section class="pricing-section">
-  <h2>Pricing plans for every ERP program</h2>
-  <p>Explore which features are right for your team.</p>
-  <div class="pricing-cards">
-    <div class="pricing-card">
-      <i class="fa fa-bookmark" aria-hidden="true" id="basic"></i>
-      <h3>Basic</h3>
-      <div class="price" id="basic">&#8358;29<span id="basic">/month</span></div>
-      <ul>
-        <li><i class="fa-solid fa-check" id="basic"></i> First 3 users free</li>
-        <li><i class="fa-solid fa-check" id="basic"></i> Instant mock servers</li>
-        <li><i class="fa-solid fa-check" id="basic"></i> Instant mock servers</li>
-      </ul>
-      <p id="basic">14-day free trial included</p>
-      <a href="#" class="btn">Get Started with Basic</a>
-    </div>
-    <div class="pricing-card recommended" id="pro">
-      <i class="fa fa-balance-scale" aria-hidden="true" id="pro"></i>
-      <h3>Pro</h3>
-      <div class="price" id="pro">&#8358;59<span id="pro">/month</span></div>
-      <ul>
-        <li><i class="fa-solid fa-check" id="pro"></i> First 8 users free</li>
-        <li><i class="fa-solid fa-check" id="pro"></i> Up to 10 projects</li>
-        <li><i class="fa-solid fa-check" id="pro"></i> Approved email domains</li>
-      </ul>
-      <p id="pro">14-day free trial included</p>
-      <a href="#" class="btn">Get Started with Pro</a>
-    </div>
-    <div class="pricing-card" id="premium">
-      <i class="fa fa-users" aria-hidden="true" id="premium"></i>
-      <h3>Premium</h3>
-      <div class="price" id="premium">&#8358;99<span id="premium">/month</span></div>
-      <ul>
-        <li><i class="fa-solid fa-check" id="premium"></i> First 15 users free</li>
-        <li><i class="fa-solid fa-check" id="premium"></i> Up to 100 projects</li>
-        <li><i class="fa-solid fa-check" id="premium"></i> Up to 20 teams</li>
-      </ul>
-      <p id="premium">14-day free trial included</p>
-      <a href="#" class="btn">Get Started with Premium</a>
-    </div>
-  </div>
-</section>
-
+<app-erp-price></app-erp-price>
 
 <section class="testimonials">
   <div class="container">
@@ -67,8 +25,8 @@
           "The user-friendly interface and excellent support have made our
           transition to optima<b>X</b> seamless."
         </p>
-        <h3 class="testimonial-author">- Faseun Abidemi.</h3>
-        <p>Head, Operations & Business Development.</p>
+        <h3 class="testimonial-author">Magdalin  Smith.</h3>
+        <p>CFO of Tech Innovators</p>
       </div>
       <div class="testimonial-item">
         <img
@@ -78,11 +36,12 @@
         />
         <i class="fas fa-quote-left quote-icon"></i>
         <p class="testimonial-text">
-          "We have seen a significant improvement in our operational efficiency
-          since implementing optima<b>X</b>."
+          "Adopting OptimaX has been a game-changer for our team. The intuitive
+          interface and powerful features have significantly improved our
+          efficiency and productivity"
         </p>
-        <h3 class="testimonial-author">- Agbeyangi Simeon.</h3>
-        <p>Front-End Developer</p>
+        <h3 class="testimonial-author">Sarah M.</h3>
+        <p>Operations Manager at Global Enterprises</p>
       </div>
 
       <div class="testimonial-item">
@@ -96,13 +55,13 @@
           "We have seen a significant improvement in our operational efficiency
           since implementing optima<b>X</b>."
         </p>
-        <h3 class="testimonial-author">- Chioke Jane Frances.</h3>
-        <p>Front-End Developer</p>
+        <h3 class="testimonial-author">David L.</h3>
+        <p>IT Director at NextGen Solutions</p>
       </div>
     </div>
   </div>
 </section>
-<app-erpmodule-selection></app-erpmodule-selection>
+<app-erpmodule-selection class="hide-on-mobile"></app-erpmodule-selection>
 <app-staffs></app-staffs>
 <app-counter-section></app-counter-section>
 <app-logo-marquee></app-logo-marquee>
@@ -110,4 +69,3 @@
 <app-live-chat></app-live-chat>
 <!-- <app-q></app-q> -->
 <app-footer></app-footer>
-

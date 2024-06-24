@@ -1,78 +1,6 @@
 body{
  font-family:'Inter', sans-serif; 
 }
-/* .banner {
-  position: relative;
-  width: 100%;
-  height: 100vh; 
-  background: url('/assets/images/background_img.jpg') no-repeat center center/cover; 
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-sizing: border-box;
-}
-
-.banner::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-color: rgba(0, 0, 0, 0.6); 
-  z-index: 1;
-}
-
-.banner-content {
-  width: 100%;
-  position: relative;
-  z-index: 2;
-  text-align: center;
-  color: white; 
-  padding: 20px;
-  border-radius: 8px;
-}
-
-.banner h1 {
-  font-size: 3em;
-  margin: 0;
-  font-family: 'Open Sans', sans-serif;
-}
-
-.bold{
-  color: #2eb772;
-  font-style: italic;
-}
-
-hr {
-  width: 30%;
-  text-align: center;
-  margin-top: 30px;
-  margin-bottom: 30px;
-}
-
-.banner p {
-  font-size: 1.5em;
-  margin: 10px 0;
-}
-
-.cta-button {
-  padding: 10px 20px;
-  font-size: 1em;
-  color: #fff;
-  background-color: #007bff;
-  background-color: #28a745;
-  border: none;
-  border-radius: 5px;
-  cursor: pointer;
-  margin-top: 40px;
-}
-
-.cta-button:hover {
-  background-color: #67c97c;
-} */
-
-
 /* SERVICES */
 
 .services {
@@ -211,6 +139,10 @@ hr {
 
 @media (max-width: 678px){
 
+  .testimonials {
+    padding: 10px;
+  }
+
   .testimonials h2{
     width: 95%;
     padding-bottom: 10px;
@@ -232,172 +164,11 @@ hr {
     width: 95%;
     margin: 0 auto;
   }
-}
 
-
-
-/* Pricing Section */
-.pricing-section {
-  width: 90%;
-  margin: 0 auto;
-  text-align: center;
-  padding: 50px 0;
-  background-color: white;
-}
-
-.pricing-section h2 {
-  margin-bottom: 5px;
-  color: #555;
-}
-
-.pricing-section p {
-  color: #555;
-  margin-bottom: 15px;
-}
-
-/* Pricing Cards */
-.pricing-cards {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: stretch;
-  gap: 15px;
-}
-
-.pricing-card {
-  flex: 1;
-  max-width: 300px;
-  padding: 35px;
-  text-align: start;
-  background-color: #fff;
-  border-radius: 10px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-  transition: transform 0.3s ease;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-}
-
-.pricing-card i{
-  font-size: 30px;
-}
-
-#basic {
-  color: #ADD8E6;
-  font-size: 18px;
-}
-
-#pro {
-  color: #4682B4;
-  font-size: 18px;
-}
-
-#premium {
-  color: #00008B;
-  font-size: 18px;
-}
-
-#icon {
-  font-size: 30px;
-  color: white;
-  background-color: #333;
-  border-radius: 50%;
-  padding: 10px;
-  margin-bottom: 20px;
-}
-
-.pricing-card p {
-  margin-top: auto;
-  color: #555;
-}
-
-.pricing-card:hover {
-  transform: translateY(-5px);
-}
-
-.pricing-card h3 {
-  color: #333;
-}
-
-.price {
-  font-size: 2rem;
-  color: #28a745;
-}
-
-.price span {
-  font-size: 1rem;
-  color: #555;
-}
-
-.pricing-card ul {
-  list-style: none;
-  padding: 0;
-  margin-top: 20px;
-}
-
-.pricing-card ul li {
-  margin-bottom: 10px;
-  color: #555;
-}
-
-/* Recommended Pricing Card */
-.recommended {
-  border: 2px solid #28a745;
-}
-
-/* Button */
-.btn {
-  display: inline-block;
-  padding: 10px 20px;
-  background-color: #28a745;
-  color: #fff;
-  text-decoration: none;
-  border-radius: 5px;
-  transition: background-color 0.3s ease;
-}
-
-.btn:hover {
-  background-color: #218838;
-}
-
-/* Responsive Styles */
-@media (max-width: 1024px) {
-  .pricing-card {
-    max-width: 45%;
-    flex-basis: 45%;
+  .hide-on-mobile{
+    display: none;
   }
 }
-
-@media (max-width: 768px) {
-  .pricing-card {
-    max-width: 90%;
-    flex-basis: 90%;
-  }
-
-  #icon {
-    font-size: 25px;
-    padding: 8px;
-  }
-
-  .price {
-    font-size: 1.5rem;
-  }
-
-  .price span {
-    font-size: 0.875rem;
-  }
-
-  .pricing-card ul {
-    margin-top: 10px;
-  }
-
-  .pricing-card ul li {
-    margin-bottom: 8px;
-  }
-}
-
-
-
 
 
 

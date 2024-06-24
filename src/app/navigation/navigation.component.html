@@ -6,12 +6,11 @@
     <ul class="nav-links">
       <li class="nav-item" >
         <a routerLink="/inventory">Features</a>
-        <!-- <span class="dropdown-icon" [ngClass]="{'active': activeDropdown === 'features'}">&#9660;</span> -->
-        <ul class="dropdown-menu" [ngClass]="{'active': activeDropdown === 'features'}">
+         <ul class="dropdown-menu" [ngClass]="{'active': activeDropdown === 'features'}">
           <li><a routerLink="/feature1">Integration with Salesforce</a>
 
-            <p>Branch and Teller</p>
-            <p>Servicing and Operation</p>
+            <p><a href="#">Branch and Teller</a></p>
+            <p><a href="#">Servicing and Operation</a></p>
             <!-- <ul class="dropdown_list">
               <li class="dropdown_list">rach and Teller</li>
               <li>Servicing and Operation</li>
@@ -45,7 +44,6 @@
       </li>
       <li class="nav-item">
         <a routerLink="/inventory">Request a Demo</a>
-        <!-- <span class="dropdown-icon" [ngClass]="{'active': activeDropdown === 'demo'}">&#9660;</span> -->
         <ul class="dropdown-menu">
           <li><a routerLink="/feature1">Integration with Salesforce</a>
             <p>Branch and Teller</p>
@@ -79,10 +77,6 @@
 
               <p>Branch and Teller</p>
               <p>Servicing and Operation</p>
-              <!-- <ul class="dropdown_list">
-                <li class="dropdown_list">rach and Teller</li>
-                <li>Servicing and Operation</li>
-              </ul> -->
             </li>
         </ul>
       </li>
@@ -118,7 +112,7 @@
   <ul class="nav-links">
     <li class="nav-item">
       <a routerLink="/dashboard" (click)="toggleMobileMenu()">Features</a>
-      <span class="dropdown-icon" (click)="toggleDropdown('features')">&#x25BC;</span>
+      <!-- <span class="dropdown-icon" (click)="toggleDropdown('features')">&#x25BC;</span> -->
       <ul class="dropdown-menu" [ngClass]="{'active': activeDropdown === 'features'}">
         <li><a routerLink="/feature1">Feature 1</a></li>
         <li><a routerLink="/feature2">Feature 2</a></li>
@@ -126,7 +120,7 @@
     </li>
     <li class="nav-item">
       <a routerLink="/inventory" (click)="toggleMobileMenu()">Request a Demo</a>
-      <span class="dropdown-icon" (click)="toggleDropdown('demo')">&#x25BC;</span>
+      <!-- <span class="dropdown-icon" (click)="toggleDropdown('demo')">&#x25BC;</span> -->
       <ul class="dropdown-menu" [ngClass]="{'active': activeDropdown === 'demo'}">
         <li><a routerLink="/demo1">Demo 1</a></li>
         <li><a routerLink="/demo2">Demo 2</a></li>
@@ -134,8 +128,7 @@
     </li>
     <li class="nav-item">
       <a routerLink="/sales" (click)="toggleMobileMenu()">Sales</a>
-      <span class="dropdown-icon" (click)="toggleDropdown('sales')">&#x25BC;</span>
-      <ul class="dropdown-menu" [ngClass]="{'active': activeDropdown === 'sales'}">
+            <ul class="dropdown-menu" [ngClass]="{'active': activeDropdown === 'sales'}">
         <li><a routerLink="/sales1">Sales 1</a></li>
         <li><a routerLink="/sales2">Sales 2</a></li>
       </ul>

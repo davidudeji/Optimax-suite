@@ -23,7 +23,7 @@ export class CounterSectionComponent implements OnInit {
   }
 
   animateCounter(counter: { label?: string; value: any; target: any; }) {
-    const duration = 2500; // Duration in milliseconds
+    const duration = 50000; // Duration in milliseconds
     const stepTime = Math.abs(Math.floor(duration / counter.target));
     let current = 0;
 
