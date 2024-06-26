@@ -1,101 +1,117 @@
-<nav class="navbar" (mouseenter)="toggleDropdown('features')" (mouseleave)="toggleDropdown(null)">
+<nav 
+  class="navbar" [ngClass]="{'scrolled': isScrolled}"
+  (mouseenter)="toggleDropdown('features')"
+  (mouseleave)="toggleDropdown(null)"
+>
   <div class="navbar-left">
-    <img src="/assets/images/opti.png" alt="Logo" class="logo">
+    <img src="/assets/images/opti.png" alt="Logo" class="logo" />
   </div>
   <div class="navbar-middle">
     <ul class="nav-links">
-      <li class="nav-item" >
-        <a routerLink="/inventory">Features</a>
-         <ul class="dropdown-menu" [ngClass]="{'active': activeDropdown === 'features'}">
-          <li><a routerLink="/feature1">Integration with Salesforce</a>
-
-            <p><a href="#">Branch and Teller</a></p>
-            <p><a href="#">Servicing and Operation</a></p>
-            <!-- <ul class="dropdown_list">
-              <li class="dropdown_list">rach and Teller</li>
-              <li>Servicing and Operation</li>
-            </ul> -->
-          </li>
-          
-          <li><a routerLink="/feature2">GraphQL</a>
-            <p>Branch and Teller</p>
-            <p>Servicing and Operation</p>
-            <!-- <ul>
-              <li>Product Catalog</li>
-              <li>Dynamic Pricing</li>
-            </ul> -->
-          </li>
-          <li><a routerLink="/feature2">SALES & MARKETING</a>
-            <p>Branch and Teller</p>
-            <p>Servicing and Operation</p>
-            <!-- <ul>
-              <li>Marketing and Web</li>
-              <li>Sales and CRM</li>
-            </ul> -->
-          </li>
-          <li><a routerLink="/feature2">iXBRL Integration</a>
-            <p>Branch and Teller</p>
-            <p>Servicing and Operation</p>
-            <!-- <ul>
-              <li>come</li>
-            </ul> -->
-          </li>
-        </ul>
+      <li class="nav-item">
+       <a routerLink="">Features</a>
+        <div class="container">
+          <ul class="dropdown-menu" [ngClass]="{ active: activeDropdown === 'features' }">
+            <div class="red">
+              <!-- <li> -->
+                <h3><a routerLink="/feature1">SALEFORCE INTEGRATION</a></h3>
+                <p class="dropdown_list"><a href="">Branch and Teller</a></p>
+                <p class="dropdown_list"> <a href="">Servicing and Operation</a></p>
+              <!-- </li> -->
+            </div>  
+            <div class="red">
+              <!-- <li> -->
+                <h3><a routerLink="/feature2">GRAPHQL</a></h3>
+                <p class="dropdown_list"><a href="">Product Catalog</a></p>
+                <p class="dropdown_list"><a href="">Dynamic Pricing</a></p>
+              <!-- </li> -->
+            </div>         
+            <div class="red" id="non">
+              <!-- <li> -->
+                <h3><a routerLink="/feature2">SALES & MARKETING</a></h3>
+                <p class="dropdown_list"><a href="">Marketing and Web</a></p>
+                <p class="dropdown_list"><a href="">Sales and CRM</a></p>
+              <!-- </li> -->
+            </div>  
+            <div class="red" id="none">
+              <!-- <li class="gray"> -->
+                <h3><a routerLink="/feature2">iXBRL INTEGRATION</a></h3>
+                <p class="dropdown_list"><a href="">iXBRL Compliance</a></p>
+                <p class="dropdown_list"><a href="">iXBRL Reporting</a></p>
+              <!-- </li> -->
+            </div>          
+            <div class="red">
+              <!-- <li> -->
+                <h3><a routerLink="/feature1">CUSTOMER ENGAGEMENT</a></h3>   
+                <p class="dropdown_list"><a href="">Branch and Teller</a></p>
+                <p class="dropdown_list"><a href="">Servicing and Operation</a></p>
+              <!-- </li> -->
+            </div>
+            <div class="red">
+              <!-- <li> -->
+                <h3><a routerLink="/feature2">ONBOARDING & ORIGINATION</a></h3>
+                  <p class="dropdown_list"><a href="">Product Catalog</a></p>
+                  <p class="dropdown_list"><a href="">Dynamic Pricing</a></p>
+                <!-- </li> -->
+            </div>  
+            <div class="red" id="non">
+              <!-- <li> -->
+                <h3><a routerLink="/feature2">ECOSYSTEM ENABLEMENT</a></h3>
+                <p class="dropdown_list"><a href="">Marketing and Web</a></p>
+                <p class="dropdown_list"><a href="">Sales and CRM</a></p>
+              <!-- </li> -->
+            </div>
+            <div class="red" id="none">
+              <!-- <li> -->
+                <h3><a routerLink="/feature2">ANALYTICS SERVICES</a></h3>
+                <p class="dropdown_list"><a href="">iXBRL Compliance</a></p>
+                <p class="dropdown_list"><a href="">iXBRL Reporting</a></p>
+              <!-- </li> -->
+            </div>
+           <li class="gray">
+              <a routerLink="/feature2">EXPERIENCE</a> 
+            </li> 
+            <li class="gray">
+              <a routerLink="/feature2">EFFICIENCY</a> 
+            </li>
+           <li class="gray">
+              <a routerLink="/feature2">GROWTH</a> 
+            </li>  
+          </ul>
+        </div>
       </li>
+
+
+
       <li class="nav-item">
         <a routerLink="/inventory">Request a Demo</a>
         <ul class="dropdown-menu">
-          <li><a routerLink="/feature1">Integration with Salesforce</a>
-            <p>Branch and Teller</p>
-            <p>Servicing and Operation</p>
-            <!-- <ul class="dropdown_list">
-              <li class="dropdown_list">rach and Teller</li>
-              <li>Servicing and Operation</li>
-            </ul> -->
-          </li>
-          <li><a routerLink="/feature2">GraphQL</a>
+          <li><a routerLink="/feature1">Integration with Salesforce</a></li>
+          <li><a routerLink="/feature2">GraphQL</a></li>
 
-              <p>Branch and Teller</p>
-              <p>Servicing and Operation</p>
-              <!-- <ul class="dropdown_list">
-                <li class="dropdown_list">rach and Teller</li>
-                <li>Servicing and Operation</li>
-              </ul> -->
-          </li>
+          <li><a routerLink="/feature2">SALES & MARKETING</a></li>
 
-          <li><a routerLink="/feature2">SALES & MARKETING</a>
-
-            <p>Branch and Teller</p>
-            <p>Servicing and Operation</p>
-            <!-- <ul class="dropdown_list">
-              <li class="dropdown_list">rach and Teller</li>
-              <li>Servicing and Operation</li>
-            </ul> -->
-        </li>
-
-          <li><a routerLink="/feature2">iXBRL Integration</a>
-
-              <p>Branch and Teller</p>
-              <p>Servicing and Operation</p>
-            </li>
+          <li><a routerLink="/feature2">iXBRL Integration</a></li>
         </ul>
       </li>
-      <li class="nav-item">
+      <!-- <li class="nav-item">
         <a routerLink="/sales">Sales</a>
-        <!-- <ul class="dropdown-menu">
+      </li> -->
 
-          nav option
-        
-        </ul> -->
       <li class="nav-item">
-        <a routerLink="/pricing">Pricing</a>
+        <a routerLink="/" fragment="section1">Pricing</a>
       </li>
     </ul>
   </div>
+
+
+
   <div class="navbar-right">
     <div class="navbar-middle">
       <ul class="nav-links">
-        <li class="nav-item"><a href="https://app.optimaxsuites.com/signup">SignUp</a></li>
+        <li class="nav-item">
+          <a href="https://app.optimaxsuites.com/signup">SignUp</a>
+        </li>
       </ul>
       <button class="btn signin">Contact Us</button>
     </div>
@@ -108,12 +124,15 @@
   </div>
 </nav>
 
-<div class="mobile-menu" [ngClass]="{'active': mobileMenuActive}">
+<div class="mobile-menu" [ngClass]="{ active: mobileMenuActive }">
   <ul class="nav-links">
     <li class="nav-item">
       <a routerLink="/dashboard" (click)="toggleMobileMenu()">Features</a>
       <!-- <span class="dropdown-icon" (click)="toggleDropdown('features')">&#x25BC;</span> -->
-      <ul class="dropdown-menu" [ngClass]="{'active': activeDropdown === 'features'}">
+      <ul
+        class="dropdown-menu"
+        [ngClass]="{ active: activeDropdown === 'features' }"
+      >
         <li><a routerLink="/feature1">Feature 1</a></li>
         <li><a routerLink="/feature2">Feature 2</a></li>
       </ul>
@@ -121,14 +140,20 @@
     <li class="nav-item">
       <a routerLink="/inventory" (click)="toggleMobileMenu()">Request a Demo</a>
       <!-- <span class="dropdown-icon" (click)="toggleDropdown('demo')">&#x25BC;</span> -->
-      <ul class="dropdown-menu" [ngClass]="{'active': activeDropdown === 'demo'}">
+      <ul
+        class="dropdown-menu"
+        [ngClass]="{ active: activeDropdown === 'demo' }"
+      >
         <li><a routerLink="/demo1">Demo 1</a></li>
         <li><a routerLink="/demo2">Demo 2</a></li>
       </ul>
     </li>
     <li class="nav-item">
       <a routerLink="/sales" (click)="toggleMobileMenu()">Sales</a>
-            <ul class="dropdown-menu" [ngClass]="{'active': activeDropdown === 'sales'}">
+      <ul
+        class="dropdown-menu"
+        [ngClass]="{ active: activeDropdown === 'sales' }"
+      >
         <li><a routerLink="/sales1">Sales 1</a></li>
         <li><a routerLink="/sales2">Sales 2</a></li>
       </ul>
@@ -136,7 +161,9 @@
   </ul>
   <div class="navbar-middle">
     <ul class="nav-links">
-      <li class="nav-item"><a href="https://app.optimaxsuites.com/">Login</a></li>
+      <li class="nav-item">
+        <a href="https://app.optimaxsuites.com/">Login</a>
+      </li>
     </ul>
     <button class="btn signin">Contact Us</button>
   </div>

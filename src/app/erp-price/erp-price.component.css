@@ -5,7 +5,6 @@ body {
 .pricing-section {
     width: 85%;
     margin: 0 auto;
-    /* text-align: center; */
     padding: 50px 0;
     background-color: white;
   }
@@ -20,7 +19,6 @@ body {
     margin-bottom: 15px;
   }
   
-  /* Pricing Cards */
   .pricing-cards {
     display: flex;
     flex-wrap: wrap;
@@ -43,35 +41,9 @@ body {
     align-items: flex-start;
   }
   
-  .pricing-card i{
-    font-size: 30px;
-    color: #ADD8E6;
-  }
-  
   #basic {
     color: #ADD8E6;
-    font-size: 18px;
-  }
-  
-  #pr{
     font-size: 30px;
-    color: #4682B4; 
-  }
-  
-  
-  #pro {
-    color: #4682B4;
-    font-size: 18px;
-  }
-  
-  #pre{
-    font-size: 18px;
-    color: #00008B;
-  }
-  
-  #premium {
-    color: #00008B;
-    font-size: 18px;
   }
   
   #icon {
@@ -85,7 +57,7 @@ body {
   
   .pricing-card p {
     margin-top: auto;
-    color: #555;
+    color: #333;
   }
   
   .pricing-card:hover {
@@ -103,7 +75,7 @@ body {
   
   .price span {
     font-size: 1rem;
-    color: #555;
+    color: #333
   }
   
   .pricing-card ul {
@@ -114,15 +86,13 @@ body {
   
   .pricing-card ul li {
     margin-bottom: 10px;
-    color: #555;
+    color: #333;
   }
   
-  /* Recommended Pricing Card */
   .recommended {
     border: 2px solid #28a745;
   }
   
-  /* Button */
   .btn {
     display: inline-block;
     padding: 10px 20px;
@@ -137,13 +107,13 @@ body {
     background-color: #218838;
   }
   
-  /* Responsive Styles */
-  @media (max-width: 1024px) {
+
+  /* @media (max-width: 1024px) {
     .pricing-card {
       max-width: 45%;
       flex-basis: 45%;
     }
-  }
+  } */
   
   @media (max-width: 768px) {
     .pricing-card {

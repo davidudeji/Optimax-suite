@@ -1,17 +1,21 @@
+body {
+  font-family: "Inter", sans-serif;
+}
+.container h2{
+  color: #333;
+}
 .testimonials {
   padding: 50px 0;
-  /* background-color: #ffffff; */
   text-align: center;
-  /* background-color: #f9f9f9; */
   background-color: white;
 }
 
 .testimonials h2 {
-  font-size: 2.5em;
+  font-size: 1.5rem;
   /* margin-bottom: 40px; */
   color: #333;
   text-decoration: underline;
-  text-decoration-color: #333; /* Change the color of the underline */
+  text-decoration-color: #333; 
   text-decoration-thickness: 2px; 
   padding-bottom: 10px;
 }
@@ -54,7 +58,7 @@
 .testimonial-text {
   font-size: 1em;
   color: #666;
-  margin-bottom: 10px;
+  /* margin-bottom: 10px; */
   font-style: italic;
 }
 
@@ -62,6 +66,7 @@
   font-size: 1em;
   color: #333;
   font-weight: bold;
+  line-height: 2.5px;
 }
 
 .testimonial-image {
