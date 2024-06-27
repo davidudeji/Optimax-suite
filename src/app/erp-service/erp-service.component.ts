@@ -12,12 +12,13 @@ export class ERPServiceComponent implements AfterViewInit {
     {
       iconClass: 'fa fa-certificate',
       title: ' Generate Your Financial Statement',
-      description: 'Consolidates all your financial data from various departments, ensuring all income, expenses, assets, and liabilities are accurately recorded.'
+      description: 'OptimaX consolidates all your financial data from various departments, ensuring all income, expenses, assets, and liabilities are accurately recorded.'
     },
     {
-      iconClass: 'fas fa-cogs',
-      title: 'Customization',
-      description: 'Tailor the ERP system to fit your specific business needs and workflows.'
+      iconClass: 'fa fa-bar-chart',
+      // iconClass: 'fas fa-cogs',
+      title: 'Inventory',
+      description: ' OptimaX, optimizes inventory management through cloud-based solutions, enhancing real-time visibility and operational efficiency.'
     },
     {
       iconClass: 'fa fa-book',
@@ -26,9 +27,10 @@ export class ERPServiceComponent implements AfterViewInit {
       description: 'OptimaX simplifies bookkeeping, ensuring your financial records are accurate, up-to-date, and compliant with industry standards.'
     },
     {
-      iconClass: 'fas fa-cloud',
-      title: 'Cloud Hosting',
-      description: 'Access your ERP system from anywhere with secure and reliable cloud hosting.'
+      iconClass: 'fa fa-table',
+      // iconClass: 'fas fa-cloud',
+      title: 'Procurement',
+      description: 'OptimaX streamlines the purchasing process through cloud-based solutions, enhancing supplier management, cost control, and procurement efficiency.'
     },
     {
       iconClass: 'fas fa-life-ring',

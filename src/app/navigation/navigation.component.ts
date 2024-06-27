@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, HostListener, Renderer2 } from '@angular/core';
 
 @Component({
   selector: 'app-navigation',
@@ -6,6 +6,19 @@ import { Component } from '@angular/core';
   styleUrls: ['./navigation.component.css']
 })
 export class NavigationComponent {
+
+  isScrolled: boolean = false;
+
+  @HostListener('window:scroll', [])
+  onWindowScroll() {
+    const verticalOffset = window.pageYOffset 
+      || document.documentElement.scrollTop 
+      || document.body.scrollTop 
+      || 0;
+
+    this.isScrolled = verticalOffset > 50;
+  }
+
   mobileMenuActive: boolean = false;
   activeDropdown: string | null = null;
 

@@ -58,11 +58,11 @@ export class ERPModuleSelectionComponent implements AfterViewInit{
       const pos = module.nativeElement.getBoundingClientRect().top;
       if (pos < triggerPoint) {
         module.nativeElement.classList.add(index % 2 === 0 ? 'slide-in-left' : 'slide-in-right');
-      }
+      } 
     });
   }
 
-  selectModule(module: any) {
-    alert(`You selected: ${module.name}`);
-  }
+  // selectModule(module: any) {
+  //   alert(`You selected: ${module.name}`);
+  // }
 }

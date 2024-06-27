@@ -4,6 +4,8 @@ body {
   padding: 0;
 }
 
+
+
 .navbar {
   display: flex;
   justify-content: space-between;
@@ -14,10 +16,34 @@ body {
   width: 100%;
   position: relative;
   z-index: 1000;
+
+
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background-color: white;
+  transition: background-color 0.3s ease;
+  z-index: 1000;
+}
+
+.navbar.scrolled {
+  background-color: #224957; 
+  color: white;
+}
+
+.navbar .nav-links .nav-item a {
+  color: inherit;
+  transition: color 0.3s ease;
+}
+
+.navbar.scrolled .nav-links .nav-item a:hover {
+  color: #28a745; 
 }
 
 .navbar-left .logo {
-  height: 50px;
+  height: 40px;
+  width: 80px;
   margin-top: 4px;
 }
 
@@ -51,56 +77,102 @@ body {
   color: #28a745;
 }
 
-/* .dropdown-menu {
-  display: none;
-  position: fixed; 
-  top: 35px; 
-  left: 0;
-  width: 100vw;
-  width: 80%;
-  background-color: white;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-  padding: 1rem;
-  list-style: none;
-  z-index: 1000;
-  border-top: 2px solid gray;
-} */
-
-
 .dropdown-menu {
   display: none;
   position: fixed; 
-  /* top: 50px;  */
   top: 35px; 
-  left: 10%; 
-  width: 80%; 
-  background-color: white;
+  left: 4%;
+  width: 90%; 
+  background-color: #fff;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
   padding: 1rem;
   list-style: none;
   z-index: 1000;
-  border-top: 2px solid gray;
   border-radius: 8px;
   transition: all 0.8s ease; 
+  flex-wrap: wrap; 
+  color: #333;
 }
-
 
 .nav-item:hover .dropdown-menu {
   display: flex;
   justify-content: space-around;
+  flex-wrap: wrap; 
   margin: 0;
   border-bottom-left-radius: 8px;
   border-bottom-right-radius: 8px;
 }
 
+.container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px; 
+}
+
+.red{
+  width: 20%;
+  padding: 20px;
+  border-right: 1px solid gainsboro;
+}
+
+.red a{
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.red p:hover{
+  color: #28a745;
+}
+
+#none{
+  border-right: none;
+  background-color: gainsboro; 
+}
+
+#non{
+  border-right: none;
+}
+
+.container .red:last-child {
+  border-right: none;
+}
+
+.dropdown-menu li a{
+  font-size: 14px;
+}
+
+.gray{
+  padding-top: 50px;
+  padding-bottom: 40px;
+  text-align: center;
+  text-decoration: underline;
+}
+
 .dropdown-menu li {
-  margin-bottom: 0.5rem;
   list-style: none;
-  /* text-align: justify; */
-  /* align-items: flex-start; */
-  text-align: start;
-  align-items: start;
   color: black;
+  width: 20%; 
+  box-sizing: border-box;
+}
+
+
+.drop_div{
+  display: flex;
+  flex-wrap: wrap;
+  width: 100%;
+}
+
+.dropdown_list {
+  display: flex;
+  flex-wrap: wrap;
+  width: 100%;
+  list-style: none;
+  margin-left: 15px;  
+}
+
+.dropdown_list a{
+  font-size: 12px;
+  font-weight: 600;
 }
 
 
@@ -149,7 +221,8 @@ body {
 .mobile-menu {
   display: none;
   flex-direction: column;
-  background-color: rgba(0, 0, 0, 0.6);
+  /* background-color: rgba(0, 0, 0, 0.6); */
+  background-color: black;
   padding: 1rem;
   position: absolute;
   top: 70px;
