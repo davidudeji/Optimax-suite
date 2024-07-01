@@ -111,7 +111,7 @@ body {
 
 .red{
   width: 20%;
-  padding: 20px;
+  padding: 10px;
   border-right: 1px solid gainsboro;
 }
 
@@ -127,6 +127,7 @@ body {
 #none{
   border-right: none;
   background-color: gainsboro; 
+  
 }
 
 #non{
@@ -137,13 +138,9 @@ body {
   border-right: none;
 }
 
-.dropdown-menu li a{
-  font-size: 14px;
-}
-
 .gray{
-  padding-top: 50px;
-  padding-bottom: 40px;
+  padding-top: 40px;
+  padding-bottom: 20px;
   text-align: center;
   text-decoration: underline;
 }
@@ -171,8 +168,8 @@ body {
 }
 
 .dropdown_list a{
-  font-size: 12px;
-  font-weight: 600;
+  font-size: 14px;
+  font-weight: 500;
 }
 
 

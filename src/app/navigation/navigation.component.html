@@ -1,5 +1,6 @@
-<nav 
-  class="navbar" [ngClass]="{'scrolled': isScrolled}"
+<nav
+  class="navbar"
+  [ngClass]="{ scrolled: isScrolled }"
   (mouseenter)="toggleDropdown('features')"
   (mouseleave)="toggleDropdown(null)"
 >
@@ -9,103 +10,96 @@
   <div class="navbar-middle">
     <ul class="nav-links">
       <li class="nav-item">
-       <a routerLink="">Features</a>
+        <a routerLink="">Features</a>
         <div class="container">
-          <ul class="dropdown-menu" [ngClass]="{ active: activeDropdown === 'features' }">
+          <ul
+            class="dropdown-menu"
+            [ngClass]="{ active: activeDropdown === 'features' }"
+          >
             <div class="red">
               <!-- <li> -->
-                <h3><a routerLink="/feature1">SALEFORCE INTEGRATION</a></h3>
-                <p class="dropdown_list"><a href="">Branch and Teller</a></p>
-                <p class="dropdown_list"> <a href="">Servicing and Operation</a></p>
+              <a routerLink="/feature1"><h4>ACCOUNTING</h4></a>
+              <p class="dropdown_list"><a href="">Book keeping</a></p>
+              <p class="dropdown_list"><a href="">Chart of Accounts</a></p>
+              <p class="dropdown_list"><a href="">Bank Reconcilation</a></p>
+              <p class="dropdown_list"><a href="">XBRL</a></p>
               <!-- </li> -->
-            </div>  
+            </div>
             <div class="red">
               <!-- <li> -->
-                <h3><a routerLink="/feature2">GRAPHQL</a></h3>
-                <p class="dropdown_list"><a href="">Product Catalog</a></p>
-                <p class="dropdown_list"><a href="">Dynamic Pricing</a></p>
+              <a routerLink="/feature2"><h4>SALES</h4></a>
+              <p class="dropdown_list"><a href="">RFQ</a></p>
+              <p class="dropdown_list"><a href="">Qoutation</a></p>
+              <p class="dropdown_list"><a href="">Approvals</a></p>
               <!-- </li> -->
-            </div>         
+            </div>
             <div class="red" id="non">
               <!-- <li> -->
-                <h3><a routerLink="/feature2">SALES & MARKETING</a></h3>
-                <p class="dropdown_list"><a href="">Marketing and Web</a></p>
-                <p class="dropdown_list"><a href="">Sales and CRM</a></p>
+              <a routerLink="/feature2"><h4>PROCUREMENT</h4></a>
+              <p class="dropdown_list"><a href="">For Government</a></p>
+              <p class="dropdown_list"><a href="">For NGO</a></p>
               <!-- </li> -->
-            </div>  
+            </div>
             <div class="red" id="none">
               <!-- <li class="gray"> -->
-                <h3><a routerLink="/feature2">iXBRL INTEGRATION</a></h3>
-                <p class="dropdown_list"><a href="">iXBRL Compliance</a></p>
-                <p class="dropdown_list"><a href="">iXBRL Reporting</a></p>
-              <!-- </li> -->
-            </div>          
-            <div class="red">
-              <!-- <li> -->
-                <h3><a routerLink="/feature1">CUSTOMER ENGAGEMENT</a></h3>   
-                <p class="dropdown_list"><a href="">Branch and Teller</a></p>
-                <p class="dropdown_list"><a href="">Servicing and Operation</a></p>
+              <h3><a routerLink="/feature2">iXBRL INTEGRATION</a></h3>
+              <p class="dropdown_list"><a href="">iXBRL Compliance</a></p>
+              <p class="dropdown_list"><a href="">iXBRL Reporting</a></p>
               <!-- </li> -->
             </div>
             <div class="red">
               <!-- <li> -->
-                <h3><a routerLink="/feature2">ONBOARDING & ORIGINATION</a></h3>
-                  <p class="dropdown_list"><a href="">Product Catalog</a></p>
-                  <p class="dropdown_list"><a href="">Dynamic Pricing</a></p>
-                <!-- </li> -->
-            </div>  
-            <div class="red" id="non">
+              <a routerLink="/feature1"><h4>HR</h4></a>
+              <p class="dropdown_list"><a href="">Branch and Teller</a></p>
+              <p class="dropdown_list"><a href="">Servicing and Operation</a>
+              </p>
+              <!-- </li> -->
+            </div>
+            <div class="red">
               <!-- <li> -->
-                <h3><a routerLink="/feature2">ECOSYSTEM ENABLEMENT</a></h3>
-                <p class="dropdown_list"><a href="">Marketing and Web</a></p>
-                <p class="dropdown_list"><a href="">Sales and CRM</a></p>
+              <a routerLink="/feature1"><h4>SALEFORCE INTEGRATION</h4></a>
+              <p class="dropdown_list"><a href="">Product Catalog</a></p>
+              <p class="dropdown_list"><a href="">Dynamic Pricing</a></p>
+              <!-- </li> -->
+            </div>
+            <div class="red">
+              <!-- <li> -->
+              <a ><h4>CUSTOMER ENGAGEMENT</h4></a>
+              <p class="dropdown_list"><a href="">Marketing and Web</a></p>
+              <p class="dropdown_list"><a href="">Sales and CRM</a></p>
               <!-- </li> -->
             </div>
             <div class="red" id="none">
               <!-- <li> -->
-                <h3><a routerLink="/feature2">ANALYTICS SERVICES</a></h3>
-                <p class="dropdown_list"><a href="">iXBRL Compliance</a></p>
-                <p class="dropdown_list"><a href="">iXBRL Reporting</a></p>
+              <a routerLink="/feature2"><h4>ANALYTICS SERVICES</h4></a>
+              <p class="dropdown_list"><a href="">iXBRL Compliance</a></p>
+              <p class="dropdown_list"><a href="">iXBRL Reporting</a></p>
               <!-- </li> -->
             </div>
-           <li class="gray">
-              <a routerLink="/feature2">EXPERIENCE</a> 
-            </li> 
             <li class="gray">
-              <a routerLink="/feature2">EFFICIENCY</a> 
+              <a routerLink="/feature2">EXPERIENCE</a>
             </li>
-           <li class="gray">
-              <a routerLink="/feature2">GROWTH</a> 
-            </li>  
+            <li class="gray">
+              <a routerLink="/feature2">EFFICIENCY</a>
+            </li>
+            <li class="gray">
+              <a routerLink="/feature2">GROWTH</a>
+            </li>
           </ul>
         </div>
       </li>
-
-
-
       <li class="nav-item">
-        <a routerLink="/inventory">Request a Demo</a>
-        <ul class="dropdown-menu">
-          <li><a routerLink="/feature1">Integration with Salesforce</a></li>
-          <li><a routerLink="/feature2">GraphQL</a></li>
-
-          <li><a routerLink="/feature2">SALES & MARKETING</a></li>
-
-          <li><a routerLink="/feature2">iXBRL Integration</a></li>
-        </ul>
+        <a>Request a Demo</a>
       </li>
       <!-- <li class="nav-item">
         <a routerLink="/sales">Sales</a>
       </li> -->
 
       <li class="nav-item">
-        <a routerLink="/" fragment="section1">Pricing</a>
+        <a routerLink="/" fragment="price">Pricing</a>
       </li>
     </ul>
   </div>
-
-
-
   <div class="navbar-right">
     <div class="navbar-middle">
       <ul class="nav-links">
