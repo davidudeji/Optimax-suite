@@ -32,16 +32,16 @@ export class ERPServiceComponent implements AfterViewInit {
       title: 'Procurement',
       description: 'OptimaX streamlines the purchasing process through cloud-based solutions, enhancing supplier management, cost control, and procurement efficiency.'
     },
-    {
-      iconClass: 'fas fa-life-ring',
-      title: 'Support and Maintenance',
-      description: 'Get continuous support and maintenance to ensure your system runs smoothly.'
-    },
-    {
-      iconClass: 'fas fa-chart-pie',
-      title: 'Data Migration',
-      description: 'Seamlessly migrate your existing data to the new ERP system with minimal downtime.'
-    }
+    // {
+    //   iconClass: 'fas fa-life-ring',
+    //   title: 'Support and Maintenance',
+    //   description: 'Get continuous support and maintenance to ensure your system runs smoothly.'
+    // },
+    // {
+    //   iconClass: 'fas fa-chart-pie',
+    //   title: 'Data Migration',
+    //   description: 'Seamlessly migrate your existing data to the new ERP system with minimal downtime.'
+    // }
 
   ];
 

@@ -5,28 +5,25 @@ import { Router } from '@angular/router';
   providedIn: 'root'
 })
 export class PlanService {
-  private currentStep: number = 1;
+  private currentStep = 1;
 
   constructor(private router: Router) { }
+
+  nextStep(): void {
+    this.currentStep++;
+    this.navigateToCurrentStep();
+  }
+
+  goToStep(step: number): void {
+    this.currentStep = step;
+    this.navigateToCurrentStep();
+  }
 
   getCurrentStep(): number {
     return this.currentStep;
   }
 
-  goToStep(step: number): void {
-    this.currentStep = step;
-    this.router.navigate([`/choose-plan-step${step}`]);
-  }
-
-  nextStep(): void {
-    if (this.currentStep < 3) {
-      this.goToStep(this.currentStep + 1);
-    }
-  }
-
-  previousStep(): void {
-    if (this.currentStep > 1) {
-      this.goToStep(this.currentStep - 1);
-    }
+  private navigateToCurrentStep(): void {
+    this.router.navigate([`/choose-plan-step${this.currentStep}`]);
   }
 }

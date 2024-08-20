@@ -7,6 +7,7 @@ import {ErpPriceComponent} from './erp-price/erp-price.component';
 import { ChoosePlanStep1Component } from './choose-plan-step1/choose-plan-step1.component';
 import { ChoosePlanStep2Component } from './choose-plan-step2/choose-plan-step2.component';
 import { ChoosePlanStep3Component } from './choose-plan-step3/choose-plan-step3.component';
+import { ChoosePlanStep4Component } from './choose-plan-step4/choose-plan-step4.component';
 import { SignupComponent } from './signup/signup.component';
 
 
@@ -17,10 +18,12 @@ const routes: Routes = [
   { path: '', redirectTo: '/dashboard', pathMatch: 'full' },
   { path: 'signup', component: SignupComponent },
   { path: '', redirectTo: '/pricing', pathMatch: 'full' },
+  { path: '', redirectTo: '/pricing', pathMatch: 'full' },
   { path: 'pricing', component: ErpPriceComponent },
   { path: 'choose-plan-step1', component: ChoosePlanStep1Component },
   { path: 'choose-plan-step2', component: ChoosePlanStep2Component },
   { path: 'choose-plan-step3', component: ChoosePlanStep3Component },
+  { path: 'choose-plan-step4', component: ChoosePlanStep4Component },
   { path: '**', redirectTo: '/pricing' }
 
 ];

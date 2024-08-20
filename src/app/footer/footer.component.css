@@ -92,3 +92,13 @@ body {
     align-items: center;
   }
   
+  @media (max-width: 768px) {
+    .site-footer{
+      padding: 0 20px;
+    }
+    .footer-col {
+      flex: 100%;
+      text-align: start;
+      
+    }
+  }

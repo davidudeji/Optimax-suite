@@ -5,7 +5,7 @@ body {
 .banner {
   position: relative;
   width: 100%;
-  height: 95vh; /* Adjust height as needed for mobile */
+  height: 95vh; 
   display: flex;
   align-items: center;
   justify-content: center;
@@ -18,18 +18,18 @@ body {
   top: 0;
   left: 0;
   width: 100%;
-  height: 100%; /* Ensures carousel covers the full height */
+  height: 100%; 
   z-index: 0;
 }
 
 .carousel div {
-  height: 100%; /* Ensures each div inside the carousel takes the full height */
+  height: 100%; 
 }
 
 .carousel img {
   width: 100%;
   height: 100%;
-  object-fit: cover; /* Ensures the image covers the entire area */
+  object-fit: cover; 
 }
 
 .banner::before {
@@ -92,7 +92,7 @@ hr {
 }
 
 /* Responsive styles for tablets */
-@media (max-width: 1024px) {
+@media (max-width: 768px) {
   .banner-content {
     padding: 15px;
   }
