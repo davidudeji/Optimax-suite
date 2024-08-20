@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { PlanService } from '../plan.service';
 
 @Component({
   selector: 'app-choose-plan-step2',
@@ -6,5 +7,10 @@ import { Component } from '@angular/core';
   styleUrl: './choose-plan-step2.component.css'
 })
 export class ChoosePlanStep2Component {
+  constructor(private planService: PlanService) { }
 
+  onSubmit(): void {
+    // Add form validation and submission logic
+    this.planService.nextStep();
+  }
 }

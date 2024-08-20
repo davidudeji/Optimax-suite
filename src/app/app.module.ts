@@ -27,6 +27,8 @@ import { ChoosePlanStep1Component } from './choose-plan-step1/choose-plan-step1.
 import { ChoosePlanStep2Component } from './choose-plan-step2/choose-plan-step2.component';
 import { ChoosePlanStep3Component } from './choose-plan-step3/choose-plan-step3.component';
 import { PlanNavigationComponent } from './plan-navigation/plan-navigation.component';
+import { ChoosePlanStep4Component } from './choose-plan-step4/choose-plan-step4.component';
+import { SmallScreenNavbarComponent } from './small-screen-navbar/small-screen-navbar.component';
 
 
 @NgModule({
@@ -56,6 +58,8 @@ import { PlanNavigationComponent } from './plan-navigation/plan-navigation.compo
     ChoosePlanStep2Component,
     ChoosePlanStep3Component,
     PlanNavigationComponent,
+    ChoosePlanStep4Component,
+    SmallScreenNavbarComponent,
   ],
   imports: [
     BrowserModule,

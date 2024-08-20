@@ -4,7 +4,9 @@ body {
   padding: 0;
 }
 
-
+.nav{
+  display: block; 
+}
 
 .navbar {
   display: flex;
@@ -16,8 +18,6 @@ body {
   width: 100%;
   position: relative;
   z-index: 1000;
-
-
   position: fixed;
   top: 0;
   left: 0;
@@ -25,6 +25,7 @@ body {
   background-color: white;
   transition: background-color 0.3s ease;
   z-index: 1000;
+  cursor: pointer;
 }
 
 .navbar.scrolled {
@@ -222,10 +223,10 @@ body {
   display: none;
   flex-direction: column;
   /* background-color: rgba(0, 0, 0, 0.6); */
-  background-color: black;
+  background-color: #224957;
   padding: 1rem;
   position: absolute;
-  top: 70px;
+  top: 50px;
   left: 0;
   width: 100%;
   box-sizing: border-box;
@@ -241,7 +242,35 @@ body {
   color: white;
 }
 
+@media (max-width:368){
+  nav.navbar{
+    display: none;
+  }
+}
+
 @media (max-width: 768px) {
+  nav{
+    display: none;
+  }
+  nav.navbar{
+    display: none;
+  }
+}
+
+
+/* @media (max-width: 768px) {
+
+  nav.navbar{
+    text-align: justify;
+  }
+
+  .mobile-menu{
+    width: 100%;
+  }
+
+  .dropdown-menu{
+    display: none;
+  }
   .navbar-middle,
   .navbar-right {
     display: none;
@@ -256,6 +285,7 @@ body {
   }
 
   .mobile-menu.active {
+    width: 100%;
     display: flex;
   }
 
@@ -270,4 +300,4 @@ body {
   .mobile-menu .nav-item a{
     color: white;
   }
-}
+} */

@@ -7,7 +7,7 @@ import { PlanService } from '../plan.service';
   styleUrls: ['./plan-navigation.component.css']
 })
 export class PlanNavigationComponent {
-  steps = [1, 2, 3]; // Adjust this array based on the number of steps
+  steps = [1, 2, 3,4,5]; // Adjust this array based on the number of steps
 
   constructor(public planService: PlanService) { }
 }

@@ -12,11 +12,13 @@ body {
   .pricing-section h2 {
     margin-bottom: 5px;
     color: #333;
+    text-align: center;
   }
   
   .pricing-section p {
     color: #333;
-    margin-bottom: 15px;
+    margin-bottom: 30px;
+    text-align: center;
   }
   
   .pricing-cards {
