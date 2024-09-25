@@ -1,118 +1,169 @@
 body {
-  font-family: "Inter", sans-serif;
+  font-family: "Inter", sans-serif, "Roboto";
 }
 
 .services {
-    background-color: white;
-    text-align: center;
-    margin-top: 0 auto;
+  text-align: center;
+  margin-top: 0 auto;
+  padding-top: 25px;
+  background-color: white;
+  padding-bottom: 80px;
+}
+
+.services h2 {
+  font-size: 2.1em;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.services p {
+  margin-bottom: 20px;
+  color: #333;
+  flex-wrap: wrap;
+  font-size: 1.2em;
+  font-weight: 390;
+}
+.service-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  padding-top: 30px;
+}
+
+.list {
+  font-size: 0.7em;
+}
+
+.service-item {
+  background-color: white;
+  border-radius: 10px;
+  padding: 20px;
+  width: 250px;
+  transition: transform 0.3s, box-shadow 0.3s;
+  opacity: 0;
+  transform: translateX(-100%);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.service-item:nth-child(even) {
+  transform: translateX(100%);
+}
+
+@keyframes slideInLeft {
+  to {
+    opacity: 1;
+    transform: translateX(0);
   }
-  
+}
+
+@keyframes slideInRight {
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.slide-in-left {
+  animation: slideInLeft 1s forwards;
+}
+
+.slide-in-right {
+  animation: slideInRight 1s forwards;
+}
+
+.service-item:hover {
+  transform: translateY(-10px);
+}
+
+.service-icon {
+  font-size: 1.5em;
+  /* color: #28a745; */
+  color: #fff;
+  margin-bottom: 15px;
+  transition: color 0.3s;
+  margin-right: 190px;
+  padding-top: 5px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  font-size: 1.5em;
+  align-self: flex-start;
+  border: 2px solid #224957; /* Added border */
+  border-radius: 50%; /* Makes it circular */
+  padding: 10px; /* Adds some space inside the border */
+  background-color: #007bff;
+}
+
+.service-item:hover .service-icon {
+  /* color: #1e7e34; */
+  color: #ece8e8;
+}
+
+.service-item h3 {
+  font-size: 1.5em;
+  color: #333;
+  margin-bottom: 10px;
+  padding-top: 0px;
+  padding-top: 5px;
+  margin-top: 5px;
+  font-size: 1.2em;
+  font-weight: 500;
+  text-align: left; /* Added to align text to the left */
+  width: 100%;
+}
+
+.service-item p {
+  color: #666;
+  word-spacing: 4px;
+  margin-top: 20px;
+  text-align: left; /* Added to align text to the left */
+  width: 100%;
+  font-size: 0.9em;
+}
+
+@media (max-width: 678px) {
   .services h2 {
-    font-size: 2.5em;
-    margin-bottom: 20px;
-    color: #333;
-  }
-  
-  .services p{
-    font-size: 1.2em;
-    margin-bottom: 20px;
-    color: #333;
-  }
-  .service-list {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 20px;
-  }
-  
-  .service-item {
-    background-color: white;
-    border-radius: 10px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    padding: 20px;
-    width: 250px;
-    text-align: center;
-    transition: transform 0.3s, box-shadow 0.3s;
-    opacity: 0;
-    transform: translateX(-100%);
-  }
-  
-  .service-item:nth-child(even) {
-    transform: translateX(100%);
-  }
-  
-  @keyframes slideInLeft {
-    to {
-      opacity: 1;
-      transform: translateX(0);
-    }
-  }
-  
-  @keyframes slideInRight {
-    to {
-      opacity: 1;
-      transform: translateX(0);
-    }
-  }
-  
-  .slide-in-left {
-    animation: slideInLeft 1s forwards;
-  }
-  
-  .slide-in-right {
-    animation: slideInRight 1s forwards;
-  }
-  
-  .service-item:hover {
-    transform: translateY(-10px);
-    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
-  }
-  
-  .service-icon {
-    font-size: 3em;
-    /* color: #28a745; */
-    color: #224957;
-    margin-bottom: 15px;
-    transition: color 0.3s;
-  }
-  
-  .service-item:hover .service-icon {
-    /* color: #1e7e34; */
-    color: #28a745;
-  }
-  
-  .service-item h3 {
-    font-size: 1.5em;
-    color: #333;
+    width: 90%;
+    padding-bottom: 10px;
     margin-bottom: 10px;
   }
-  
-  .service-item p {
+
+  .services p {
+    width: 90%;
+    margin: auto;
+    margin-top: 10px;
+    margin-bottom: 15px;
+    padding-top: 10px;
+    font-weight: 300;
     font-size: 1em;
-    color: #666;
+    align-items: center;
+    padding-left: 30px;
+    padding-right: 30px;
   }
-
-  @media (max-width: 678px){
-    .services h2{  
-      width: 90%; 
-      padding-bottom: 10px;
-      margin-bottom: 10px;  
-    }
-
-    .services p{  
-      width: 90%;
-      margin: auto; 
-      margin-top: 10px;
-      margin-bottom: 15px;  
-    }
-    .service-list{
-      width: 90%;
-      margin: 0 auto;
-    }
-    .service-item{
-      width: 90%;
-      margin: 0 auto;
-    }
+  .service-list {
+    width: 90%;
+    margin: 0 auto;
   }
-  
+  .service-item {
+    width: 90%;
+    margin: 0 auto;
+  }
+}
+
+/* General styles for service items */
+.service-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.service-item h3 {
+  font-size: 1.2em;
+  color: #333;
+  margin-bottom: 10px;
+  padding-top: 5px;
+  margin-top: 5px;
+  font-weight: 500;
+  align-self: flex-start; /* Added to align title to the left */
+  width: 100%; /* Added to ensure full width */
+}

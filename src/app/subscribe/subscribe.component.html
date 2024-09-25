@@ -1,16 +1,45 @@
-<div class="subscribe-section">
-    <div class="subscribe-left">
-      <video controls>
-        <source src="assets/demo-video.mp4" type="video/mp4">
+<div class="subscribe-container">
+  <div class="subscribe-left">
+    <div class="video-player-container">
+      <video
+        #videoPlayer
+        [src]="videoSource"
+        controls
+        (play)="isPlaying = true"
+        (pause)="isPlaying = false"
+      >
         Your browser does not support the video tag.
       </video>
-    </div>
-    <div class="subscribe-right">
-      <h3>Subscribe to Our Newsletter</h3>
-      <p>Stay updated with our latest news and updates. Enter your email address below to subscribe to our newsletter.</p>
-      <label>Email</label>
-      <input type="email" placeholder="Enter your email" />
-      <button class="btn">Subscribe</button>
+      <div class="video-controls">
+        <p>Current Time: {{ currentTime | number : "1.0-0" }} seconds</p>
+      </div>
     </div>
   </div>
-  
+
+  <div class="subscribe-right">
+    <h2 class="subscribe-title">Subscribe to Our Newsletter</h2>
+    <p></p>
+    <form (ngSubmit)="onSubmit()" class="subscribe-form">
+      <label for="email" class="email-label">Enter your email:</label>
+      <input
+        type="email"
+        id="email"
+        [(ngModel)]="email"
+        (ngModelChange)="updateEmail($event)"
+        required
+        class="email-input"
+        placeholder="you@example.com"
+      />
+      <button type="submit" class="subscribe-button" [disabled]="isSubscribing">
+        {{ isSubscribing ? "Subscribing..." : "Subscribe" }}
+      </button>
+    </form>
+
+    <div *ngIf="subscriptionSuccess" class="success-message">
+      Thank you for subscribing!
+    </div>
+    <div *ngIf="subscriptionError" class="error-message">
+      {{ subscriptionError }}
+    </div>
+  </div>
+</div>

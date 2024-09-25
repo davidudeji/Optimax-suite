@@ -1,0 +1,73 @@
+body {
+  font-family: "Inter", sans-serif;
+}
+
+.subscribe-container {
+  display: flex; /* Use flexbox for layout */
+  flex-wrap: wrap; /* Allow wrapping for responsiveness */
+  justify-content: space-between; /* Space between columns */
+  align-items: flex-start; /* Align items to the start */
+  padding: 20px;
+  background-image: url("/assets/images/optimaxx.jpg"); /* Set the background image */
+  background-size: cover; /* Cover the entire container */
+  background-position: center; /* Center the background image */
+  border: none;
+  border-radius: 8px;
+
+  margin: 40px auto; /* Center the section */
+  /* Limit the width */
+}
+
+.subscribe-left,
+.subscribe-right {
+  flex: 1 1 45%; /* Adjusted for better spacing */
+  box-sizing: border-box;
+  padding: 10px;
+
+  border-radius: 8px;
+}
+
+.video-player-container {
+  margin-bottom: 20px; /* Space below video player */
+}
+
+.video-container {
+  background-color: #f0f0f0;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+video {
+  width: 100%; /* Full width for the video */
+  display: block;
+}
+
+.video-controls {
+  text-align: center; /* Center the controls */
+  margin-top: 10px; /* Space above controls */
+}
+
+.subscribe-right {
+  max-width: 100%; /* Ensure it takes full width */
+}
+
+.subscribe-title {
+  margin-top: 0;
+  color: #333;
+  text-align: center;
+  font-size: 1.5rem;
+}
+
+.subscribe-right p {
+  text-align: justify; /* Justify the text for neat alignment */
+  line-height: 1.6; /* Increase line height for better readability */
+  margin-top: 10px;
+}
+
+@media (max-width: 768px) {
+  .subscribe-left,
+  .subscribe-right {
+    flex: 1 1 100%; /* Stack columns on smaller screens */
+    padding: 10px 0;
+  }
+}

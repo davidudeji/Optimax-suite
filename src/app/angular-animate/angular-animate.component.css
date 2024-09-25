@@ -1,5 +1,5 @@
 body {
-  font-family: "Inter", sans-serif;
+  font-family: "Inter", sans-serif, "Roboto";
 }
 
 .erp-section {
@@ -7,6 +7,12 @@ body {
   justify-content: space-between;
   padding: 50px;
   position: relative;
+  box-sizing: content-box;
+  padding-top: 25px;
+  margin-top: 100px;
+  background-color: #fbd304;
+  overflow: hidden; /* Add this */
+  margin-bottom: 100px;
 }
 
 .erp-image-left,
@@ -19,11 +25,13 @@ body {
   width: 100%;
   height: auto;
   display: block;
+  margin-bottom: 20px;
 }
 
 .erp-image-left {
   transform: translateX(-100%);
   transition: transform 1s ease-out;
+  border-radius: 20px 20px;
 }
 
 .erp-writeup-right {
@@ -33,14 +41,18 @@ body {
 
 .erp-writeup-right h2 {
   /* margin-top: 10px; */
-  text-align: center;
+  font-weight: 900;
+  font-size: 30px;
+  color: #333333e5;
 }
 
 .erp-writeup-right p {
-  text-align: justify;
-  font-size: 17px;
-  color: #333;
-  font-weight: 500;
+  font-size: 16px;
+  flex-wrap: nowrap;
+  gap: 10px;
+  color: #333333e5;
+  font-weight: 400;
+  word-spacing: 5px;
 }
 
 .slide-in-left {
@@ -61,26 +73,51 @@ body {
   .erp-image-left,
   .erp-writeup-right {
     width: 100%;
-    margin-bottom: 10px;
   }
 
   .erp-image-left {
-    transform: translateX(0); /* Ensure the transformations are reset on mobile */
+    transform: translateX(
+      0
+    ); /* Ensure the transformations are reset on mobile */
+    border-radius: 10px;
   }
 
   .erp-writeup-right {
-    transform: translateX(0); /* Ensure the transformations are reset on mobile */
+    transform: translateX(
+      0
+    ); /* Ensure the transformations are reset on mobile */
   }
 
   .slide-in-left,
   .slide-in-right {
-    transform: translateX(0); /* Ensure the transformations are reset on mobile */
+    transform: translateX(
+      0
+    ); /* Ensure the transformations are reset on mobile */
   }
 
   .erp-writeup-right h2 {
     margin-top: 20px; /* Adjust the margin for smaller screens */
   }
-  .content-wrapper p{
+  .content-wrapper p {
     text-align: start;
+  }
+}
+
+.erp-section::before {
+  content: "";
+  position: absolute;
+  width: 75%;
+  height: 200%;
+  background: radial-gradient(circle, #efebce 0%, #f0ebca 50%, #c2e0ff 100%);
+  top: 0;
+  left: -70px;
+  right: 0;
+  z-index: -1;
+  border-radius: 100%;
+}
+
+@media (max-width: 768px) {
+  .erp-section::before {
+    display: none;
   }
 }

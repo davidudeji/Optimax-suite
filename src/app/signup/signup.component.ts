@@ -1,10 +1,83 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
 
 @Component({
   selector: 'app-signup',
   templateUrl: './signup.component.html',
-  styleUrl: './signup.component.css'
+  styleUrls: ['./signup.component.css'],
 })
-export class SignupComponent {
+export class SignupComponent implements OnInit {
+  isSignUp = true; // Toggle between Sign Up and Sign In
+  contact = {
+    Username: '',
+    Email: '',
+    Password: '',
+    ConfirmPassword: '',
+  };
+  message = '';
 
+  constructor(private http: HttpClient) {}
+
+  ngOnInit(): void {
+    // Initialization logic can go here if needed
+  }
+
+  toggleMode(): void {
+    this.isSignUp = !this.isSignUp;
+    this.message = ''; // Clear any existing messages
+  }
+
+  handleSubmit(): void {
+    if (this.isSignUp) {
+      this.signUp();
+    } else {
+      this.signIn();
+    }
+  }
+
+  private signUp(): void {
+    if (this.contact.Password !== this.contact.ConfirmPassword) {
+      this.message = 'Passwords do not match.';
+      return;
+    }
+
+    this.http
+      .post('https://be.optimaxsuites.com/x/api/v2/auth/signup', {
+        username: this.contact.Username,
+        email: this.contact.Email,
+        password: this.contact.Password,
+        apiKey: 'ApiKey fefb4b28df82025b62362bce051d41a2',
+        project: 'ERP',
+      })
+      .subscribe({
+        next: (response: any) => {
+          this.message = `Successfully signed up as ${this.contact.Username}`;
+        },
+        error: (error) => {
+          this.message = `Sign Up failed: ${
+            error.error.message || error.message
+          }`;
+        },
+      });
+  }
+
+  private signIn(): void {
+    this.http
+      .post('https://be.optimaxsuites.com/x/api/v2/auth/signin', {
+        username: this.contact.Username,
+        password: this.contact.Password,
+        apiKey: 'ApiKey fefb4b28df82025b62362bce051d41a2',
+        project: 'ERP',
+      })
+      .subscribe({
+        next: (response: any) => {
+          this.message = `Welcome back, ${this.contact.Username}`;
+        },
+        error: (error) => {
+          this.message = `Sign In failed: ${
+            error.error.message || error.message
+          }`;
+        },
+      });
+  }
 }

@@ -1,85 +1,106 @@
 body {
   font-family: "Inter", sans-serif;
 }
+
 .features {
-    padding: 50px 20px;
-    background-color: white;
-    text-align: center;
-  }
-  
-  .features h2 {
-    font-size: 2.5em;
-    margin-bottom: 40px;
-    color: #333;
-  }
+  padding: 50px 20px;
+  text-align: center;
+  color: #333333e5;
+  background-color: white;
+}
 
-  .bold{
-    color: #2eb772;
-    font-style: italic;
-  }
-  
-  .feature-list {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 20px;
-    position: relative;
-  }
-  
-  .feature-item {
-    background-color: #f7f7f7;
-    border-radius: 10px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    padding: 20px;
-    width: 250px;
-    text-align: center;
-    transition: transform 1s cubic-bezier(0.68, -0.55, 0.265, 1.55), box-shadow 3s ease; /* Slowed down the transition time */
-    position: relative;
+.bold {
+  color: #333333e5;
+}
+
+.features h2 {
+  font-size: 2.1em;
+  margin-bottom: 40px;
+  color: #333;
+}
+
+.bold {
+  color: #2eb772;
+  font-style: italic;
+}
+
+.feature-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  justify-content: center;
+  position: relative;
+  margin: 50px auto;
+  max-width: 850px; /* Reduce the maximum width for the feature list */
+}
+
+.feature-item {
+  background-color: #fffffff8;
+  border-radius: 5px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+  text-align: center;
+  transition: transform 1s cubic-bezier(0.68, -0.55, 0.265, 1.55),
+    box-shadow 3s ease; /* Slowed down the transition time */
+  position: relative;
+  opacity: 0;
+  transform: translateY(-60px);
+  animation: fadeInUp 5s ease forwards;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 300px; /* Set a maximum width for each feature item */
+}
+
+@keyframes fadeInUp {
+  from {
     opacity: 0;
-    transform: translateY(-60px);
-    animation: fadeInUp 5s ease forwards;
+    transform: translateY(-80px);
   }
-  
-  @keyframes fadeInUp {
-    from {
-      opacity: 0;
-      transform: translateY(-80px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
-  
-  .feature-item:hover {
-    transform: translateY(-40px);
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2); 
+}
+
+.feature-item:hover {
+  transform: translateY(-40px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+.feature-image {
+  width: 100%; /* Make the image take the full width of the feature item */
+  height: auto;
+  border-radius: 5px;
+  margin-bottom: 15px; /* Add bottom margin */
+}
+
+.feature-item h3 {
+  font-size: 1.2em;
+  color: #333;
+  margin-bottom: 10px;
+  margin-top: 10px;
+}
+
+.feature-item p {
+  font-size: 0.9em;
+  color: #666;
+}
+
+@media (max-width: 1024px) {
+  .feature-list {
+    grid-template-columns: repeat(2, 1fr);
+    margin: 50px 20px;
   }
-  
-  .feature-icon {
-    font-size: 3em;
-    color: #224957;
-    margin-bottom: 15px;
-  }
-  
-  .feature-item:hover .feature-icon {
-    color: #28a745;
-  }
-  
-  .feature-item h3 {
-    font-size: 1.5em;
-    color: #333;
-    margin-bottom: 10px;
-  }
-  
-  .feature-item p {
-    font-size: 1em;
-    color: #666;
+}
+
+@media (max-width: 678px) {
+  .feature-list {
+    grid-template-columns: 1fr;
+    margin: 50px 10px;
   }
 
-  @media (max-width: 678px){
-    .feature-item{
-      width: 90%;
-    }
+  .feature-item {
+    width: 100%;
   }
-  
+}

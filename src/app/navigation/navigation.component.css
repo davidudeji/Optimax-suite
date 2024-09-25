@@ -1,11 +1,11 @@
 body {
-  font-family: "Inter", sans-serif;
+  font-family: "Inter", sans-serif, "Roboto";
   margin: 0;
   padding: 0;
 }
 
-.nav{
-  display: block; 
+.nav {
+  display: block;
 }
 
 .navbar {
@@ -13,8 +13,10 @@ body {
   justify-content: space-between;
   align-items: center;
   background-color: white;
-  color: #28a745;
-  height: 50px;
+  color: black;
+  height: 70px;
+  font-size: 20px;
+  font-weight: 200;
   width: 100%;
   position: relative;
   z-index: 1000;
@@ -26,11 +28,15 @@ body {
   transition: background-color 0.3s ease;
   z-index: 1000;
   cursor: pointer;
+  border-radius: 5px;
+  margin-right: 10px;
+  padding-left: 10px;
+  border: none;
 }
 
 .navbar.scrolled {
-  background-color: #224957; 
-  color: white;
+  font-size: 20px;
+  font-weight: 200;
 }
 
 .navbar .nav-links .nav-item a {
@@ -39,19 +45,31 @@ body {
 }
 
 .navbar.scrolled .nav-links .nav-item a:hover {
-  color: #28a745; 
+  color: #28a745;
 }
 
 .navbar-left .logo {
-  height: 40px;
-  width: 80px;
+  height: 100%;
+  width: 100px;
   margin-top: 4px;
+  border-radius: 5px;
+  margin-right: 50px;
+  margin-bottom: 2px;
+}
+
+.navbar-right {
+  display: flex;
+  align-items: center;
+  height: 40px;
+  margin-top: 4px;
+  padding-right: 20px;
 }
 
 .navbar-middle {
   display: flex;
   justify-content: center;
   align-items: center;
+  border: none;
 }
 
 .nav-links {
@@ -75,30 +93,30 @@ body {
 }
 
 .nav-item a:hover {
-  color: #28a745;
+  color: #b8bedd;
 }
 
 .dropdown-menu {
   display: none;
-  position: fixed; 
-  top: 35px; 
+  position: fixed;
+  top: 58px;
   left: 4%;
-  width: 90%; 
+  width: 90%;
   background-color: #fff;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
   padding: 1rem;
   list-style: none;
   z-index: 1000;
   border-radius: 8px;
-  transition: all 0.8s ease; 
-  flex-wrap: wrap; 
-  color: #333;
+  transition: all 0.8s ease;
+  flex-wrap: wrap;
+  color: #007bff;
 }
 
 .nav-item:hover .dropdown-menu {
   display: flex;
   justify-content: space-around;
-  flex-wrap: wrap; 
+  flex-wrap: wrap;
   margin: 0;
   border-bottom-left-radius: 8px;
   border-bottom-right-radius: 8px;
@@ -107,30 +125,29 @@ body {
 .container {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 10px; 
+  gap: 10px;
 }
 
-.red{
+.red {
   width: 20%;
   padding: 20px;
   border-right: 1px solid gainsboro;
 }
 
-.red a{
+.red a {
   font-size: 15px;
   font-weight: 500;
 }
 
-.red p:hover{
-  color: #28a745;
+.red p:hover {
+  color: rgb(209, 195, 195);
 }
 
-#none{
+#none {
   border-right: none;
-  background-color: gainsboro; 
 }
 
-#non{
+#non {
   border-right: none;
 }
 
@@ -138,11 +155,11 @@ body {
   border-right: none;
 }
 
-.dropdown-menu li a{
+.dropdown-menu li a {
   font-size: 14px;
 }
 
-.gray{
+.gray {
   padding-top: 50px;
   padding-bottom: 40px;
   text-align: center;
@@ -151,13 +168,12 @@ body {
 
 .dropdown-menu li {
   list-style: none;
-  color: black;
-  width: 20%; 
+  color: #007bff;
+  width: 20%;
   box-sizing: border-box;
 }
 
-
-.drop_div{
+.drop_div {
   display: flex;
   flex-wrap: wrap;
   width: 100%;
@@ -168,30 +184,49 @@ body {
   flex-wrap: wrap;
   width: 100%;
   list-style: none;
-  margin-left: 15px;  
+  margin-left: 15px;
 }
 
-.dropdown_list a{
+.dropdown_list a {
   font-size: 12px;
   font-weight: 600;
 }
 
-
 .btn {
   padding: 0.5rem 1rem;
-  font-size: 1rem;
+  font-size: 0.9rem;
   border: none;
-  background-color: #28a745;
+  background-color: #007bff;
   color: white;
   cursor: pointer;
-  transition: transform 0.3s, box-shadow 0.3s;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  display: inline-block;
 }
 
 .btn.signin {
-  background-color: #28a745;
+  background-color: #007bff;
   color: white;
+  border-radius: 10px;
+  padding: 0 16px; /* Adjusted padding to only apply to left and right */
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  box-shadow: 0 2px 4px rgba(40, 167, 69, 0.2);
+  transition: all 0.3s ease;
+  height: 50px;
+  line-height: 35px; /* Set line-height to match the height of the button */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 30px;
+  margin-bottom: 5px;
 }
 
+.btn.signin:active {
+  transform: translateY(1px);
+  box-shadow: 0 1px 2px rgba(40, 167, 69, 0.2);
+}
 .btn:hover {
   transform: translateY(-3px);
 }
@@ -242,21 +277,20 @@ body {
   color: white;
 }
 
-@media (max-width:368){
-  nav.navbar{
+@media (max-width: 368) {
+  nav.navbar {
     display: none;
   }
 }
 
 @media (max-width: 768px) {
-  nav{
+  nav {
     display: none;
   }
-  nav.navbar{
+  nav.navbar {
     display: none;
   }
 }
-
 
 /* @media (max-width: 768px) {
 

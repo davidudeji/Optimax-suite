@@ -1,84 +1,119 @@
 body {
   font-family: "Inter", sans-serif;
 }
-.subscribe-section {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    padding: 20px;
-    background-color: #f9f9f9;
-    border: 1px solid #ddd;
-    border-radius: 8px;
-    box-shadow: 0 4px 8px #0000001a;
-    margin-top: 40px;
-    margin-bottom: 40px;
-    height: auto;
-  }
-  
+
+.subscribe-container {
+  display: flex; /* Use flexbox for layout */
+  flex-wrap: wrap; /* Allow wrapping for responsiveness */
+  justify-content: space-between; /* Space between columns */
+  align-items: flex-start; /* Align items to the start */
+  padding: 20px;
+  background-color: #f9f9f9;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px #0000001a;
+  margin: 40px auto; /* Center the section */
+  max-width: 1200px; /* Limit the width */
+}
+
+.subscribe-left,
+.subscribe-right {
+  flex: 1 1 45%; /* Adjusted for better spacing */
+  box-sizing: border-box;
+  padding: 10px;
+}
+
+.video-player-container {
+  margin-bottom: 20px; /* Space below video player */
+}
+
+.video-container {
+  background-color: #f0f0f0;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+video {
+  width: 100%; /* Full width for the video */
+  display: block;
+}
+
+.video-controls {
+  text-align: center; /* Center the controls */
+  margin-top: 10px; /* Space above controls */
+}
+
+.subscribe-right {
+  max-width: 100%; /* Ensure it takes full width */
+}
+
+.subscribe-title {
+  margin-top: 0;
+  color: #333;
+  text-align: center;
+  font-size: 1.5rem;
+}
+
+.subscribe-form {
+  display: flex;
+  flex-direction: column; /* Stack form elements vertically */
+}
+
+.email-label {
+  color: #333;
+  font-weight: bold;
+}
+
+.email-input {
+  width: 100%; /* Full width for the input */
+  padding: 10px;
+  margin-top: 10px;
+  margin-bottom: 10px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  box-sizing: border-box;
+  outline: none;
+}
+
+.subscribe-button {
+  padding: 10px 20px;
+  background-color: #28a745;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  width: 100%; /* Full width for the button */
+}
+
+.subscribe-button:hover {
+  background-color: #218838;
+}
+
+.success-message {
+  color: #28a745;
+  margin-top: 1rem;
+  padding: 0.5rem;
+  background-color: #d4edda;
+  border: 1px solid #c3e6cb;
+  border-radius: 4px;
+  text-align: center; /* Center the success message */
+}
+
+.error-message {
+  color: #dc3545;
+  margin-top: 1rem;
+  padding: 0.5rem;
+  background-color: #f8d7da;
+  border: 1px solid #f5c6cb;
+  border-radius: 4px;
+  text-align: center; /* Center the error message */
+}
+
+@media (max-width: 768px) {
   .subscribe-left,
   .subscribe-right {
-    flex: 1 1 50%;
-    box-sizing: border-box;
-    padding: 10px;
+    flex: 1 1 100%; /* Stack columns on smaller screens */
+    padding: 10px 0;
   }
-  
-  .subscribe-left video {
-    width: 100%;
-    border-radius: 8px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-  }
-  
-  .subscribe-right {
-    max-width: 100%;
-  }
-  
-  .subscribe-right h3 {
-    margin-top: 0;
-    color:#333;
-    text-align: center;
-  }
-  
-  .subscribe-right p {
-    color: #333;
-  }
-  
-  .subscribe-right input {
-    width: 100%;
-    padding: 10px;
-    margin-top: 10px;
-    margin-bottom: 10px;
-    border: 1px solid #ddd;
-    border-radius: 4px;
-    box-sizing: border-box;
-    outline: none;
-  }
-
-  .subscribe-right label{
-    color: #333;
-    font-weight: bold;
-  }
-  
-  .subscribe-right .btn {
-    padding: 10px 20px;
-    background-color: #28a745;
-    color: white;
-    border: none;
-    border-radius: 4px;
-    cursor: pointer;
-    transition: background-color 0.3s ease;
-    width: 100%;
-  }
-  
-  .subscribe-right .btn:hover {
-    background-color: #218838;
-  }
-  
-  @media (max-width: 768px) {
-    .subscribe-left,
-    .subscribe-right {
-      flex: 1 1 100%;
-      padding: 10px 0;
-    }
-  }
-  
+}

@@ -29,7 +29,18 @@ import { ChoosePlanStep3Component } from './choose-plan-step3/choose-plan-step3.
 import { PlanNavigationComponent } from './plan-navigation/plan-navigation.component';
 import { ChoosePlanStep4Component } from './choose-plan-step4/choose-plan-step4.component';
 import { SmallScreenNavbarComponent } from './small-screen-navbar/small-screen-navbar.component';
-
+import { ContactUsComponent } from './contact-us/contact-us.component';
+import { FormsModule } from '@angular/forms';
+import { HttpBackend, HttpClientModule } from '@angular/common/http';
+import { FeaturesComponent } from './features/features.component';
+import { FinancialComponent } from './financial/financial.component';
+import { BackgroundComponent } from './background/background.component';
+import { KeyrollComponent } from './keyroll/keyroll.component';
+import { UsecaseComponent } from './usecase/usecase.component';
+import { HeroComponent } from './hero/hero.component';
+import { TestimoniesComponent } from './testimonies/testimonies.component';
+import { CorevaluesComponent } from './corevalues/corevalues.component';
+import { OpenAIService } from './openai.service';
 
 @NgModule({
   declarations: [
@@ -49,7 +60,6 @@ import { SmallScreenNavbarComponent } from './small-screen-navbar/small-screen-n
     ERPServiceComponent,
     BannerComponent,
     QComponent,
-    SubscribeComponent,
     CounterSectionComponent,
     StaffsComponent,
     ErpPriceComponent,
@@ -60,12 +70,24 @@ import { SmallScreenNavbarComponent } from './small-screen-navbar/small-screen-n
     PlanNavigationComponent,
     ChoosePlanStep4Component,
     SmallScreenNavbarComponent,
+    FeaturesComponent,
+    FinancialComponent,
+    BackgroundComponent,
+    KeyrollComponent,
+    UsecaseComponent,
+    HeroComponent,
+    TestimoniesComponent,
+    CorevaluesComponent,
   ],
   imports: [
     BrowserModule,
-    AppRoutingModule
+    AppRoutingModule,
+    SubscribeComponent,
+    FormsModule,
+    ContactUsComponent,
+    HttpClientModule,
   ],
   providers: [],
-  bootstrap: [AppComponent]
+  bootstrap: [AppComponent],
 })
-export class AppModule { }
+export class AppModule {}
