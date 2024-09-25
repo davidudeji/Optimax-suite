@@ -1,0 +1,34 @@
+.finance {
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch; /* Ensure both sides stretch to the same height */
+  padding: 20px;
+  background-color: #b2dbbf;
+  margin-top: 75px;
+}
+
+.right {
+  flex: 1;
+  padding: 20px;
+  display: flex;
+  flex-direction: column; /* Stack the heading and paragraph vertically */
+  justify-content: center; /* Center the content vertically */
+  margin-left: 70px;
+  word-spacing: 3px;
+  font-size: 1.2rem;
+}
+
+.left {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-right: 70px;
+}
+
+.left img {
+  width: 80%; /* Ensure the image takes the full width of the left side */
+  height: 75%; /* Ensure the image takes the full height of the left side */
+  object-fit: cover; /* Cover the area without stretching */
+  border-radius: 8px;
+}

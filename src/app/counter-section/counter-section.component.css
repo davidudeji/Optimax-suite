@@ -4,35 +4,42 @@ body {
 .counter-section-container {
   padding: 20px;
   background-color: white;
-  border-radius: 8px;
+  border-radius: 12px;
   max-width: 1200px;
-  margin: 0 auto;
-  margin-top: 30px;
+  margin: 60px auto;
+  margin-top: 80px;
   margin-bottom: 100px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
 }
 
 .counter-header {
   text-align: center;
   margin-bottom: 20px;
+  color: #333;
+  font-size: 2em;
 }
 
 .counter-header h3 {
-  font-size: 2rem;
+  font-size: 1em;
   color: #333;
   margin: 0;
+  margin-top: 10px;
 }
 
 .counter-header p {
-  font-size: 1.4rem;
+  font-size: 1.5rem;
+  font-weight: 300;
   color: #555;
   margin: 10px 0 0;
-  margin-bottom: 5px;
+  margin-bottom: 15px;
+  margin-top: 10px;
 }
 
 .counter-section {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  padding-top: 20px;
 }
 
 .counter-item {
@@ -53,16 +60,17 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
-  width: 72px;
-  height: 72px;
-  background-color: #333;
+  width: 60px;
+  height: 60px;
+  background-color: #6f2dbd;
   border-radius: 50%;
-  margin-right: 16px;
+  margin-right: 80px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
 }
 
 .icon-container i {
   color: white;
-  font-size: 2rem;
+  font-size: 1.5rem;
 }
 
 .counter-info {
@@ -72,22 +80,24 @@ body {
 }
 
 .counter-value {
-  font-size: 2rem;
+  font-size: 1.7rem;
   /* color: #28a745; */
   color: #333;
   font-weight: bold;
+  margin-right: 80px;
 }
 
 .counter-label {
-  font-size: 1.8rem;
+  font-size: 1rem;
   color: #555;
   margin-top: 8px;
+  margin-right: 80px;
 }
 
 .separator {
   height: 70px;
   width: 2px;
-  background-color: #ccc;
+  background-color: #816060;
   position: absolute;
   right: 0;
   top: 50%;

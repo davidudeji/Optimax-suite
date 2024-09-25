@@ -1,3 +1,31 @@
+<div class="live-chat-icon" (click)="toggleChat()" *ngIf="!isChatVisible">
+  💬
+</div>
+
+<div class="chat-window" *ngIf="isChatVisible">
+  <div class="chat-header">
+    <h2>Live Chat</h2>
+    <button (click)="toggleChat()">Close</button>
+  </div>
+  <div class="chat-body">
+    <div
+      *ngFor="let message of messages"
+      [ngClass]="{
+        assistant: message.role === 'assistant',
+        user: message.role === 'user'
+      }"
+    >
+      <div class="message-content">
+        {{ message.content }}
+      </div>
+    </div>
+  </div>
+  <div class="chat-footer">
+    <input [(ngModel)]="message" placeholder="Type your message..." />
+    <button (click)="sendMessages()">Send</button>
+  </div>
+</div>
+<!--
 <div class="live-chat-icon" (click)="toggleChat()">
   <i class="fa-solid fa-message"></i>
 </div>
@@ -8,10 +36,11 @@
     <button (click)="toggleChat()">Close</button>
   </div>
   <div class="chat-body">
-    <!-- Chat messages and content -->
+    <!-- Chat messages and content 
   </div>
   <div class="chat-footer">
     <input type="text" placeholder="Type your message here...">
     <button>Send</button>
   </div>
 </div>
+-->

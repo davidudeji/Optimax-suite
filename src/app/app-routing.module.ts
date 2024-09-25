@@ -1,15 +1,18 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
-import { NavigationComponent} from './navigation/navigation.component';
-import {HomeComponent} from './home/home.component';
-import {DashboardComponent} from './dashboard/dashboard.component';
-import {ErpPriceComponent} from './erp-price/erp-price.component';
+import { NavigationComponent } from './navigation/navigation.component';
+import { HomeComponent } from './home/home.component';
+import { DashboardComponent } from './dashboard/dashboard.component';
+import { ErpPriceComponent } from './erp-price/erp-price.component';
 import { ChoosePlanStep1Component } from './choose-plan-step1/choose-plan-step1.component';
 import { ChoosePlanStep2Component } from './choose-plan-step2/choose-plan-step2.component';
 import { ChoosePlanStep3Component } from './choose-plan-step3/choose-plan-step3.component';
 import { ChoosePlanStep4Component } from './choose-plan-step4/choose-plan-step4.component';
 import { SignupComponent } from './signup/signup.component';
-
+import { ContactUsComponent } from './contact-us/contact-us.component';
+import { FeaturesComponent } from './features/features.component';
+import { FinancialComponent } from './financial/financial.component';
+import { TestimoniesComponent } from './testimonies/testimonies.component';
 
 const routes: Routes = [
   { path: '', component: HomeComponent },
@@ -24,12 +27,20 @@ const routes: Routes = [
   { path: 'choose-plan-step2', component: ChoosePlanStep2Component },
   { path: 'choose-plan-step3', component: ChoosePlanStep3Component },
   { path: 'choose-plan-step4', component: ChoosePlanStep4Component },
-  { path: '**', redirectTo: '/pricing' }
-
+  { path: 'features', component: FeaturesComponent },
+  { path: 'contact-us', component: ContactUsComponent },
+  { path: 'signup', component: SignupComponent },
+  { path: 'finance', component: FinancialComponent },
+  { path: 'testimonies', component: TestimoniesComponent },
 ];
 
 @NgModule({
-  imports: [RouterModule.forRoot(routes, { scrollPositionRestoration: 'enabled', anchorScrolling: 'enabled' })],
-  exports: [RouterModule]
+  imports: [
+    RouterModule.forRoot(routes, {
+      scrollPositionRestoration: 'enabled',
+      anchorScrolling: 'enabled',
+    }),
+  ],
+  exports: [RouterModule],
 })
-export class AppRoutingModule { }
+export class AppRoutingModule {}

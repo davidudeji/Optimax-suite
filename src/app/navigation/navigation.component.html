@@ -5,7 +5,7 @@
   (mouseleave)="toggleDropdown(null)"
 >
   <div class="navbar-left">
-    <img src="/assets/images/opti.png" alt="Logo" class="logo" />
+    <img routerLink="/" src="/assets/images/opti.png" alt="Logo" class="logo" />
   </div>
   <div class="navbar-middle">
     <ul class="nav-links">
@@ -42,7 +42,9 @@
             <div class="red">
               <a routerLink="/feature1"><h4>HR</h4></a>
               <p class="dropdown_list"><a href="">Branch and Teller</a></p>
-              <p class="dropdown_list"><a href="">Servicing and Operation</a></p>
+              <p class="dropdown_list">
+                <a href="">Servicing and Operation</a>
+              </p>
             </div>
             <div class="red">
               <a routerLink="/feature1"><h4>SALEFORCE INTEGRATION</h4></a>
@@ -77,16 +79,19 @@
       <li class="nav-item">
         <a routerLink="/" fragment="price">Pricing</a>
       </li>
+      <li class="nav-item">
+        <a routerLink="dashboard">Dashboard</a>
+      </li>
     </ul>
   </div>
   <div class="navbar-right">
     <div class="navbar-middle">
       <ul class="nav-links">
         <li class="nav-item">
-          <a href="https://app.optimaxsuites.com/signup">SignUp</a>
+          <a routerLink="signup">SignUp</a>
         </li>
       </ul>
-      <button class="btn signin">Contact Us</button>
+      <a routerLink="/contact-us" class="btn signin">Contact Us</a>
     </div>
   </div>
-
+</nav>

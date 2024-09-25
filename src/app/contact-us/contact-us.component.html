@@ -1,0 +1,75 @@
+<section id="Contact" class="contact--section">
+  <h2 class="fill">Contact Us</h2>
+  <p class="parag">
+    Please fill out the form below to send us an email and we will get back to
+    you as soon as possible.
+  </p>
+  <form class="contact--form--container" (ngSubmit)="handleSubmit()">
+    <div class="container">
+      <label for="first-name" class="contact--label">
+        <span class="text-md">First Name</span>
+        <input
+          type="text"
+          class="contact--input text-md"
+          name="firstName"
+          id="firstName"
+          [(ngModel)]="firstName"
+          required
+        />
+      </label>
+      <label for="lastName" class="contact--label">
+        <span class="text-md">Last Name</span>
+        <input
+          type="text"
+          class="contact--input text-md"
+          name="lastName"
+          id="lastName"
+          [(ngModel)]="lastName"
+          required
+        />
+      </label>
+      <label for="email" class="contact--label">
+        <span class="text-md">Email</span>
+        <input
+          type="email"
+          class="contact--input text-md"
+          name="email"
+          id="email"
+          [(ngModel)]="email"
+          required
+        />
+      </label>
+    </div>
+
+    <label for="message" class="contact--label">
+      <span class="text-md">Message</span>
+      <textarea
+        class="contact--input text-md"
+        name="message"
+        id="message"
+        [(ngModel)]="message"
+        rows="8"
+        placeholder="Type your message..."
+        required
+      ></textarea>
+    </label>
+
+    <div *ngIf="errorMessage" class="error-message">
+      {{ errorMessage }}
+    </div>
+
+    <div *ngIf="successMessage" class="success-message">
+      {{ successMessage }}
+    </div>
+
+    <div>
+      <button
+        type="submit"
+        class="btn btn-primary contact--form--btn"
+        [disabled]="isLoading"
+      >
+        {{ isLoading ? "Sending..." : "Submit" }}
+      </button>
+    </div>
+  </form>
+</section>
