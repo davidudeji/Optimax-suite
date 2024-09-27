@@ -19,42 +19,31 @@ export class ERPServiceComponent implements AfterViewInit {
     {
       iconClass: 'fa fa-certificate',
       url: '/finance',
-      title: ' Generate Your Financial Statement',
+      title: ' Sales ',
       description:
-        'OptimaX consolidates all your financial data from various departments, ensuring all income, expenses, assets, and liabilities are accurately recorded.',
+        'Optimax ERP (Enterprise Resource Planning) is a software solution designed to help businesses manage various aspects of their operations.',
     },
     {
       iconClass: 'fa fa-bar-chart',
-      // iconClass: 'fas fa-cogs',
+      url: '',
       title: 'Inventory',
       description:
-        ' OptimaX, optimizes inventory management through cloud-based solutions, enhancing real-time visibility and operational efficiency.',
+        ' In Optimax ERP, the Inventory Management is designed to provide businesses with full control over their stock levels and warehouse operations.',
     },
     {
       iconClass: 'fa fa-book',
-
-      // iconClass: 'fas fa-chart-pie',
-      title: 'Keep Your Books Up to Date',
+      url: '',
+      title: 'POS',
       description:
-        'OptimaX simplifies bookkeeping, ensuring your financial records are accurate, up-to-date, and compliant with industry standards.',
+        ' The ( POS ) is designed to manage and streamline retail and customer-facing sales processes.The POS system integrates with the ERP system.',
     },
     {
       iconClass: 'fa fa-table',
-      // iconClass: 'fas fa-cloud',
+      url: '',
       title: 'Procurement',
       description:
-        'OptimaX streamlines the purchasing process through cloud-based solutions, enhancing supplier management, cost control, and procurement efficiency.',
+        'The Procurement in Optimax ERP is designed to manage the purchasing and supply chain processes of an organization efficiently.',
     },
-    // {
-    //   iconClass: 'fas fa-life-ring',
-    //   title: 'Support and Maintenance',
-    //   description: 'Get continuous support and maintenance to ensure your system runs smoothly.'
-    // },
-    // {
-    //   iconClass: 'fas fa-chart-pie',
-    //   title: 'Data Migration',
-    //   description: 'Seamlessly migrate your existing data to the new ERP system with minimal downtime.'
-    // }
   ];
 
   animationTriggered = false;
