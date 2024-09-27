@@ -10,18 +10,25 @@
   <div class="navbar-middle">
     <ul class="nav-links">
       <li class="nav-item">
-        <a routerLink="">Features</a>
+        <a routerLink=""
+          >Services
+          <i
+            class="fa fa-angle-down"
+            style="font-size: 18px"
+            aria-hidden="true"
+          ></i
+        ></a>
+
         <div class="container">
           <ul
             class="dropdown-menu"
             [ngClass]="{ active: activeDropdown === 'features' }"
           >
             <div class="red">
-              <a routerLink="/feature1"><h4>ACCOUNTING</h4></a>
+              <a routerLink="/feature1"><h4>ACCOUNTING</h4> </a>
               <p class="dropdown_list"><a href="">Book keeping</a></p>
               <p class="dropdown_list"><a href="">Chart of Accounts</a></p>
               <p class="dropdown_list"><a href="">Bank Reconcilation</a></p>
-              <p class="dropdown_list"><a href="">XBRL</a></p>
             </div>
             <div class="red">
               <a routerLink="/feature2"><h4>SALES</h4></a>
@@ -29,52 +36,40 @@
               <p class="dropdown_list"><a href="">Qoutation</a></p>
               <p class="dropdown_list"><a href="">Approvals</a></p>
             </div>
-            <div class="red" id="non">
+            <div class="red">
               <a routerLink="/feature2"><h4>PROCUREMENT</h4></a>
               <p class="dropdown_list"><a href="">For Government</a></p>
               <p class="dropdown_list"><a href="">For NGO</a></p>
+              <p class="dropdown_list"><a href="">For Business</a></p>
             </div>
-            <div class="red" id="none">
+            <!-- <div class="red" id="none">
               <h3><a routerLink="/feature2">iXBRL INTEGRATION</a></h3>
               <p class="dropdown_list"><a href="">iXBRL Compliance</a></p>
               <p class="dropdown_list"><a href="">iXBRL Reporting</a></p>
-            </div>
-            <div class="red">
+            </div>-->
+            <div class="red" id="non">
               <a routerLink="/feature1"><h4>HR</h4></a>
               <p class="dropdown_list"><a href="">Branch and Teller</a></p>
               <p class="dropdown_list">
                 <a href="">Servicing and Operation</a>
               </p>
+              <p class="dropdown_list"><a href="">Recruitment</a></p>
             </div>
-            <div class="red">
-              <a routerLink="/feature1"><h4>SALEFORCE INTEGRATION</h4></a>
+            <div class="red" id="non">
+              <a routerLink="/feature1"><h4>SALE FORCE INTEGRATION</h4></a>
               <p class="dropdown_list"><a href="">Product Catalog</a></p>
               <p class="dropdown_list"><a href="">Dynamic Pricing</a></p>
             </div>
-            <div class="red" id="non">
+            <div class="red">
               <a><h4>CUSTOMER ENGAGEMENT</h4></a>
               <p class="dropdown_list"><a href="">Marketing and Web</a></p>
               <p class="dropdown_list"><a href="">Sales and CRM</a></p>
             </div>
-            <div class="red" id="none">
-              <a routerLink="/feature2"><h4>ANALYTICS SERVICES</h4></a>
-              <p class="dropdown_list"><a href="">iXBRL Compliance</a></p>
-              <p class="dropdown_list"><a href="">iXBRL Reporting</a></p>
-            </div>
-            <li class="gray">
-              <a routerLink="/feature2">EXPERIENCE</a>
-            </li>
-            <li class="gray">
-              <a routerLink="/feature2">EFFICIENCY</a>
-            </li>
-            <li class="gray">
-              <a routerLink="/feature2">GROWTH</a>
-            </li>
           </ul>
         </div>
       </li>
       <li class="nav-item">
-        <a>Request a Demo</a>
+        <a [routerLink]="['/']" fragment="features">About Us</a>
       </li>
       <li class="nav-item">
         <a routerLink="/" fragment="price">Pricing</a>
@@ -86,7 +81,7 @@
   </div>
   <div class="navbar-right">
     <div class="navbar-middle">
-      <ul class="nav-links">
+      <ul class="signup">
         <li class="nav-item">
           <a routerLink="signup">SignUp</a>
         </li>

@@ -1,5 +1,4 @@
 import { Component, HostListener, Renderer2 } from '@angular/core';
-import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-navigation',
@@ -21,6 +20,7 @@ export class NavigationComponent {
   }
 
   mobileMenuActive: boolean = false;
+
   activeDropdown: string | null = null;
 
   toggleMobileMenu() {

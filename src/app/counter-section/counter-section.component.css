@@ -19,17 +19,10 @@ body {
   font-size: 2em;
 }
 
-.counter-header h3 {
-  font-size: 1em;
-  color: #333;
-  margin: 0;
-  margin-top: 10px;
-}
-
 .counter-header p {
-  font-size: 1.5rem;
+  font-size: 1.7rem;
   font-weight: 300;
-  color: #555;
+  color: #0a0202;
   margin: 10px 0 0;
   margin-bottom: 15px;
   margin-top: 10px;
@@ -62,10 +55,10 @@ body {
   align-items: center;
   width: 60px;
   height: 60px;
-  background-color: #6f2dbd;
+  background-color: #aa6cf1;
   border-radius: 50%;
   margin-right: 80px;
-  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
 }
 
 .icon-container i {
@@ -80,16 +73,15 @@ body {
 }
 
 .counter-value {
-  font-size: 1.7rem;
-  /* color: #28a745; */
-  color: #333;
+  font-size: 2.5rem;
+  color: #0a0202;
   font-weight: bold;
   margin-right: 80px;
 }
 
 .counter-label {
-  font-size: 1rem;
-  color: #555;
+  font-size: 1.4rem;
+  color: #1d1a1a;
   margin-top: 8px;
   margin-right: 80px;
 }
