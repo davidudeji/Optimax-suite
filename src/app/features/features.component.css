@@ -13,9 +13,7 @@ body {
   background-position: center; /* Center the background image */
   border: none;
   border-radius: 8px;
-
   margin: 40px auto; /* Center the section */
-  /* Limit the width */
 }
 
 .subscribe-left,

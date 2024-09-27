@@ -1,7 +1,11 @@
 body {
-  font-family: "Inter", sans-serif, "Roboto";
   margin: 0;
   padding: 0;
+  font-family: "rubik";
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 .nav {
@@ -13,10 +17,10 @@ body {
   justify-content: space-between;
   align-items: center;
   background-color: white;
-  color: black;
-  height: 70px;
-  font-size: 20px;
-  font-weight: 200;
+  color: #0451a3;
+  height: 90px;
+  font-size: 30px;
+  font-weight: 300;
   width: 100%;
   position: relative;
   z-index: 1000;
@@ -24,7 +28,6 @@ body {
   top: 0;
   left: 0;
   width: 100%;
-  background-color: white;
   transition: background-color 0.3s ease;
   z-index: 1000;
   cursor: pointer;
@@ -45,7 +48,7 @@ body {
 }
 
 .navbar.scrolled .nav-links .nav-item a:hover {
-  color: #28a745;
+  color: #a1a8a3;
 }
 
 .navbar-left .logo {
@@ -64,12 +67,15 @@ body {
   margin-top: 4px;
   padding-right: 20px;
 }
-
 .navbar-middle {
   display: flex;
-  justify-content: center;
+  justify-content: flex-end;
   align-items: center;
   border: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: font-size 0.3s ease;
 }
 
 .nav-links {
@@ -78,6 +84,20 @@ body {
   padding: 0;
   margin: 0;
   font-weight: bolder;
+  padding-right: 640px;
+}
+
+.signup {
+  list-style: none;
+  margin-right: 20px;
+}
+
+.signup li a {
+  color: #0451a3;
+}
+
+.signup li a:hover {
+  color: #b8bedd;
 }
 
 .nav-item {
@@ -86,9 +106,9 @@ body {
 }
 
 .nav-item a {
-  color: #224957;
+  color: #15343f;
   text-decoration: none;
-  font-size: 1rem;
+  font-size: 25px;
   transition: color 0.3s ease;
 }
 
@@ -99,18 +119,19 @@ body {
 .dropdown-menu {
   display: none;
   position: fixed;
-  top: 58px;
+  top: 85px;
   left: 4%;
   width: 90%;
-  background-color: #fff;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  background-color: #f5faf8;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
   padding: 1rem;
   list-style: none;
   z-index: 1000;
   border-radius: 8px;
   transition: all 0.8s ease;
   flex-wrap: wrap;
-  color: #007bff;
+  margin-top: 30px;
+  color: #02356b;
 }
 
 .nav-item:hover .dropdown-menu {
@@ -131,12 +152,16 @@ body {
 .red {
   width: 20%;
   padding: 20px;
-  border-right: 1px solid gainsboro;
+  border-right: 1px solid rgb(209, 204, 204);
 }
 
 .red a {
+  font-size: 25px;
+  font-weight: 400;
+}
+
+.red p {
   font-size: 15px;
-  font-weight: 500;
 }
 
 .red p:hover {
@@ -156,7 +181,7 @@ body {
 }
 
 .dropdown-menu li a {
-  font-size: 14px;
+  font-size: 20px;
 }
 
 .gray {
@@ -168,9 +193,10 @@ body {
 
 .dropdown-menu li {
   list-style: none;
-  color: #007bff;
+  color: #0451a3;
   width: 20%;
   box-sizing: border-box;
+  font-weight: 400;
 }
 
 .drop_div {
@@ -188,8 +214,8 @@ body {
 }
 
 .dropdown_list a {
-  font-size: 12px;
-  font-weight: 600;
+  font-size: 20px;
+  font-weight: 250;
 }
 
 .btn {
@@ -210,11 +236,12 @@ body {
   border-radius: 10px;
   padding: 0 16px; /* Adjusted padding to only apply to left and right */
   font-weight: 500;
+  font-size: 18px;
   text-transform: uppercase;
   letter-spacing: 0.5px;
   box-shadow: 0 2px 4px rgba(40, 167, 69, 0.2);
   transition: all 0.3s ease;
-  height: 50px;
+  height: 60px;
   line-height: 35px; /* Set line-height to match the height of the button */
   display: inline-flex;
   align-items: center;

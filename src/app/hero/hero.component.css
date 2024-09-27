@@ -7,7 +7,7 @@
   padding: 20px;
   box-sizing: border-box;
   background: url("/assets/images/hero3.jpg") no-repeat center center/cover;
-  margin-top: 40px;
+  margin-top: 60px;
 }
 
 .left {
@@ -17,34 +17,35 @@
   flex-direction: column;
   justify-content: center;
   margin-bottom: 30px;
-  margin-left: 40px;
+  margin-left: 80px;
 }
 
 .left h1 {
-  font-size: 3.5rem;
+  font-size: 4.5em;
   font-weight: bold;
-  margin-bottom: 20px;
-  color: #333;
+  margin-bottom: 10px;
+  color: #0a0202;
 }
 
 .left p {
-  font-size: 1.2rem;
+  font-size: 1.6rem;
   line-height: 1.5;
-  color: #2e2929;
-  margin-bottom: 20px;
+  color: #1d1a1a;
+  margin-bottom: 17px;
   word-spacing: 3px;
+  padding-bottom: 8px;
 }
 
 .cta-button {
   padding: 10px 20px;
-  font-size: 1rem;
+  font-size: 1.2rem;
   color: white;
   background-color: #007bff;
   border: none;
   border-radius: 5px;
   cursor: pointer;
   transition: background-color 0.3s ease;
-  margin-top: 15px;
+  margin-top: 10px;
   width: fit-content; /* Adjust the width to fit the content */
   align-self: flex-start; /* Align the button to the start of the flex container */
 }
@@ -67,7 +68,7 @@
   max-height: 100%;
   border-radius: 8px;
   object-fit: cover;
-  margin-right: 50px;
+  margin-right: 70px;
 }
 
 .bold {
