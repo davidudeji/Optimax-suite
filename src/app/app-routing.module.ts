@@ -13,6 +13,7 @@ import { ContactUsComponent } from './contact-us/contact-us.component';
 import { FeaturesComponent } from './features/features.component';
 import { FinancialComponent } from './financial/financial.component';
 import { TestimoniesComponent } from './testimonies/testimonies.component';
+import { AllmodulesComponent } from './allmodules/allmodules.component';
 
 const routes: Routes = [
   { path: '', component: HomeComponent },
@@ -31,6 +32,7 @@ const routes: Routes = [
   { path: 'signup', component: SignupComponent },
   { path: 'finance', component: FinancialComponent },
   { path: 'testimonies', component: TestimoniesComponent },
+  { path: 'all-modules', component: AllmodulesComponent },
 ];
 
 @NgModule({

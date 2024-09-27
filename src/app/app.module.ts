@@ -41,6 +41,7 @@ import { HeroComponent } from './hero/hero.component';
 import { TestimoniesComponent } from './testimonies/testimonies.component';
 import { CorevaluesComponent } from './corevalues/corevalues.component';
 import { OpenAIService } from './openai.service';
+import { AllmodulesComponent } from './allmodules/allmodules.component';
 
 @NgModule({
   declarations: [
@@ -78,6 +79,7 @@ import { OpenAIService } from './openai.service';
     HeroComponent,
     TestimoniesComponent,
     CorevaluesComponent,
+    AllmodulesComponent,
   ],
   imports: [
     BrowserModule,
