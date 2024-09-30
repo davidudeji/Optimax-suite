@@ -1,22 +1,18 @@
-body {
-  font-family: "Inter", sans-serif;
-}
-
 .features {
-  padding: 50px 20px;
+  padding: 50px 50px;
   text-align: center;
-  color: #333333e5;
+  color: #0a0202;
   background-color: white;
 }
 
 .bold {
-  color: #333333e5;
+  color: #1d1a1a;
 }
 
 .features h2 {
-  font-size: 2.1em;
+  font-size: 3.1em;
   margin-bottom: 40px;
-  color: #333;
+  color: #0a0202;
 }
 
 .bold {
@@ -27,19 +23,21 @@ body {
 .feature-list {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
+  gap: 30px;
+  text-align: justify;
   justify-content: center;
   position: relative;
+  flex-wrap: wrap;
   margin: 50px auto;
-  max-width: 850px; /* Reduce the maximum width for the feature list */
+  max-width: 1000px; /* Reduce the maximum width for the feature list */
 }
 
 .feature-item {
   background-color: #fffffff8;
   border-radius: 5px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
   padding: 20px;
-  text-align: center;
+  text-align: left; /* Align text to the left */
   transition: transform 1s cubic-bezier(0.68, -0.55, 0.265, 1.55),
     box-shadow 3s ease; /* Slowed down the transition time */
   position: relative;
@@ -48,8 +46,8 @@ body {
   animation: fadeInUp 5s ease forwards;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  max-width: 300px; /* Set a maximum width for each feature item */
+  align-items: flex-start; /* Align items to the left */
+  max-width: 400px; /* Set a maximum width for each feature item */
 }
 
 @keyframes fadeInUp {
@@ -65,7 +63,7 @@ body {
 
 .feature-item:hover {
   transform: translateY(-40px);
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
 }
 
 .feature-image {
@@ -76,31 +74,62 @@ body {
 }
 
 .feature-item h3 {
-  font-size: 1.2em;
-  color: #333;
+  font-size: 1.6em;
+  color: #0a0202;
   margin-bottom: 10px;
   margin-top: 10px;
+  text-align: left; /* Align text to the left */
 }
 
 .feature-item p {
-  font-size: 0.9em;
-  color: #666;
+  font-size: 1.3em;
+  color: #1d1a1a;
+  text-align: left; /* Align text to the left */
 }
 
-@media (max-width: 1024px) {
+/* Responsive design for different screen sizes */
+@media (max-width: 1200px) {
+  .features h2 {
+    font-size: 2.5em; /* Adjust font size for medium screens */
+  }
+
   .feature-list {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, 1fr); /* 2 columns for medium screens */
     margin: 50px 20px;
   }
 }
 
-@media (max-width: 678px) {
+@media (max-width: 992px) {
+  .features h2 {
+    font-size: 2.2em; /* Adjust font size for smaller screens */
+  }
+
   .feature-list {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr; /* 1 column for smaller screens */
     margin: 50px 10px;
   }
 
   .feature-item {
     width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .features h2 {
+    font-size: 2em; /* Adjust font size for small screens */
+  }
+
+  .feature-item {
+    padding: 15px; /* Adjust padding for small screens */
+  }
+}
+
+@media (max-width: 576px) {
+  .features h2 {
+    font-size: 1.8em; /* Adjust font size for extra small screens */
+  }
+
+  .feature-item {
+    padding: 10px; /* Adjust padding for extra small screens */
   }
 }

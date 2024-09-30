@@ -1,19 +1,21 @@
-body {
-  font-family: "Inter", sans-serif;
-}
-
 .subscribe-container {
   display: flex; /* Use flexbox for layout */
   flex-wrap: wrap; /* Allow wrapping for responsiveness */
   justify-content: space-between; /* Space between columns */
   align-items: flex-start; /* Align items to the start */
-  padding: 20px;
+  padding: 70px;
   background-color: #f9f9f9;
   border: 1px solid #ddd;
   border-radius: 8px;
   box-shadow: 0 4px 8px #0000001a;
   margin: 40px auto; /* Center the section */
-  max-width: 1200px; /* Limit the width */
+  max-width: 80%; /* Ensure it fits within the viewport */
+  gap: 30px;
+}
+
+.subscribe-right p {
+  text-align: center;
+  font-size: 1.5rem;
 }
 
 .subscribe-left,
@@ -49,9 +51,9 @@ video {
 
 .subscribe-title {
   margin-top: 0;
-  color: #333;
+  color: #0a0202;
   text-align: center;
-  font-size: 1.5rem;
+  font-size: 2rem;
 }
 
 .subscribe-form {
@@ -60,12 +62,14 @@ video {
 }
 
 .email-label {
-  color: #333;
+  color: #0a0202;
   font-weight: bold;
+  font-size: 1.2em;
 }
 
 .email-input {
   width: 100%; /* Full width for the input */
+  height: 100%;
   padding: 10px;
   margin-top: 10px;
   margin-bottom: 10px;
@@ -73,6 +77,7 @@ video {
   border-radius: 4px;
   box-sizing: border-box;
   outline: none;
+  font-size: 1.2em;
 }
 
 .subscribe-button {
@@ -80,8 +85,10 @@ video {
   background-color: #28a745;
   color: white;
   border: none;
+  font-size: 1.2em;
   border-radius: 4px;
   cursor: pointer;
+  margin-top: 1.5px;
   transition: background-color 0.3s ease;
   width: 100%; /* Full width for the button */
 }
@@ -110,10 +117,50 @@ video {
   text-align: center; /* Center the error message */
 }
 
-@media (max-width: 768px) {
+/* Responsive design for different screen sizes */
+@media (max-width: 1200px) {
+  .subscribe-left,
+  .subscribe-right {
+    flex: 1 1 48%; /* Adjust columns for medium screens */
+  }
+}
+
+@media (max-width: 992px) {
   .subscribe-left,
   .subscribe-right {
     flex: 1 1 100%; /* Stack columns on smaller screens */
     padding: 10px 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .subscribe-container {
+    padding: 10px; /* Reduce padding for smaller screens */
+  }
+
+  .subscribe-title {
+    font-size: 1.5rem; /* Adjust title font size for smaller screens */
+  }
+
+  .email-label,
+  .email-input,
+  .subscribe-button {
+    font-size: 1em; /* Adjust form element font size for smaller screens */
+  }
+}
+
+@media (max-width: 576px) {
+  .subscribe-container {
+    padding: 5px; /* Further reduce padding for extra small screens */
+  }
+
+  .subscribe-title {
+    font-size: 1.2rem; /* Further adjust title font size for extra small screens */
+  }
+
+  .email-label,
+  .email-input,
+  .subscribe-button {
+    font-size: 0.9em; /* Further adjust form element font size for extra small screens */
   }
 }

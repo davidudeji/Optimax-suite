@@ -39,8 +39,6 @@ export class SubscribeComponent implements OnInit {
     }, 1000);
   }
 
-  // ... existing video-related methods ...
-
   updateEmail(event: Event) {
     this.email = (event.target as HTMLInputElement).value;
     // Reset subscription states when email is changed

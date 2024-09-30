@@ -1,93 +1,33 @@
-/* Glassmorphism card effect */
-.card {
-  backdrop-filter: blur(16px) saturate(180%);
-  -webkit-backdrop-filter: blur(16px) saturate(180%);
-  background-color: rgba(17, 25, 40, 0.75);
-  border-radius: 12px;
-  border: 1px solid rgba(240, 235, 235, 0.125);
-  padding: 20px;
-  max-width: 90%;
-  margin: auto;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-}
-
-.scale-up-center {
-  -webkit-animation: scale-up-center 0.4s cubic-bezier(0.39, 0.575, 0.565, 1)
-    both;
-  animation: scale-up-center 0.4s cubic-bezier(0.39, 0.575, 0.565, 1) both;
-}
-
-@-webkit-keyframes scale-up-center {
-  0% {
-    -webkit-transform: scale(0.5);
-    transform: scale(0.5);
-  }
-  100% {
-    -webkit-transform: scale(1);
-    transform: scale(1);
-  }
-}
-
-@keyframes scale-up-center {
-  0% {
-    -webkit-transform: scale(0.5);
-    transform: scale(0.5);
-  }
-  100% {
-    -webkit-transform: scale(1);
-    transform: scale(1);
-  }
-}
-
-.back {
-  display: flex;
-  justify-content: flex-end; /* Align content to the right */
-  align-items: center;
-  width: 100vw;
-  height: 100vh;
-  background: url("/assets/images/backgroundfinance.jpg") no-repeat center
-    center/cover;
-  position: relative;
-  background-position: center;
-  margin-top: 70px;
-  backdrop-filter: blur(10px); /* Apply blur effect */
-  -webkit-backdrop-filter: blur(10px); /* Apply blur effect for Safari */
-}
-
-.text {
-  text-align: right; /* Align text to the right */
-  color: white; /* Ensure text is visible on the background */
-  max-width: 50%; /* Limit the width of the text container */
-  margin-right: 1000px; /* Add some margin to the right */
-}
-
-.text h2 {
-  font-size: 4rem; /* Adjust font size */
-  font-weight: bold; /* Make the font bold */
-  margin-bottom: 10px;
-}
-
-.text p {
-  font-size: 1.2rem; /* Adjust font size */
-  font-weight: 300; /* Adjust font weight */
-}
-
-.custom-shape-divider-bottom-1727178724 {
-  position: absolute;
-  bottom: 0;
-  left: 0;
+.hero {
+  background-image: url(/assets/images/sales2.jpg);
+  background-size: cover; /* Ensures the image covers the entire section */
+  background-position: center; /* Centers the image */
+  background-repeat: no-repeat; /* Prevents the image from repeating */
   width: 100%;
-  overflow: hidden;
-  line-height: 0;
+  height: 75vh;
+  padding: 50px 20px;
+  text-align: center;
+  color: #fff;
+  margin-top: 50px;
 }
 
-.custom-shape-divider-bottom-1727178724 svg {
-  position: relative;
-  display: block;
-  width: calc(100% + 1.3px);
-  height: 44px;
+.sales {
+  max-width: 900px;
+  margin: 0 auto;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 20px;
+  border-radius: 10px;
+  margin-top: 80px;
 }
 
-.custom-shape-divider-bottom-1727178724 .shape-fill {
-  fill: #98a8a8ab;
+.sales h2 {
+  font-size: 3.3em;
+  margin-bottom: 20px;
+}
+
+.sales p {
+  font-size: 1.7em;
+  line-height: 1.6;
+  padding: 20px;
+  text-align: justify;
 }
