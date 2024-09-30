@@ -123,33 +123,55 @@
   font-weight: 0;
 }
 
-@media (max-width: 678px) {
+/* Responsive design for different screen sizes */
+@media (max-width: 1200px) {
   .services h2 {
-    width: 90%;
-    padding-bottom: 10px;
-    margin-bottom: 10px;
+    font-size: 2.8em; /* Adjust font size for medium screens */
   }
 
-  .services p {
-    width: 90%;
-    margin: auto;
-    margin-top: 10px;
-    margin-bottom: 15px;
-    padding-top: 10px;
-    font-weight: 300;
-    font-size: 1em;
-    align-items: center;
-    padding-left: 30px;
-    padding-right: 30px;
-  }
   .service-list {
-    grid-template-columns: 1fr; /* Change to 1 column on small screens */
+    grid-template-columns: repeat(3, 1fr); /* 3 columns for medium screens */
+  }
+}
+
+@media (max-width: 992px) {
+  .services h2 {
+    font-size: 2.5em; /* Adjust font size for smaller screens */
+  }
+
+  .service-list {
+    grid-template-columns: repeat(2, 1fr); /* 2 columns for smaller screens */
+  }
+}
+
+@media (max-width: 768px) {
+  .services h2 {
+    font-size: 2.2em; /* Adjust font size for small screens */
+  }
+
+  .service-list {
+    grid-template-columns: 1fr; /* 1 column for small screens */
     width: 90%;
     margin: 0 auto;
   }
+
   .service-item {
-    width: 90%;
+    width: 100%;
     margin: 0 auto;
+  }
+}
+
+@media (max-width: 576px) {
+  .services h2 {
+    font-size: 2em; /* Adjust font size for extra small screens */
+  }
+
+  .service-list {
+    padding: 20px; /* Adjust padding for extra small screens */
+  }
+
+  .service-item {
+    padding: 15px; /* Adjust padding for extra small screens */
   }
 }
 

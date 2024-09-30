@@ -74,3 +74,73 @@
 .bold {
   color: #007bff;
 }
+
+/* Responsive design for different screen sizes */
+@media (max-width: 1200px) {
+  .left h1 {
+    font-size: 3.5em; /* Adjust font size for medium screens */
+  }
+
+  .left p {
+    font-size: 1.4rem; /* Adjust font size for medium screens */
+  }
+
+  .right img {
+    margin-right: 50px; /* Adjust margin for medium screens */
+  }
+}
+
+@media (max-width: 992px) {
+  .hero {
+    flex-direction: column; /* Stack elements vertically on smaller screens */
+    height: auto; /* Adjust height for smaller screens */
+  }
+
+  .left {
+    margin-left: 20px; /* Adjust margin for smaller screens */
+    align-items: center; /* Center align text */
+    text-align: center; /* Center align text */
+  }
+
+  .right {
+    margin-right: 0; /* Remove right margin */
+    margin-top: 20px; /* Add top margin */
+  }
+
+  .right img {
+    margin-right: 0; /* Remove right margin */
+  }
+}
+
+@media (max-width: 768px) {
+  .left h1 {
+    font-size: 2.5em; /* Adjust font size for small screens */
+  }
+
+  .left p {
+    font-size: 1.2rem; /* Adjust font size for small screens */
+  }
+
+  .cta-button {
+    font-size: 1rem; /* Adjust button font size for small screens */
+  }
+}
+
+@media (max-width: 576px) {
+  .left {
+    margin-left: 10px; /* Adjust margin for extra small screens */
+    padding: 10px; /* Adjust padding for extra small screens */
+  }
+
+  .left h1 {
+    font-size: 2em; /* Adjust font size for extra small screens */
+  }
+
+  .left p {
+    font-size: 1rem; /* Adjust font size for extra small screens */
+  }
+
+  .cta-button {
+    font-size: 0.9rem; /* Adjust button font size for extra small screens */
+  }
+}
