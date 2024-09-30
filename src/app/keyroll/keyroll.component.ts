@@ -17,42 +17,42 @@ export class KeyrollComponent implements AfterViewInit {
 
   services = [
     {
-      title: 'Centralized Financial Hub',
+      title: 'Sales Management',
       description:
-        'OptimaX acts as a single platform that consolidates financial data from multiple departments, enabling easy access to all financial information in one place. This reduces reliance on spreadsheets, manual data entry, or fragmented financial systems across departments.',
+        'Tracks leads, opportunities, and automates quoting and invoicing, streamlining the entire sales process for greater efficiency.',
     },
     {
       iconClass: '',
-      title: 'Automated Data Collection and Synchronization',
+      title: 'Analytics and Reporting',
       description:
-        'The platform likely integrates directly with department-specific tools (e.g., payroll software, invoicing systems, ERP systems, CRM, etc.), automatically syncing and updating data. This reduces the chance of human error and ensures that financial information is always current.',
+        ' Provides real-time dashboards and customizable reports, offering insights into sales performance, revenue, and profitability.',
     },
     {
       iconClass: '',
-      title: 'Improved Financial Accuracy',
+      title: 'Workflow Automation',
       description:
-        'By automating the collection and consolidation of data, OptimaX eliminates manual data entry errors, such as duplication or misreporting, leading to higher data accuracy. This is especially critical for organizations that need precise data for compliance and audit purposes.',
+        'Automates routine sales tasks, including follow-ups, approvals, and task assignments, increasing team productivity.',
     },
     {
       iconClass: '',
-      title: 'Customizable Dashboards',
+      title: 'Collaboration Tools',
 
       description:
-        'OptimaX might provide customizable dashboards where users can see key performance indicators (KPIs) specific to their business needs. These dashboards offer a visual overview of income, expenses, profitability, and financial trends, helping decision-makers act quickly on insights.',
+        ' Provides internal communication and collaboration tools to align sales with other teams, ensuring consistent customer experience.',
     },
     {
       iconClass: '',
-      title: 'Real-Time Financial Tracking',
+      title: 'Order and Inventory Management',
 
       description:
-        'With the ability to gather data in real-time, OptimaX can give businesses up-to-the-minute insights into their financial position. This is particularly important for cash flow management, allowing companies to address potential issues before they become problematic.',
+        ' Monitors inventory in real-time, automates order processing, and manages stock replenishment to ensure timely deliveries.',
     },
     {
       iconClass: '',
-      title: 'Scalability',
+      title: 'Security and Compliance',
 
       description:
-        'For growing businesses, OptimaX could offer scalability, meaning it can handle increasing data complexity and volume as the organization expands. This could be important for companies undergoing rapid growth or mergers, as the system would still manage larger datasets efficiently.',
+        'Ensures data protection with advanced security measures and helps maintain compliance with industry regulations.',
     },
   ];
 

@@ -1,34 +1,43 @@
 .finance {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
-  align-items: stretch; /* Ensure both sides stretch to the same height */
-  padding: 20px;
-  background-color: #b2dbbf;
-  margin-top: 75px;
+  padding: 70px;
+  background-color: #9fd6f6;
+  border-radius: 10px;
+  margin: 20px 0;
 }
 
-.right {
-  flex: 1;
-  padding: 20px;
-  display: flex;
-  flex-direction: column; /* Stack the heading and paragraph vertically */
-  justify-content: center; /* Center the content vertically */
-  margin-left: 70px;
-  word-spacing: 3px;
-  font-size: 1.2rem;
+.finance .right,
+.finance .left {
+  flex: 1 1 45%;
+  margin: 10px;
 }
 
-.left {
-  flex: 1;
+.finance .right {
   display: flex;
+  flex-direction: column;
   justify-content: center;
-  align-items: center;
-  margin-right: 70px;
 }
 
-.left img {
-  width: 80%; /* Ensure the image takes the full width of the left side */
-  height: 75%; /* Ensure the image takes the full height of the left side */
-  object-fit: cover; /* Cover the area without stretching */
-  border-radius: 8px;
+.finance .right h2 {
+  font-size: 2em;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.finance .right ul {
+  list-style-type: disc;
+  padding: 0;
+}
+
+.finance .right ul li {
+  font-size: 1.1em;
+  line-height: 1.6;
+  margin-bottom: 10px;
+  color: #555;
+}
+
+.finance .left img {
+  max-width: 90%;
 }
