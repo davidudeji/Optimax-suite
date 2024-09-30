@@ -7,27 +7,34 @@
 /* Grid layout styles */
 .key-list {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 2fr));
+  grid-template-columns: repeat(3, 1fr); /* Defines 3 equal-width columns */
+  grid-template-rows: repeat(
+    2,
+    auto
+  ); /* Defines 2 rows with automatic height */
   gap: 20px;
   margin-left: 120px;
   margin-right: 120px;
   margin-bottom: 70px;
+  padding: 30px;
 }
 
 .optin {
-  text-align: left;
-  margin-top: 30px;
-  margin-left: 120px;
+  text-align: center;
+  margin-top: 20px;
+  font-size: 1.5em;
+  color: #1d1a1a;
 }
 
 .container h2 {
-  text-align: left;
+  text-align: center;
   margin-top: 50px;
-  margin-left: 120px;
+  font-size: 2.8em;
+  color: #0a0202;
 }
 
 .key-item {
-  background: #ebebeb;
+  background: #f7f6f6;
   padding: 20px;
   border-radius: 8px;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
@@ -44,13 +51,13 @@
 }
 
 .item {
-  font-size: 1.5rem;
-  font-weight: bold;
+  font-size: 2rem;
+  font-weight: 400;
   margin-bottom: 10px;
 }
 
 .list {
-  font-size: 1rem;
+  font-size: 1.4rem;
   color: rgba(0, 0, 0, 0.815);
   word-spacing: 3px;
 }
