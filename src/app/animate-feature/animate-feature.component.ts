@@ -20,7 +20,7 @@ export class AnimateFeatureComponent implements AfterViewInit {
   features = [
     {
       img: '/assets/images/why1.jpg',
-      title: 'Comprehensive All-in-One Solution',
+      title: ' All-in-One Solution',
       description:
         'Optimax ERP provides a complete toolkit to manage all facets of your business, from inventory control and financial management to customer relationships and supply chain operations—everything you need in one place.',
       top: 0,

@@ -1,0 +1,42 @@
+.subscribe-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  padding: 10px;
+  text-align: center;
+  margin-bottom: 100px;
+}
+
+.center {
+  max-width: 1600px; /* Increased max-width for wider content */
+  width: 150%;
+}
+
+.subscribe-title {
+  font-size: 2.7em;
+  font-weight: bold; /* Makes the text bold */
+  margin-bottom: 60px;
+  color: #446abb;
+}
+
+.subscribe {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+.video-player-container {
+  width: 150%; /* Ensures the container takes the full width */
+  max-width: 1200px; /* Limits the maximum width */
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+video {
+  width: 100%;
+  height: 600px; /* Sets a fixed height for the video */
+  border-radius: 10px;
+  box-shadow: 5px 5px 15px 5px rgba(0, 0, 0, 0.3);
+}
