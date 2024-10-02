@@ -1,0 +1,73 @@
+/* Center the header */
+.keys {
+  text-align: center;
+  margin-bottom: 50px;
+  background: #f2f0e9;
+  padding-top: 90px;
+  padding-bottom: 40px;
+}
+
+/* Grid layout styles */
+.key-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* Defines 3 equal-width columns */
+  grid-template-rows: repeat(
+    2,
+    auto
+  ); /* Defines 2 rows with automatic height */
+  gap: 30px;
+  margin-left: 120px;
+  margin-right: 120px;
+  margin-bottom: 70px;
+  padding: 30px;
+}
+
+.optin {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 1.2em;
+  color: #084dcef3;
+}
+
+.container h2 {
+  text-align: center;
+  margin-top: 50px;
+  font-size: 2.5em;
+  color: #0a0202;
+}
+
+.key-item {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+  transition: transform 0.3s ease, background-color 0.3s ease, color 0.3s ease; /* Added transitions for smooth color change */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-right: 5px;
+}
+
+.key-item:hover {
+  transform: translateY(-10px);
+  background-color: rgb(71, 131, 199); /* Changes background color to black */
+  color: white; /* Changes text color to white */
+}
+
+.key-item:hover .item,
+.key-item:hover .list {
+  color: white; /* Ensures text inside also changes color */
+}
+
+.item {
+  font-size: 1.7rem;
+  font-weight: 400;
+  margin-bottom: 10px;
+}
+
+.list {
+  font-size: 1.3rem;
+  color: rgba(0, 0, 0, 0.815);
+  word-spacing: 3px;
+}

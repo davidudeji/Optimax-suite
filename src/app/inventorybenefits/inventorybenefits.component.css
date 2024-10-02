@@ -1,0 +1,151 @@
+/* Global styles */
+
+.hero {
+  background-color: #ff4d4d;
+  color: white;
+  padding: 90px 50px;
+  text-align: left;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-text {
+  max-width: 1200px;
+  margin: 0 auto;
+  margin-bottom: 200px;
+}
+
+.hero-content {
+  max-width: 1200px;
+  margin: -250px auto 0; /* Pulls the content up to overlap with the hero section */
+  display: grid; /* Change to grid layout */
+  grid-template-columns: repeat(3, 1fr); /* 3 columns of equal width */
+  grid-template-rows: 1fr; /* 1 row */
+  gap: 10px; /* Optional: space between grid items */
+  background-color: white;
+  padding: 10px;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+  position: relative;
+  z-index: 1;
+}
+
+.hero h1 {
+  font-size: 2.5em;
+  margin-bottom: 100px;
+}
+
+.right ul {
+  list-style-type: none;
+  padding: 0;
+  margin: 0 20px;
+}
+
+.right li {
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+}
+
+.right li::before {
+  content: "✓";
+  color: #ff4d4d;
+  margin-right: 10px;
+}
+
+.sections {
+  height: 40vh;
+}
+
+.section {
+  max-width: 1200px;
+  margin: 50px auto;
+  text-align: center;
+  padding: 20px;
+  background-color: white;
+}
+
+.section h2 {
+  color: #333;
+  margin-bottom: 20px;
+}
+
+.section-content {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 30px;
+}
+
+.section-contents {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 30px;
+}
+
+.section-images,
+.section-texts {
+  flex: 1;
+  margin: 10px;
+}
+
+.section-images img {
+  max-width: 100%;
+  border-radius: 10px;
+}
+
+.section-image,
+.section-text {
+  flex: 1;
+  margin: 10px;
+}
+
+.section-image img {
+  max-width: 100%;
+  border-radius: 10px;
+}
+
+.section-text ul {
+  list-style-type: none;
+  padding: 0;
+  margin-left: 140px;
+}
+
+.section-text li {
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  font-size: 1.3em;
+}
+
+.section-text li::before {
+  content: "✓";
+  color: #ff4d4d;
+  margin-right: 10px;
+}
+
+.section-text h3,
+.section-text p,
+.section-text ul {
+  margin-bottom: 10px; /* Add margin to space out elements */
+}
+
+@media (max-width: 768px) {
+  .hero-content,
+  .section-content {
+    flex-direction: column;
+  }
+
+  .hero-text,
+  .left,
+  .right {
+    text-align: center;
+  }
+
+  .buttons {
+    flex-direction: column;
+  }
+}

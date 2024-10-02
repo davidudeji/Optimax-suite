@@ -14,6 +14,7 @@ import { FeaturesComponent } from './features/features.component';
 import { FinancialComponent } from './financial/financial.component';
 import { TestimoniesComponent } from './testimonies/testimonies.component';
 import { AllmodulesComponent } from './allmodules/allmodules.component';
+import { InventoryComponent } from './inventory/inventory.component';
 
 const routes: Routes = [
   { path: '', component: HomeComponent },
@@ -33,6 +34,7 @@ const routes: Routes = [
   { path: 'finance', component: FinancialComponent },
   { path: 'testimonies', component: TestimoniesComponent },
   { path: 'all-modules', component: AllmodulesComponent },
+  { path: 'inventory', component: InventoryComponent },
 ];
 
 @NgModule({

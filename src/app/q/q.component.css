@@ -1,43 +1,68 @@
 .qa-container {
-  width: 70%;
-  margin: 40px auto;
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 10px;
+  background-color: white;
+  border-radius: 10px;
+  margin-bottom: 150px;
+  margin-top: 50px;
+}
+
+.faq h2 {
+  font-size: 2.5em;
+  margin-bottom: 50px;
+  color: #02356b;
+  text-align: center;
 }
 
 .qa-item {
-  border-radius: 5px;
-  margin: 8px;
-  border: 1px solid gray;
+  margin-bottom: 20px;
+  border-bottom: 2px solid #ddd;
+  padding-bottom: 20px;
 }
 
 .question {
   display: flex;
-  align-items: center;
   justify-content: space-between;
+  align-items: center;
   cursor: pointer;
-  /* background-color: rgb(155, 154, 154); */
-  background-color: #f5f1f1c5;
+  padding: 10px;
+  background-color: whitesmoke;
+  border-radius: 5px;
+  transition: background-color 0.3s ease;
+}
+
+.question:hover {
+  background-color: #f1f1f1;
 }
 
 .question p {
-  padding: 8px;
-}
-
-.question span {
-  padding: 8px;
-  font-size: 18px;
+  margin: 0;
+  font-size: 1.7em;
+  color: #02356b;
 }
 
 .toggle-icon {
-  font-size: 24px;
+  font-size: 1.3em;
+  color: #02356b;
 }
 
 .answer {
-  margin-top: 10px;
-  display: none;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
   background-color: white;
-  padding-left: 8px;
+  border-radius: 5px;
+  padding: 0 10px;
 }
 
 .answer.active {
-  display: block;
+  max-height: 500px; /* Adjust as needed */
+  padding: 10px;
+}
+
+.answer p {
+  margin: 0;
+  font-size: 1.7em;
+  color: #02356b;
 }

@@ -25,7 +25,7 @@ export class ERPServiceComponent implements AfterViewInit {
     },
     {
       iconClass: 'fa fa-bar-chart',
-      url: '',
+      url: '/inventory',
       title: 'Inventory',
       description:
         ' In Optimax ERP, the Inventory Management is designed to provide businesses with full control over their stock levels and warehouse operations.',

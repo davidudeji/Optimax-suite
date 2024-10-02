@@ -42,6 +42,11 @@ import { TestimoniesComponent } from './testimonies/testimonies.component';
 import { CorevaluesComponent } from './corevalues/corevalues.component';
 import { OpenAIService } from './openai.service';
 import { AllmodulesComponent } from './allmodules/allmodules.component';
+import { InventoryComponent } from './inventory/inventory.component';
+import { InventorybackComponent } from './inventoryback/inventoryback.component';
+import { InventorykeyComponent } from './inventorykey/inventorykey.component';
+import { InventorytargetComponent } from './inventorytarget/inventorytarget.component';
+import { InventorybenefitsComponent } from './inventorybenefits/inventorybenefits.component';
 
 @NgModule({
   declarations: [
@@ -80,6 +85,11 @@ import { AllmodulesComponent } from './allmodules/allmodules.component';
     TestimoniesComponent,
     CorevaluesComponent,
     AllmodulesComponent,
+    InventoryComponent,
+    InventorybackComponent,
+    InventorykeyComponent,
+    InventorytargetComponent,
+    InventorybenefitsComponent,
   ],
   imports: [
     BrowserModule,
