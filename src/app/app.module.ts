@@ -47,6 +47,9 @@ import { InventorybackComponent } from './inventoryback/inventoryback.component'
 import { InventorykeyComponent } from './inventorykey/inventorykey.component';
 import { InventorytargetComponent } from './inventorytarget/inventorytarget.component';
 import { InventorybenefitsComponent } from './inventorybenefits/inventorybenefits.component';
+import { InventoryfaqComponent } from './inventoryfaq/inventoryfaq.component';
+import { PosComponent } from './pos/pos.component';
+import { PosheroComponent } from './poshero/poshero.component';
 
 @NgModule({
   declarations: [
@@ -90,6 +93,9 @@ import { InventorybenefitsComponent } from './inventorybenefits/inventorybenefit
     InventorykeyComponent,
     InventorytargetComponent,
     InventorybenefitsComponent,
+    InventoryfaqComponent,
+    PosComponent,
+    PosheroComponent,
   ],
   imports: [
     BrowserModule,

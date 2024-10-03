@@ -1,23 +1,58 @@
-import { Component } from '@angular/core';
+import { Component, HostListener } from '@angular/core';
 
 @Component({
   selector: 'app-q',
   templateUrl: './q.component.html',
-  styleUrl: './q.component.css'
+  styleUrl: './q.component.css',
 })
 export class QComponent {
-  
   qaList = [
-    { question: 'What is ERP?', answer: 'ERP stands for Enterprise Resource Planning.', expanded: false },
-    { question: 'Why use ERP?', answer: 'ERP integrates various business processes and improves efficiency.', expanded: false },
-    { question: 'How does ERP work?', answer: 'ERP systems use a common database to streamline operations.', expanded: false },
-    { question: 'What are the benefits of ERP?', answer: 'ERP systems provide real-time information, improve productivity, and reduce costs.', expanded: false },
-    { question: 'How to implement ERP?', answer: 'ERP implementation involves planning, customization, and training.', expanded: false },
-    { question: 'What are the types of ERP?', answer: 'There are various types of ERP systems including cloud-based, on-premise, and hybrid.', expanded: false }
+    {
+      question: 'What is Inventory OptimaX ERP?',
+      answer:
+        'Inventory OptimaX ERP is a specialized software solution designed to enhance inventory management and overall operational efficiency for businesses.',
+      expanded: false,
+    },
+    {
+      question: 'Why use Inventory Optimax ERP?',
+      answer:
+        'Inventory OptimaX ERP is a software solution that helps businesses efficiently manage their inventory across multiple locations and sales channels.',
+      expanded: false,
+    },
+    {
+      question: 'How does Inventory Optimax ERP work?',
+      answer:
+        'Inventory OptimaX ERP works by providing a centralized software platform that helps businesses track and manage their inventory in real time.',
+      expanded: false,
+    },
+    {
+      question: 'What are the benefits of Inventory Optimax ERP?',
+      answer:
+        ' Inventory OptimaX ERP helps businesses optimize their inventory management processes, leading to increased efficiency, reduced costs, and enhanced customer satisfaction.',
+      expanded: false,
+    },
   ];
- 
 
   toggleAnswer(item: any) {
-    item.expanded = !item.expanded;
+    // Check if the clicked item is already expanded
+    const isExpanded = item.expanded;
+
+    // Close all questions
+    this.qaList.forEach((q) => (q.expanded = false));
+
+    // Toggle the clicked question
+    item.expanded = !isExpanded;
+  }
+
+  @HostListener('document:click', ['$event'])
+  onDocumentClick(event: MouseEvent) {
+    const target = event.target as HTMLElement;
+    if (!target.closest('.qa-item')) {
+      this.closeAll();
+    }
+  }
+
+  closeAll() {
+    this.qaList.forEach((q) => (q.expanded = false));
   }
 }
