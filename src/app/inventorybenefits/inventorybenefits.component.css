@@ -1,12 +1,16 @@
 /* Global styles */
 
+.heros {
+  margin-bottom: 40px;
+}
 .hero {
   background-color: #2e6276;
   color: white;
-  padding: 90px 50px;
+  padding: 70px 30px;
   text-align: left;
   position: relative;
   z-index: 1;
+  margin-bottom: 10px;
 }
 
 .hero-text {
@@ -25,7 +29,7 @@
   background-color: white;
   padding: 10px;
   border-radius: 10px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 8px 12px rgba(0, 0, 0, 0.4);
   position: relative;
   z-index: 1;
 }
@@ -58,16 +62,18 @@
 }
 
 .section {
-  max-width: 1200px;
+  max-width: 1000px;
   margin: 50px auto;
   text-align: center;
   padding: 20px;
   background-color: white;
+  margin-bottom: 10px;
 }
 
 .section h2 {
-  color: #333;
-  margin-bottom: 20px;
+  color: #4b4848;
+  font-size: 2em;
+  margin-bottom: 80px;
 }
 
 .section-content {
@@ -75,7 +81,7 @@
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  margin-top: 30px;
+  margin-top: 10px;
 }
 
 .section-contents {
@@ -83,7 +89,7 @@
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  margin-top: 30px;
+  margin-top: 20px;
 }
 
 .section-images,
@@ -103,34 +109,136 @@
   margin: 10px;
 }
 
+.section-texts {
+  margin-top: 50px;
+  color: #646060;
+}
+
+.section-extra {
+  margin-top: 50px;
+  color: #646060;
+}
+
+.section-texts ul {
+  list-style-type: none;
+  padding: 0;
+}
+.section-extra ul {
+  list-style-type: none;
+  padding: 0;
+}
+
+.section-texts ul li {
+  font-size: 1.3em;
+  padding-bottom: 20px;
+}
+.section-extra ul li {
+  font-size: 1.3em;
+  padding-bottom: 20px;
+}
+
+.section-texts li::before {
+  content: "✓";
+  color: rgb(202, 67, 202);
+  margin-right: 10px;
+}
+
+.section-extra li::before {
+  content: "✓";
+  color: rgb(202, 67, 202);
+  margin-right: 10px;
+}
+
 .section-image img {
-  max-width: 100%;
+  max-width: 70%;
   border-radius: 10px;
 }
 
 .section-text ul {
   list-style-type: none;
   padding: 0;
-  margin-left: 140px;
+  margin-left: 100px;
+  margin-bottom: 30px;
 }
 
 .section-text li {
-  margin-bottom: 10px;
+  margin-bottom: 15px;
   display: flex;
   align-items: center;
   font-size: 1.3em;
+  color: #4b4848;
 }
 
 .section-text li::before {
   content: "✓";
-  color: #ff4d4d;
+  color: #ebf3ec;
   margin-right: 10px;
+  width: 20px; /* Adjust the size as needed */
+  height: 20px; /* Adjust the size as needed */
+  line-height: 20px; /* Center the checkmark vertically */
+  text-align: center;
+  border-radius: 50%; /* Make it a circle */
+  background-color: #54ad60;
 }
 
 .section-text h3,
 .section-text p,
 .section-text ul {
-  margin-bottom: 10px; /* Add margin to space out elements */
+  margin-bottom: 20px; /* Add margin to space out elements */
+}
+
+.section-text h3 {
+  font-size: 1.3em;
+  margin-bottom: 30px;
+  color: #4b4848;
+}
+
+.section-text {
+  margin-bottom: 100px;
+}
+
+/* texts */
+.section-textss ul {
+  list-style-type: none;
+  padding: 0;
+  margin-right: 60px;
+  margin-bottom: 50px;
+}
+
+.section-textss li {
+  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+  font-size: 1.3em;
+  color: #4b4848;
+}
+
+.section-textss li::before {
+  content: "✓";
+  color: #f7f4f7;
+  margin-right: 10px;
+  width: 20px; /* Adjust the size as needed */
+  height: 20px; /* Adjust the size as needed */
+  line-height: 20px; /* Center the checkmark vertically */
+  text-align: center;
+  border-radius: 50%; /* Make it a circle */
+  background-color: rgb(202, 67, 202);
+}
+
+.section-textss h3,
+.section-textss p,
+.section-textss ul {
+  margin-bottom: 20px; /* Add margin to space out elements */
+}
+
+.section-textss h3 {
+  font-size: 1.4em;
+  margin-bottom: 30px;
+  color: #4b4848;
+}
+
+.section-textss {
+  margin-bottom: 100px;
 }
 
 @media (max-width: 768px) {

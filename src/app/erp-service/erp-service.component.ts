@@ -32,7 +32,7 @@ export class ERPServiceComponent implements AfterViewInit {
     },
     {
       iconClass: 'fa fa-book',
-      url: '',
+      url: '/pos',
       title: 'POS',
       description:
         ' The ( POS ) is designed to manage and streamline retail and customer-facing sales processes.The POS system integrates with the ERP system.',

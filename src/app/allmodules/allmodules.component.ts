@@ -32,7 +32,7 @@ export class AllmodulesComponent implements AfterViewInit {
     },
     {
       iconClass: 'fa fa-book',
-      url: '',
+      url: '/pos',
       title: 'POS',
       description:
         'In Optimax ERP, the Point of Sale (POS) is designed to manage and streamline retail and customer-facing sales processes. The POS system integrates seamlessly with other ERP system, such as inventory, sales and providing real-time data visibility and enhancing operational efficiency.',
