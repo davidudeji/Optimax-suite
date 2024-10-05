@@ -1,146 +1,58 @@
+/* Hero Section */
 .hero {
+  background-image: url("/assets/images/pos.jpg");
+  background-size: cover; /* Cover the entire section */
+  background-position: center; /* Center the background image */
+  height: 70vh; /* Full viewport height */
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  width: 100vw;
-  height: 100vh;
-  padding: 20px;
-  box-sizing: border-box;
-  background: url("/assets/images/pos.jpg") no-repeat center center/cover;
-  margin-top: 60px;
+  justify-content: center; /* Center horizontally */
+  align-items: center; /* Center vertically */
+  text-align: center; /* Center text */
+  color: rgb(32, 31, 31);
+  padding: 4rem;
+}
+
+.hero h2 {
+  font-size: 3rem;
+  margin-bottom: 1rem;
 }
 
 .bold {
-  color: #08589d;
+  color: #0056b3;
 }
 
-.left {
-  flex: 1;
-  padding: 20px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  margin-bottom: 100px;
-  margin-left: 80px;
-}
-
-.left h1 {
-  font-size: 4.5em;
-  font-weight: bold;
-  margin-bottom: 10px;
-  color: rgb(80, 76, 76);
-}
-
-.left p {
-  font-size: 1.6rem;
+.hero p {
+  margin-bottom: 2em;
   line-height: 1.5;
-  color: #1d1a1a;
-  margin-bottom: 17px;
-  /* word-spacing: 1px; */
-  padding-bottom: 8px;
+  font-size: 1.4em;
 }
 
+/* Button Styling */
 .cta-button {
-  padding: 10px 20px;
-  font-size: 1.2rem;
-  color: white;
-  background-color: #08cc60;
+  display: inline-block;
+  padding: 1rem 2rem;
+  background-color: #007bff;
+  color: #fff;
+  text-decoration: none;
   border: none;
   border-radius: 5px;
-  cursor: pointer;
   transition: background-color 0.3s ease;
-  margin-top: 10px;
-  width: fit-content; /* Adjust the width to fit the content */
-  align-self: flex-start; /* Align the button to the start of the flex container */
+  font-weight: bold;
+  width: 150px; /* Set the width */
+  text-align: center; /* Center the text */
 }
 
 .cta-button:hover {
-  background-color: #85b8e6;
+  background-color: #0056b3; /* Darker blue on hover */
 }
 
-.right {
-  flex: 1;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  margin-right: 50px;
-}
-
-.right img {
-  max-width: 100%;
-  max-height: 10%;
-  border-radius: 8px;
-  object-fit: cover;
-  margin-right: 100px;
-  margin-top: 350px;
-}
-
-/* Responsive design for different screen sizes */
-@media (max-width: 1200px) {
-  .left h1 {
-    font-size: 3.5em; /* Adjust font size for medium screens */
-  }
-
-  .left p {
-    font-size: 1.4rem; /* Adjust font size for medium screens */
-  }
-
-  .right img {
-    margin-right: 50px; /* Adjust margin for medium screens */
-  }
-}
-
-@media (max-width: 992px) {
-  .hero {
-    flex-direction: column; /* Stack elements vertically on smaller screens */
-    height: auto; /* Adjust height for smaller screens */
-  }
-
-  .left {
-    margin-left: 20px; /* Adjust margin for smaller screens */
-    align-items: center; /* Center align text */
-    text-align: center; /* Center align text */
-  }
-
-  .right {
-    margin-right: 0; /* Remove right margin */
-    margin-top: 20px; /* Add top margin */
-  }
-
-  .right img {
-    margin-right: 0; /* Remove right margin */
-  }
-}
-
+/* Responsive Design */
 @media (max-width: 768px) {
-  .left h1 {
-    font-size: 2.5em; /* Adjust font size for small screens */
+  .hero h2 {
+    font-size: 2rem; /* Adjust font size for smaller screens */
   }
 
-  .left p {
-    font-size: 1.2rem; /* Adjust font size for small screens */
-  }
-
-  .cta-button {
-    font-size: 1rem; /* Adjust button font size for small screens */
-  }
-}
-
-@media (max-width: 576px) {
-  .left {
-    margin-left: 10px; /* Adjust margin for extra small screens */
-    padding: 10px; /* Adjust padding for extra small screens */
-  }
-
-  .left h1 {
-    font-size: 2em; /* Adjust font size for extra small screens */
-  }
-
-  .left p {
-    font-size: 1rem; /* Adjust font size for extra small screens */
-  }
-
-  .cta-button {
-    font-size: 0.9rem; /* Adjust button font size for extra small screens */
+  .hero-content {
+    padding: 1rem; /* Reduce padding for smaller screens */
   }
 }
