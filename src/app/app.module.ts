@@ -50,6 +50,7 @@ import { InventorybenefitsComponent } from './inventorybenefits/inventorybenefit
 import { InventoryfaqComponent } from './inventoryfaq/inventoryfaq.component';
 import { PosComponent } from './pos/pos.component';
 import { PosheroComponent } from './poshero/poshero.component';
+import { PositemsComponent } from './positems/positems.component';
 
 @NgModule({
   declarations: [
@@ -96,6 +97,7 @@ import { PosheroComponent } from './poshero/poshero.component';
     InventoryfaqComponent,
     PosComponent,
     PosheroComponent,
+    PositemsComponent,
   ],
   imports: [
     BrowserModule,
