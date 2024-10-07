@@ -39,7 +39,7 @@ export class ERPServiceComponent implements AfterViewInit {
     },
     {
       iconClass: 'fa fa-table',
-      url: '',
+      url: '/procurement',
       title: 'Procurement',
       description:
         'The Procurement in Optimax ERP is designed to manage the purchasing and supply chain processes of an organization efficiently.',

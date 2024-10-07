@@ -39,7 +39,7 @@ export class AllmodulesComponent implements AfterViewInit {
     },
     {
       iconClass: 'fa fa-table',
-      url: '',
+      url: '/procurement',
       title: 'Procurement',
       description:
         'The Procurement module in Optimax ERP is designed to manage the purchasing and supply chain processes of an organization efficiently. It helps businesses automate and streamline their procurement activities, from vendor selection and purchase order creation to goods receipt and supplier payment.',

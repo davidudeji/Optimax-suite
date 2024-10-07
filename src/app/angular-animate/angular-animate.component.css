@@ -23,7 +23,7 @@
   height: auto;
   display: block;
   border-radius: 20px; /* Added border-radius for better aesthetics */
-  margin-top: 20px;
+  margin-top: 40px;
 }
 
 .erp-image-left {
@@ -43,13 +43,13 @@
 
 .erp-writeup-right h2 {
   font-weight: 900;
-  font-size: 40px;
+  font-size: 35px;
   color: #0a0202;
   margin-bottom: 20px; /* Added margin-bottom for spacing */
 }
 
 .erp-writeup-right p {
-  font-size: 22px;
+  font-size: 20px;
   flex-wrap: wrap;
   gap: 5px;
   color: #1d1a1a;

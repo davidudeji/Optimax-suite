@@ -1,59 +1,49 @@
 h2 {
   text-align: center;
-  margin-top: 80px;
-  font-size: 2em;
+  margin-top: 100px;
+  margin-bottom: 80px;
+  font-size: 2.5em;
 }
 .icon-section {
-  display: flex;
-  justify-content: space-around;
-  margin-bottom: 200px; /* Reduced margin for spacing */
-  padding: 20px; /* Reduced padding for spacing */
-  margin-left: 150px;
-  margin-right: 150px;
+  display: flex; /* Use flexbox for layout */
+  justify-content: space-between; /* Space between columns */
+  margin: 20px 0; /* Margin for spacing */
+  padding: 0 80px; /* Padding for left and right */
+  margin-bottom: 200px;
+  margin-left: 80px;
+  margin-right: 80px;
 }
+
 .icon-item {
-  text-align: center;
-  max-width: 200px;
-  position: relative;
-  display: flex; /* Use flexbox for alignment */
-  flex-direction: column;
-  text-align: left; /* Center items horizontally */
+  flex: 1; /* Allow each icon item to take equal space */
+  margin: 0 10px; /* Margin between icon items */
+  padding: 20px; /* Padding inside each icon item */
+  background-color: #f9f9f9; /* Background color for each icon item */
+  border-radius: 8px; /* Rounded corners */
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Shadow for depth */
+  text-align: center; /* Center text */
+  transition: transform 0.3s; /* Smooth transition for hover effect */
 }
+
+.icon-item:hover {
+  transform: scale(1.05); /* Scale up on hover */
+}
+
+.icon {
+  font-size: 40px; /* Increase icon size */
+  margin-bottom: 10px; /* Space below the icon */
+}
+
 .icon-text h3 {
-  font-size: 1.4em;
+  margin: 10px 0; /* Space above and below the heading */
+  margin-top: 50px;
+  font-size: 22px;
 }
 
 .icon-text p {
-  font-size: 1.4em;
-}
-.icon-arrow {
-  width: 2px;
-  height: 100px;
-
-  margin: 0 auto 15px;
-  position: relative;
-}
-.icon {
-  width: 60px;
-  height: 60px;
-  border-radius: 50%;
-  background-color: white;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  margin: 0 auto;
-  font-size: 30px;
-  margin-right: 150px;
-  border: 2px solid rgb(156, 62, 156);
-}
-
-.icon-text {
-  margin-top: 20px;
-  box-shadow: 0 8px 12px rgba(0, 0, 0, 0.3);
-  padding: 20px;
-  width: 100%;
-  text-align: left; /* Center the text horizontally */
-  border-radius: 5px; /* Rounded corners for a softer look */
+  color: #555; /* Text color */
+  font-size: 18px;
+  margin-bottom: 50px;
 }
 
 .container {
@@ -79,11 +69,6 @@ h2 {
   left: 0;
   right: 0;
   height: 50%;
-  background-color: rgba(
-    171,
-    172,
-    182,
-    0.308
-  ); /* Semi-transparent background color */
+  background-color: #d8e2dc; /* Semi-transparent background color */
   z-index: 1; /* Ensure overlay is below the image */
 }

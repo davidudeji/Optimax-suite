@@ -1,58 +1,76 @@
-/* Hero Section */
 .hero {
-  background-image: url("/assets/images/pos.jpg");
-  background-size: cover; /* Cover the entire section */
-  background-position: center; /* Center the background image */
-  height: 70vh; /* Full viewport height */
   display: flex;
-  justify-content: center; /* Center horizontally */
-  align-items: center; /* Center vertically */
-  text-align: center; /* Center text */
-  color: rgb(32, 31, 31);
-  padding: 4rem;
-}
-
-.hero h2 {
-  font-size: 3rem;
-  margin-bottom: 1rem;
+  justify-content: space-between;
+  align-items: center;
+  width: 100vw;
+  height: 100vh;
+  padding: 20px;
+  box-sizing: border-box;
+  background: url("/assets/images/pos.jpg") no-repeat center center/cover;
+  margin-top: 60px;
 }
 
 .bold {
-  color: #0056b3;
+  color: rgb(150, 79, 150);
 }
 
-.hero p {
-  margin-bottom: 2em;
+.text {
+  flex: 1;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin-bottom: 100px;
+  margin-left: 150px;
+}
+
+.text h2 {
+  font-size: 3.5em;
+  font-weight: bold;
+  margin-bottom: 10px;
+  color: rgb(80, 76, 76);
+}
+
+.text p {
+  font-size: 1.6rem;
   line-height: 1.5;
-  font-size: 1.4em;
+  color: #1d1a1a;
+  margin-bottom: 17px;
+  /* word-spacing: 1px; */
+  padding-bottom: 8px;
 }
 
-/* Button Styling */
 .cta-button {
-  display: inline-block;
-  padding: 1rem 2rem;
-  background-color: #007bff;
-  color: #fff;
-  text-decoration: none;
+  padding: 10px 20px;
+  font-size: 1.2rem;
+  color: white;
+  background-color: rgb(150, 79, 150);
   border: none;
   border-radius: 5px;
+  cursor: pointer;
   transition: background-color 0.3s ease;
-  font-weight: bold;
-  width: 150px; /* Set the width */
-  text-align: center; /* Center the text */
+  margin-top: 10px;
+  width: fit-content; /* Adjust the width to fit the content */
+  align-self: flex-start; /* Align the button to the start of the flex container */
 }
 
 .cta-button:hover {
-  background-color: #0056b3; /* Darker blue on hover */
+  background-color: rgb(209, 180, 209);
 }
 
-/* Responsive Design */
-@media (max-width: 768px) {
-  .hero h2 {
-    font-size: 2rem; /* Adjust font size for smaller screens */
-  }
+.right {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-right: 80px;
+  box-shadow: #d85959;
+}
 
-  .hero-content {
-    padding: 1rem; /* Reduce padding for smaller screens */
-  }
+.right img {
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: 8px;
+  object-fit: cover;
+  margin-right: 70px;
 }
