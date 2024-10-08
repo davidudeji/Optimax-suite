@@ -17,49 +17,49 @@ export class AllmodulesComponent implements AfterViewInit {
 
   services = [
     {
-      iconClass: 'fa fa-certificate',
+      iconClass: 'fa fa-credit-card',
       url: '/finance',
       title: ' Sales ',
       description:
         'Optimax ERP (Enterprise Resource Planning) is a software solution designed to help businesses manage various aspects of their operations, including sales, inventory, finances, and customer relationships, in a streamlined and efficient manner.',
     },
     {
-      iconClass: 'fa fa-bar-chart',
+      iconClass: 'fa fa-truck',
       url: '/inventory',
       title: 'Inventory',
       description:
         ' In Optimax ERP, the Inventory Management is designed to provide businesses with full control over their stock levels, supply chain, and warehouse operations. It ensures that inventory is accurately tracked, optimized, and aligned with sales and procurement processes.',
     },
     {
-      iconClass: 'fa fa-book',
+      iconClass: 'fa fa-university',
       url: '/pos',
       title: 'POS',
       description:
         'In Optimax ERP, the Point of Sale (POS) is designed to manage and streamline retail and customer-facing sales processes. The POS system integrates seamlessly with other ERP system, such as inventory, sales and providing real-time data visibility and enhancing operational efficiency.',
     },
     {
-      iconClass: 'fa fa-table',
+      iconClass: 'fa fa-shopping-cart',
       url: '/procurement',
       title: 'Procurement',
       description:
-        'The Procurement module in Optimax ERP is designed to manage the purchasing and supply chain processes of an organization efficiently. It helps businesses automate and streamline their procurement activities, from vendor selection and purchase order creation to goods receipt and supplier payment.',
+        'The Procurement Optimax ERP is designed to manage the purchasing and supply chain processes of an organization efficiently. It helps businesses automate and streamline their procurement activities, from vendor selection and purchase order creation to goods receipt and supplier payment.',
     },
     {
-      iconClass: 'fas fa-life-ring',
+      iconClass: 'fas fa-calculator',
       url: '',
       title: 'Accounting',
       description:
         'The Accounting in Optimax ERP is designed to manage and streamline all financial activities within a business. It serves as the backbone of financial management, integrating with sales, procurement, and inventory to provide a complete view of the companies financial health.',
     },
     {
-      iconClass: 'fas fa-chart-pie',
+      iconClass: 'fas fa-user',
       url: '',
       title: 'Human Resources',
       description:
         'The Human Resources (HR) in Optimax ERP is designed to streamline and automate the management of all HR-related activities, from employee onboarding and payroll processing to performance management and compliance. ',
     },
     {
-      iconClass: 'fas fa-chart-pie',
+      iconClass: 'fas fa-commenting',
       url: '',
       title: 'CRM',
       description:
@@ -73,7 +73,7 @@ export class AllmodulesComponent implements AfterViewInit {
         'The Expense Management in Optimax ERP streamlines the process of tracking, managing, and controlling company expenses. It helps businesses manage employee expenses, supplier payments, and internal cost tracking, providing visibility and control over financial outflows. ',
     },
     {
-      iconClass: 'fas fa-chart-pie',
+      iconClass: 'fas fa-handshake-o',
       url: '',
       title: 'Vendor',
       description:
