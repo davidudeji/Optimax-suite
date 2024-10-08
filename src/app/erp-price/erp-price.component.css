@@ -3,7 +3,7 @@
   margin: 0 auto;
   padding: 50px 0;
   color: white;
-  background-color: #662e9b;
+  background-color: #f3f3fb;
 }
 
 .pricing-section h2 {
@@ -11,11 +11,11 @@
   padding-top: 0px;
   text-align: center;
   font-size: 3em;
-  color: white;
+  color: rgb(31, 28, 28);
 }
 
 .pricing-section > p {
-  color: white;
+  color: rgb(51, 48, 48);
   margin-bottom: 30px;
   text-align: center;
   font-size: 1.7em;
@@ -37,18 +37,18 @@
   max-width: 320px;
   max-height: auto;
   padding: 35px;
-  background-color: #662e9b;
+  background-color: #e0e0e7;
   border-radius: 10px;
   box-shadow: 0 4px 8px rgba(0, 0, 4, 0.5);
   transition: transform 0.3s ease;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  color: white;
+  color: rgb(37, 35, 35);
 }
 
 #basic {
-  color: #f5f9fa;
+  color: #84c6d6;
   font-size: 2em;
   align-self: flex-start;
   margin-bottom: 15px;
@@ -56,7 +56,7 @@
 
 #icon {
   font-size: 30px;
-  color: white;
+  color: rgb(155, 117, 117);
   background-color: rgb(218, 213, 213);
   border-radius: 50%;
   padding: 10px;
@@ -65,7 +65,7 @@
 }
 
 .pricing-card h3 {
-  color: white;
+  color: rgb(63, 59, 59);
   font-size: 2.3em;
   margin-bottom: 12px;
   align-self: flex-start;
@@ -75,14 +75,14 @@
 .price {
   font-size: 1.8em;
   font-weight: 300;
-  color: #ffffff;
+  color: #3b3737;
   align-self: flex-start;
   margin-bottom: 20px;
 }
 
 .price span {
   font-size: 1.4rem;
-  color: rgb(197, 187, 187);
+  color: rgb(66, 64, 64);
 }
 
 .pricing-card ul {
@@ -94,7 +94,7 @@
 
 .pricing-card ul li {
   margin-bottom: 15px; /* Increased spacing between list items */
-  color: #fff;
+  color: #3b3838;
   text-align: left;
   position: relative;
   padding-left: 30px; /* Make room for the icon */
@@ -113,7 +113,7 @@
 
 .pricing-card p {
   margin-top: auto;
-  color: white;
+  color: rgb(53, 49, 49);
   align-self: center;
   text-align: center;
   width: 100%;
@@ -125,8 +125,8 @@
 .btn {
   display: inline-block;
   padding: 15px 20px;
-  background-color: #007bff;
-  color: #fff;
+  background-color: #7d7dda;
+  color: #302d2d;
   text-decoration: none;
   border-radius: 30px;
   transition: background-color 0.3s ease;
