@@ -17,32 +17,32 @@ export class ERPServiceComponent implements AfterViewInit {
 
   services = [
     {
-      iconClass: 'fa fa-certificate',
+      iconClass: 'fa fa-credit-card',
       url: '/finance',
       title: ' Sales ',
       description:
         'Optimax ERP (Enterprise Resource Planning) is a software solution designed to help businesses manage various aspects of their operations.',
     },
     {
-      iconClass: 'fa fa-bar-chart',
+      iconClass: 'fa fa-truck',
       url: '/inventory',
       title: 'Inventory',
       description:
         ' In Optimax ERP, the Inventory Management is designed to provide businesses with full control over their stock levels and warehouse operations.',
     },
     {
-      iconClass: 'fa fa-book',
+      iconClass: 'fa fa-university',
       url: '/pos',
       title: 'POS',
       description:
         ' The ( POS ) is designed to manage and streamline retail and customer-facing sales processes.The POS system integrates with the ERP system.',
     },
     {
-      iconClass: 'fa fa-table',
+      iconClass: 'fa fa-shopping-cart',
       url: '/procurement',
       title: 'Procurement',
       description:
-        'The Procurement in Optimax ERP is designed to manage the purchasing and supply chain processes of an organization efficiently.',
+        'The Procurement in Optimax ERP is designed to manage the purchasing and supply chain processes of an organization efficiently and cost-effectivenes.',
     },
   ];
 

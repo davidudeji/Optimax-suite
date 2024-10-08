@@ -6,58 +6,14 @@ import { Component } from '@angular/core';
   styleUrls: ['./live-chat.component.css'],
 })
 export class LiveChatComponent {
-  isChatVisible: boolean = false; // Initially chat is not visible
-  messages: { role: string; content: string }[] = [
-    {
-      role: 'assistant',
-      content: "Hi I'm the Physics Support Agent, how can I help today?",
-    },
-  ];
-  message: string = '';
-
-  toggleChat() {
-    this.isChatVisible = !this.isChatVisible; // Toggle the visibility
-  }
-
-  async sendMessages() {
-    const userMessage = this.message;
-    this.message = '';
-    this.messages.push({ role: 'user', content: userMessage });
-    this.messages.push({ role: 'assistant', content: '' });
-
-    const response = await fetch('/api/chat', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify([
-        ...this.messages,
-        { role: 'user', content: userMessage },
-      ]),
-    });
-
-    const reader = response.body?.getReader();
-    const decoder = new TextDecoder();
-
-    let result = '';
-    if (reader) {
-      const processText = async ({
-        done,
-        value,
-      }: {
-        done: boolean;
-        value?: Uint8Array;
-      }): Promise<string> => {
-        if (done) {
-          return result;
-        }
-        const text = decoder.decode(value || new Uint8Array(), {
-          stream: true,
-        });
-        this.messages[this.messages.length - 1].content += text;
-        return reader.read().then(processText);
-      };
-      await reader.read().then(processText);
-    }
-  }
+  //  type="text/javascript"
+  // var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+  // (function(){
+  // var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+  // s1.async=true;
+  // s1.src='https://embed.tawk.to/6703d98c02d78d1a30eda249/1i9jgjjqr';
+  // s1.charset='UTF-8';
+  // s1.setAttribute('crossorigin','*');
+  // s0.parentNode.insertBefore(s1,s0);
+  // })();
 }
