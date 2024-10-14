@@ -12,7 +12,7 @@
     2,
     auto
   ); /* Defines 2 rows with automatic height */
-  gap: 20px;
+  gap: 30px;
   margin-left: 120px;
   margin-right: 120px;
   margin-bottom: 70px;
@@ -38,7 +38,7 @@
   padding: 20px;
   border-radius: 8px;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
-  transition: transform 0.3s ease;
+  transition: background-color 0.3s; /* Smooth transition for background color */
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -46,8 +46,14 @@
   margin-right: 5px;
 }
 
-.-item:hover {
+.key-item:hover {
+  background-color: #669ae9; /* Change this to your desired hover color */
   transform: translateY(-10px);
+}
+
+.key-item:hover .item,
+.key-item:hover .list {
+  color: white; /* Change text color to white on hover */
 }
 
 .item {

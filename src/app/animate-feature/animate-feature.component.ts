@@ -22,7 +22,7 @@ export class AnimateFeatureComponent implements AfterViewInit {
       img: '/assets/images/why1.jpg',
       title: ' All-in-One Solution',
       description:
-        'Optimax ERP provides a complete toolkit to manage all facets of your business, from inventory control and financial management to customer relationships and supply chain operations—everything you need in one place.',
+        'Optimax ERP provides a complete toolkit to manage all facets of your business, from inventory control to customer relationships and supply chain operations—everything you need in one place.',
       top: 0,
       left: 0,
     },
@@ -40,7 +40,7 @@ export class AnimateFeatureComponent implements AfterViewInit {
       img: '/assets/images/why4.jpg',
       title: 'Tailored for Your Industry',
       description:
-        'Whether you operate in manufacturing, retail, healthcare, or logistics, Optimax ERP is customizable to fit your industry-specific requirements, making it flexible and adaptable for your business needs.',
+        'Whether you operate in manufacturing, retail, or healthcare, Optimax ERP is customizable to fit your industry-specific requirements, making it flexible for your business needs.',
       top: 0,
       left: 0,
     },

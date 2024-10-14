@@ -30,6 +30,7 @@
   max-width: 150px; /* Set a max width for the logo */
   height: auto; /* Maintain aspect ratio */
   margin-left: auto; /* Push the logo to the extreme right */
+  cursor: pointer;
 }
 
 .footer-button {
