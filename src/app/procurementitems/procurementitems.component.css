@@ -1,0 +1,151 @@
+h1 {
+  font-size: 2.5rem; /* Increase font size for the main heading */
+  text-align: center;
+  margin: 20px 0; /* Add margin for spacing */
+}
+.target {
+  margin-top: 150px;
+}
+
+h2 {
+  font-size: 2rem; /* Increase font size for subheading */
+  text-align: center;
+  margin: 20px 0; /* Add margin for spacing */
+}
+
+.solutions-grid {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  margin-bottom: 40px;
+  height: auto;
+  margin-top: 100px;
+}
+.solution-card {
+  display: flex; /* Use flexbox for card layout */
+  justify-content: space-between; /* Space between text and image */
+  align-items: center; /* Center items vertically */
+  background-color: #d5f9e4; /* Background color for the card */
+  padding: 40px; /* Increased padding inside the card */
+  border-radius: 5px; /* Rounded corners */
+  max-width: 500px; /* Increased width for the card */
+  text-align: left; /* Center text in solution cards */
+  height: 300px;
+}
+
+.solution-card img {
+  max-width: 300%;
+  height: 500px;
+}
+
+.solution-card h3 {
+  font-size: 1.7rem; /* Increase font size for card title */
+  margin-top: 10px;
+  font-weight: 400;
+}
+
+.solution-card p {
+  font-size: 1.2rem; /* Increase font size for card description */
+}
+
+.solution-cards {
+  display: flex; /* Use flexbox for card layout */
+  justify-content: space-between; /* Space between text and image */
+  align-items: center; /* Center items vertically */
+  background-color: #c1cae2; /* Background color for the card */
+  padding: 40px; /* Increased padding inside the card */
+  border-radius: 5px; /* Rounded corners */
+  max-width: 500px; /* Increased width for the card */
+  text-align: left; /* Center text in solution cards */
+  height: 300px;
+}
+
+.solution-cards img {
+  max-width: 300%;
+  height: 500px;
+}
+
+.solution-cards h3 {
+  font-size: 1.7rem; /* Increase font size for card title */
+  margin-top: 10px;
+  font-weight: 400;
+}
+
+.solution-cards p {
+  font-size: 1.2rem; /* Increase font size for card description */
+}
+.solution-cards img {
+  max-width: 150%; /* Increase the max width to make the right image larger */
+  height: auto; /* Maintain aspect ratio */
+}
+
+.right img {
+  max-width: 150%; /* Increase the max width to make the right image larger */
+  height: auto; /* Maintain aspect ratio */
+}
+
+.solution-cards p {
+  font-size: 1.2rem; /* Increase font size for card description */
+}
+
+.left {
+  width: 60%; /* Adjust width for text */
+}
+
+.right {
+  width: 35%; /* Adjust width for image */
+}
+
+.right img {
+  max-width: 100%; /* Ensure image is responsive */
+  height: auto; /* Maintain aspect ratio */
+}
+
+.center {
+  text-align: center; /* Center text in the center class */
+  margin: 20px 0; /* Add margin for spacing */
+  margin-top: 100px;
+  margin-bottom: 100px;
+}
+.center h2 {
+  font-size: 2.4rem;
+  font-weight: 500;
+}
+
+.center p {
+  font-size: 1.4rem;
+  font-weight: 300;
+}
+.feature {
+  display: flex; /* Use flexbox for feature layout */
+  justify-content: space-between; /* Space between content and image */
+  align-items: center; /* Center items vertically */
+  margin-bottom: 40px; /* Space below each feature */
+  margin-left: 300px;
+  margin-right: 300px;
+  margin-top: 50px;
+  padding-top: 80px;
+}
+
+.feature-content {
+  width: 45%; /* Adjust width for feature content */
+  font-size: 1.2rem; /* Increase font size for feature content */
+}
+
+.feature-content h3 {
+  /* Adjust width for feature content */
+  font-size: 1.7rem; /* Increase font size for feature content */
+  font-weight: 400;
+}
+
+.feature-content p {
+  font-size: 1.2rem; /* Increase font size for feature content */
+}
+.feature-image {
+  width: 45%; /* Adjust width for feature image */
+}
+
+.feature-image img {
+  max-width: 100%; /* Ensure image is responsive */
+  height: auto; /* Maintain aspect ratio */
+}

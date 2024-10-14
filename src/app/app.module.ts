@@ -55,6 +55,7 @@ import { PosfaqComponent } from './posfaq/posfaq.component';
 import { PosbenefitsComponent } from './posbenefits/posbenefits.component';
 import { ProcurementComponent } from './procurement/procurement.component';
 import { ProcurementheroComponent } from './procurementhero/procurementhero.component';
+import { ProcurementitemsComponent } from './procurementitems/procurementitems.component';
 
 @NgModule({
   declarations: [
@@ -106,6 +107,7 @@ import { ProcurementheroComponent } from './procurementhero/procurementhero.comp
     PosbenefitsComponent,
     ProcurementComponent,
     ProcurementheroComponent,
+    ProcurementitemsComponent,
   ],
   imports: [
     BrowserModule,

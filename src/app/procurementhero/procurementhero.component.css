@@ -1,0 +1,75 @@
+.hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100vw;
+  height: 100vh;
+  padding: 20px;
+  box-sizing: border-box;
+  background: url("/assets/images/procure.jpg") no-repeat center center/cover;
+  margin-top: 60px;
+}
+
+.bold {
+  color: rgb(89, 190, 148);
+}
+
+.text {
+  flex: 1;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin-bottom: 100px;
+  margin-left: 150px;
+}
+
+.text h2 {
+  font-size: 3.5em;
+  font-weight: bold;
+  margin-bottom: 10px;
+  color: rgb(80, 76, 76);
+}
+
+.text p {
+  font-size: 1.6rem;
+  line-height: 1.5;
+  color: #1d1a1a;
+  margin-bottom: 17px;
+  /* word-spacing: 1px; */
+  padding-bottom: 8px;
+}
+
+.cta-button {
+  padding: 10px 20px;
+  font-size: 1.2rem;
+  color: white;
+  background-color: rgb(89, 190, 148);
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  margin-top: 10px;
+  width: fit-content; /* Adjust the width to fit the content */
+  align-self: flex-start; /* Align the button to the start of the flex container */
+}
+
+.cta-button:hover {
+  background-color: rgb(209, 180, 209);
+}
+
+.right {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-right: 80px;
+}
+
+.right img {
+  max-width: 90%;
+  max-height: 100%;
+  border-radius: 8px;
+  object-fit: cover;
+  margin-right: 70px;
+}
