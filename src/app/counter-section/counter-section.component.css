@@ -4,7 +4,7 @@
   border-radius: 12px;
   max-width: 1200px;
   margin: 60px auto;
-  margin-top: 80px;
+  margin-top: 100px;
   margin-bottom: 100px;
   box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
 }
@@ -17,7 +17,7 @@
 }
 
 .counter-header p {
-  font-size: 1.7rem;
+  font-size: 1.5rem;
   font-weight: 300;
   color: #0a0202;
   margin: 10px 0 0;

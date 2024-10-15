@@ -12,6 +12,13 @@ h2 {
   text-align: center;
   margin: 20px 0; /* Add margin for spacing */
 }
+body,
+html {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+  background-color: #fff;
+}
 
 .solutions-grid {
   display: flex;
@@ -19,7 +26,7 @@ h2 {
   gap: 40px;
   margin-bottom: 40px;
   height: auto;
-  margin-top: 100px;
+  margin-top: 80px;
 }
 .solution-card {
   display: flex; /* Use flexbox for card layout */
@@ -30,12 +37,7 @@ h2 {
   border-radius: 5px; /* Rounded corners */
   max-width: 500px; /* Increased width for the card */
   text-align: left; /* Center text in solution cards */
-  height: 300px;
-}
-
-.solution-card img {
-  max-width: 300%;
-  height: 500px;
+  gap: 20px;
 }
 
 .solution-card h3 {
@@ -45,19 +47,20 @@ h2 {
 }
 
 .solution-card p {
-  font-size: 1.2rem; /* Increase font size for card description */
+  font-size: 1.3rem; /* Increase font size for card description */
 }
 
 .solution-cards {
   display: flex; /* Use flexbox for card layout */
   justify-content: space-between; /* Space between text and image */
   align-items: center; /* Center items vertically */
-  background-color: #c1cae2; /* Background color for the card */
+  background-color: #d3dee2; /* Background color for the card */
   padding: 40px; /* Increased padding inside the card */
   border-radius: 5px; /* Rounded corners */
   max-width: 500px; /* Increased width for the card */
-  text-align: left; /* Center text in solution cards */
+  text-align: left;
   height: 300px;
+  gap: 20px;
 }
 
 .solution-cards img {
@@ -70,30 +73,21 @@ h2 {
   margin-top: 10px;
   font-weight: 400;
 }
-
-.solution-cards p {
-  font-size: 1.2rem; /* Increase font size for card description */
-}
 .solution-cards img {
-  max-width: 150%; /* Increase the max width to make the right image larger */
-  height: auto; /* Maintain aspect ratio */
-}
-
-.right img {
-  max-width: 150%; /* Increase the max width to make the right image larger */
+  max-width: 250%; /* Increase the max width to make the right image larger */
   height: auto; /* Maintain aspect ratio */
 }
 
 .solution-cards p {
-  font-size: 1.2rem; /* Increase font size for card description */
+  font-size: 1.3rem; /* Increase font size for card description */
 }
 
 .left {
-  width: 60%; /* Adjust width for text */
+  width: 52%; /* Adjust width for text */
 }
 
 .right {
-  width: 35%; /* Adjust width for image */
+  width: 60%; /* Adjust width for image */
 }
 
 .right img {
@@ -129,23 +123,101 @@ h2 {
 
 .feature-content {
   width: 45%; /* Adjust width for feature content */
-  font-size: 1.2rem; /* Increase font size for feature content */
+  font-size: 1.3rem; /* Increase font size for feature content */
 }
 
 .feature-content h3 {
-  /* Adjust width for feature content */
-  font-size: 1.7rem; /* Increase font size for feature content */
+  font-size: 1.8rem; /* Increase font size for feature content */
   font-weight: 400;
+  color: #484948;
 }
 
 .feature-content p {
-  font-size: 1.2rem; /* Increase font size for feature content */
+  font-size: 1.4rem; /* Increase font size for feature content */
+  color: #383a38;
 }
 .feature-image {
   width: 45%; /* Adjust width for feature image */
 }
 
 .feature-image img {
-  max-width: 100%; /* Ensure image is responsive */
+  max-width: 90%; /* Ensure image is responsive */
   height: auto; /* Maintain aspect ratio */
+}
+
+.featured {
+  text-align: center; /* Center the text */
+  margin: 40px 0; /* Add vertical margin for spacing */
+  padding: 200px; /* Add padding for better spacing */
+  background-color: #d5f9e4; /* Light background color for contrast */
+  border-radius: 8px; /* Rounded corners */
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+}
+
+.featured h2 {
+  font-size: 2rem; /* Increase font size for the heading */
+  color: #333; /* Dark color for the text */
+  margin: 0; /* Remove default margin */
+}
+
+.features-image img {
+  max-width: 90%; /* Ensure image is responsive */
+  height: auto; /* Maintain aspect ratio */
+}
+
+.workerly-section {
+  background-color: #fff1ec;
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+}
+.content-wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.text-content {
+  text-align: left;
+  width: 50%;
+}
+
+.text-content h2 {
+  width: 50%;
+  text-align: left;
+}
+
+h3 {
+  font-size: 28px;
+  margin-bottom: 20px;
+}
+p {
+  font-size: 20px;
+  line-height: 1.5;
+  margin-bottom: 30px;
+}
+
+.profile-card {
+  width: 200px;
+  height: 250px;
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  position: absolute;
+  top: 20px;
+  right: 100px;
+}
+.profile-image {
+  width: 80px;
+  height: 80px;
+  background-color: #007bff;
+  border-radius: 50%;
+  margin: 20px auto;
+}
+.card-lines {
+  width: 80%;
+  height: 10px;
+  background-color: #e0e0e0;
+  margin: 10px auto;
 }

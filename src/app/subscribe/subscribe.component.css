@@ -1,166 +1,87 @@
 .subscribe-container {
-  display: flex; /* Use flexbox for layout */
-  flex-wrap: wrap; /* Allow wrapping for responsiveness */
-  justify-content: space-between; /* Space between columns */
-  align-items: flex-start; /* Align items to the start */
-  padding: 70px;
-  background-color: #f9f9f9;
-  border: 1px solid #ddd;
-  border-radius: 8px;
-  box-shadow: 0 4px 8px #0000001a;
-  margin: 40px auto; /* Center the section */
-  max-width: 80%; /* Ensure it fits within the viewport */
-  gap: 30px;
+  background-color: #f9f9f9; /* Light background for the container */
+  padding: 10px; /* Padding around the container */
+  border-radius: 8px; /* Rounded corners */
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+  max-width: 1200px; /* Max width for the form */
+  margin: 20px auto; /* Center the container */
+  text-align: center; /* Center text */
+  margin-top: 50px;
+  margin-bottom: 50px;
 }
 
-.subscribe-right p {
-  text-align: center;
-  font-size: 1.5rem;
+.bold {
+  color: rgb(101, 187, 101);
 }
 
-.subscribe-left,
-.subscribe-right {
-  flex: 1 1 45%; /* Adjusted for better spacing */
+html,
+body {
+  font-size: 14px; /* Adjust base size as needed */
+  line-height: 1.5; /* Improves readability */
+  margin: 0;
+  padding: 0;
   box-sizing: border-box;
-  padding: 10px;
-}
-
-.video-player-container {
-  margin-bottom: 20px; /* Space below video player */
-}
-
-.video-container {
-  background-color: #f0f0f0;
-  border-radius: 8px;
-  overflow: hidden;
-}
-
-video {
-  width: 100%; /* Full width for the video */
-  display: block;
-}
-
-.video-controls {
-  text-align: center; /* Center the controls */
-  margin-top: 10px; /* Space above controls */
-}
-
-.subscribe-right {
-  max-width: 100%; /* Ensure it takes full width */
-}
-
-.subscribe-title {
-  margin-top: 0;
-  color: #0a0202;
-  text-align: center;
-  font-size: 2rem;
+  overflow-x: hidden;
+  background-color: white;
+  font-family: Arial, sans-serif;
 }
 
 .subscribe-form {
-  display: flex;
+  display: flex; /* Use flexbox for layout */
   flex-direction: column; /* Stack form elements vertically */
+  gap: 20px; /* Space between form elements */
+  margin-top: 20px;
+  margin-bottom: 20px;
 }
 
 .email-label {
-  color: #0a0202;
-  font-weight: bold;
-  font-size: 1.2em;
+  font-weight: bold; /* Bold label for emphasis */
+  color: #333; /* Dark color for the label */
+  font-size: 1.2rem;
+  margin-top: 25px;
 }
 
 .email-input {
-  width: 100%; /* Full width for the input */
-  height: 100%;
-  padding: 10px;
-  margin-top: 10px;
-  margin-bottom: 10px;
-  border: 1px solid #ddd;
-  border-radius: 4px;
-  box-sizing: border-box;
-  outline: none;
-  font-size: 1.2em;
+  padding: 25px; /* Padding inside the input */
+  border: 1px solid #007bff; /* Light border */
+  border-radius: 4px; /* Rounded corners */
+  font-size: 1.3rem; /* Font size */
+  outline: none; /* Remove outline on focus */
+  transition: border-color 0.3s; /* Smooth transition for border color */
+  width: 100%; /* Reduce width of the input */
+  max-width: 800px; /* Set a max width for the input */
+  margin: 0 auto;
+}
+
+.email-input:focus {
+  border-color: #007bff; /* Change border color on focus */
 }
 
 .subscribe-button {
-  padding: 10px 20px;
-  background-color: #28a745;
-  color: white;
-  border: none;
-  font-size: 1.2em;
-  border-radius: 4px;
-  cursor: pointer;
-  margin-top: 1.5px;
-  transition: background-color 0.3s ease;
-  width: 100%; /* Full width for the button */
+  padding: 20px; /* Padding for the button */
+  background-color: #1770cf; /* Primary color */
+  color: white; /* Text color */
+  border: none; /* Remove default border */
+  border-radius: 4px; /* Rounded corners */
+  font-size: 1.6rem; /* Font size */
+  cursor: pointer; /* Pointer cursor on hover */
+  transition: background-color 0.3s, transform 0.3s; /* Smooth transition for hover effects */
+  width: 100%; /* Reduce width of the input */
+  max-width: 300px; /* Set a max width for the input */
+  margin: 0 auto;
 }
 
 .subscribe-button:hover {
-  background-color: #218838;
+  background-color: #007bff; /* Darker shade on hover */
+  transform: scale(1.05); /* Slightly enlarge on hover */
 }
 
-.success-message {
-  color: #28a745;
-  margin-top: 1rem;
-  padding: 0.5rem;
-  background-color: #d4edda;
-  border: 1px solid #c3e6cb;
-  border-radius: 4px;
-  text-align: center; /* Center the success message */
+.subscribe-title {
+  font-size: 2.5rem;
+  color: #007bff;
+  font-weight: 500;
 }
 
-.error-message {
-  color: #dc3545;
-  margin-top: 1rem;
-  padding: 0.5rem;
-  background-color: #f8d7da;
-  border: 1px solid #f5c6cb;
-  border-radius: 4px;
-  text-align: center; /* Center the error message */
-}
-
-/* Responsive design for different screen sizes */
-@media (max-width: 1200px) {
-  .subscribe-left,
-  .subscribe-right {
-    flex: 1 1 48%; /* Adjust columns for medium screens */
-  }
-}
-
-@media (max-width: 992px) {
-  .subscribe-left,
-  .subscribe-right {
-    flex: 1 1 100%; /* Stack columns on smaller screens */
-    padding: 10px 0;
-  }
-}
-
-@media (max-width: 768px) {
-  .subscribe-container {
-    padding: 10px; /* Reduce padding for smaller screens */
-  }
-
-  .subscribe-title {
-    font-size: 1.5rem; /* Adjust title font size for smaller screens */
-  }
-
-  .email-label,
-  .email-input,
-  .subscribe-button {
-    font-size: 1em; /* Adjust form element font size for smaller screens */
-  }
-}
-
-@media (max-width: 576px) {
-  .subscribe-container {
-    padding: 5px; /* Further reduce padding for extra small screens */
-  }
-
-  .subscribe-title {
-    font-size: 1.2rem; /* Further adjust title font size for extra small screens */
-  }
-
-  .email-label,
-  .email-input,
-  .subscribe-button {
-    font-size: 0.9em; /* Further adjust form element font size for extra small screens */
-  }
+.subscribe-right p {
+  font-size: 1.4rem;
 }
