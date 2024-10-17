@@ -1,9 +1,10 @@
 /* You can add global styles to this file, and also import other style files */
 
 @import "swiper/swiper-bundle.css";
+@import "leaflet/dist/leaflet.css";
 
 :root {
-  --primary: #28a745;
+  --primary: #1e69b9;
 }
 
 html {
@@ -30,7 +31,6 @@ h5,
 h6 {
   font-weight: 500; /* Bold for headings */
 }
-
 p,
 a,
 span,

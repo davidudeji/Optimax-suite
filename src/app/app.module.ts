@@ -1,4 +1,4 @@
-import { NgModule } from '@angular/core';
+import { CUSTOM_ELEMENTS_SCHEMA, NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 
 import { AppRoutingModule } from './app-routing.module';
@@ -57,6 +57,7 @@ import { ProcurementComponent } from './procurement/procurement.component';
 import { ProcurementheroComponent } from './procurementhero/procurementhero.component';
 import { ProcurementitemsComponent } from './procurementitems/procurementitems.component';
 import { ProcurementfaqComponent } from './procurementfaq/procurementfaq.component';
+import { ContactmapComponent } from './contactmap/contactmap.component';
 
 @NgModule({
   declarations: [
@@ -115,11 +116,14 @@ import { ProcurementfaqComponent } from './procurementfaq/procurementfaq.compone
     BrowserModule,
     AppRoutingModule,
     SubscribeComponent,
+    ContactmapComponent,
     FormsModule,
     ContactUsComponent,
+
     HttpClientModule,
   ],
   providers: [],
+  schemas: [CUSTOM_ELEMENTS_SCHEMA],
   bootstrap: [AppComponent],
 })
 export class AppModule {}

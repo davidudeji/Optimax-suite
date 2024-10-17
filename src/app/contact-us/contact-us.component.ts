@@ -2,6 +2,7 @@ import { NgIf } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import emailjs, { EmailJSResponseStatus } from 'emailjs-com';
+import { ContactmapComponent } from '../contactmap/contactmap.component';
 
 interface ContactForm {
   firstName: string;
@@ -15,7 +16,7 @@ interface ContactForm {
   selector: 'app-contact-us',
   templateUrl: './contact-us.component.html',
   styleUrls: ['./contact-us.component.css'],
-  imports: [FormsModule, NgIf],
+  imports: [FormsModule, NgIf, ContactmapComponent],
   standalone: true,
 })
 export class ContactUsComponent implements OnInit {
@@ -27,10 +28,8 @@ export class ContactUsComponent implements OnInit {
   errorMessage: string = '';
   successMessage: string = '';
 
-  constructor() {}
-
   ngOnInit(): void {
-    emailjs.init('oQaPajsk8I_gVYZ06');
+    emailjs.init('Re2BpbVdhrQmZchl4');
   }
 
   clearState(): void {
@@ -71,7 +70,7 @@ export class ContactUsComponent implements OnInit {
     };
 
     emailjs
-      .send('service_x8c4kz5', 'template_tc9jhxo', templateParams)
+      .send('service_5ie1h8n', 'template_8cyu3zm', templateParams)
       .then(
         (result: EmailJSResponseStatus) => {
           console.log(result.text);

@@ -1,0 +1,62 @@
+#map {
+  height: 500px;
+}
+
+.hero {
+  display: flex; /* Use flexbox for layout */
+  width: 100%;
+  padding: 20px; /* Padding around the section */
+  padding-left: 100px;
+  background-color: #2e6276;
+  padding-top: 50px;
+  padding-bottom: 50px;
+}
+
+.right {
+  flex: 1; /* Right column takes 1 part of the space */
+  padding: 20px; /* Padding around the content */
+  gap: 20px;
+  border-radius: 8px; /* Rounded corners */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+  margin-right: 50px;
+  background-color: whitesmoke;
+}
+
+.left-column {
+  flex: 2; /* Left column takes 2 parts of the space */
+  padding: 30px; /* Padding around the map */
+}
+
+.map-container {
+  width: 100%; /* Full width of the map container */
+  height: 500px; /* Set a height for the map */
+  border-radius: 8px; /* Optional: add border radius */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+}
+
+/* Additional styles for better UI */
+h2,
+h3 {
+  color: #2e6276;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+p {
+  color: #2e6276; /* Medium color for paragraphs */
+  font-size: 18px;
+  flex-wrap: wrap;
+}
+
+ul {
+  list-style-type: none; /* Remove bullet points */
+  padding: 0; /* Remove padding */
+}
+
+ul li {
+  margin: 3px 0; /* Space between list items */
+  padding: 5px; /* Padding inside list items */
+  border-radius: 4px; /* Rounded corners */
+  font-size: 17px;
+  color: #2e6276;
+}

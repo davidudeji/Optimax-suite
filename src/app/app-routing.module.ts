@@ -17,6 +17,7 @@ import { AllmodulesComponent } from './allmodules/allmodules.component';
 import { InventoryComponent } from './inventory/inventory.component';
 import { PosComponent } from './pos/pos.component';
 import { ProcurementComponent } from './procurement/procurement.component';
+import { TawkService } from './tawk.service';
 
 const routes: Routes = [
   { path: '', component: HomeComponent },
@@ -39,6 +40,7 @@ const routes: Routes = [
   { path: 'inventory', component: InventoryComponent },
   { path: 'pos', component: PosComponent },
   { path: 'procurement', component: ProcurementComponent },
+  { path: 'tawk', component: TawkService },
 ];
 
 @NgModule({
