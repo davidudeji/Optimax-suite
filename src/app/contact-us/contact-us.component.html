@@ -40,9 +40,10 @@
               required
             />
           </label>
-          <label for="email" class="contact--label">
+
+          <label for="company" class="contact--label">
             <span
-              >Email
+              >Company Name
               <i
                 class="fa fa-asterisk"
                 style="font-size: 12px; color: rgb(231, 93, 93)"
@@ -54,7 +55,125 @@
               class="contact--input"
               name="email"
               id="email"
-              [(ngModel)]="email"
+              [(ngModel)]="company"
+              required
+            />
+          </label>
+        </div>
+
+        <div class="form-container">
+          <!-- Email Field with larger size -->
+          <div class="form-field email-field">
+            <label for="email" class="contact--label">
+              <span
+                >Business Email
+                <i
+                  class="fa fa-asterisk"
+                  style="font-size: 12px; color: rgb(231, 93, 93)"
+                  aria-hidden="true"
+                ></i
+              ></span>
+              <input
+                type="email"
+                class="contact--input"
+                name="email"
+                id="email"
+                [(ngModel)]="email"
+                required
+              />
+            </label>
+          </div>
+
+          <div class="form-field">
+            <label for="phone" class="contact--label">
+              <span
+                >Phone Number
+                <i
+                  class="fa fa-asterisk"
+                  style="font-size: 12px; color: rgb(231, 93, 93)"
+                  aria-hidden="true"
+                ></i>
+              </span>
+              <input
+                class="contact--inputs"
+                type="tel"
+                name="phone"
+                id="phone"
+                [(ngModel)]="phone"
+                required
+              />
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="company-size" class="contact--label">
+            <span
+              >Company Size
+              <i
+                class="fa fa-asterisk"
+                style="font-size: 12px; color: rgb(231, 93, 93)"
+                aria-hidden="true"
+              ></i>
+            </span>
+            <select
+              id="company-size"
+              name="company"
+              class="contact--input"
+              [(ngModel)]="number"
+              required
+            >
+              <option value="" disabled selected>select company size</option>
+              <option value="1-10">1-10</option>
+              <option value="11-50">11-50</option>
+              <option value="51-200">51-200</option>
+              <option value="200+">200+</option>
+            </select>
+          </label>
+
+          <label for="product-interests" class="contact--label">
+            <span>
+              What products interest you?
+              <i
+                class="fa fa-asterisk"
+                style="font-size: 12px; color: rgb(231, 93, 93)"
+                aria-hidden="true"
+              ></i>
+            </span>
+            <select
+              id="product-interests"
+              name="company"
+              class="contact--input"
+              [(ngModel)]="selectedServices"
+              required
+            >
+              <option value="" disabled selected>products</option>
+              <option value="Sales">Sales</option>
+              <option value="HRM">HRM</option>
+              <option value="Procurement">Procurement</option>
+              <option value="Inventory">Inventory</option>
+              <option value="POS">POS</option>
+              <option value="CRM">CRM</option>
+              <option value="Account">Account</option>
+              <option value="Expense">Expense</option>
+              <option value="Vendor">Vendor</option>
+            </select>
+          </label>
+          <label for="industry" class="contact--label">
+            <span
+              >Your Industry
+              <i
+                class="fa fa-asterisk"
+                style="font-size: 12px; color: rgb(231, 93, 93)"
+                aria-hidden="true"
+              ></i
+            ></span>
+            <input
+              type="email"
+              class="contact--input"
+              name="email"
+              id="email"
+              [(ngModel)]="industry"
               required
             />
           </label>
