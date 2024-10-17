@@ -18,13 +18,13 @@ export class ContactmapComponent implements OnInit {
     // Initialize the map and set the view to Abuja
     this.map = L.map('map', {
       center: [9.05785, 7.49508], // Abuja coordinates
-      zoom: 15, // Higher zoom for detailed view
+      zoom: 20, // Higher zoom for detailed view
       scrollWheelZoom: true, // Enable scroll zoom
     });
 
     // Use a tile layer for streets and buildings
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      maxZoom: 19,
+      maxZoom: 16,
       attribution: '© OpenStreetMap contributors',
     }).addTo(this.map);
 
