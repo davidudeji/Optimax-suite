@@ -9,7 +9,7 @@ interface ContactForm {
   message: string;
   service: string[]; // Accepting array for services
   company: string;
-  industry: string;
+  industry: string[];
   phone: string;
 }
 
@@ -29,7 +29,7 @@ export class ContactUsComponent implements OnInit {
     message: '',
     service: [], // Empty array for multiple services
     company: '',
-    industry: '',
+    industry: [],
     phone: '',
   };
 
@@ -46,6 +46,30 @@ export class ContactUsComponent implements OnInit {
     { options: 'Account' },
     { options: 'Expense' },
     { options: 'Total Package' },
+  ];
+
+  industryOption = [
+    { option: 'Aerospace' },
+    { option: 'Agriculture' },
+    { option: 'Automotive' },
+    { option: 'Automotive' },
+    { option: 'Biotechnology' },
+    { option: 'Chemical' },
+    { option: 'Construction' },
+    { option: 'Education' },
+    { option: 'Energy' },
+    { option: 'Entertainment' },
+    { option: 'Financial Services' },
+    { option: 'Healthcare' },
+    { option: 'Hospitality' },
+    { option: 'Information Technology (IT)' },
+    { option: 'Logistic and Transportation' },
+    { option: 'Manufacturing' },
+    { option: 'Mining' },
+    { option: 'Non-Profit Organization NGOs' },
+    { option: 'Real Estate' },
+    { option: 'Retail' },
+    { option: 'Telecommunication' },
   ];
 
   ngOnInit(): void {
@@ -66,7 +90,7 @@ export class ContactUsComponent implements OnInit {
       message: '',
       service: [], // Empty array for multiple services
       company: '',
-      industry: '',
+      industry: [],
       phone: '',
     };
   }
@@ -103,7 +127,7 @@ export class ContactUsComponent implements OnInit {
       !message.trim() ||
       service.length === 0 || // Check if at least one service is selected
       !company.trim() ||
-      !industry.trim() ||
+      industry.length === 0 ||
       !phone.trim()
     ) {
       this.errorMessage = 'Please fill in all fields.';
@@ -138,9 +162,9 @@ export class ContactUsComponent implements OnInit {
       email: this.contactInfo.email,
       number: this.contactInfo.number,
       message: this.contactInfo.message,
-      service: this.contactInfo.service?.join(', '), // Convert array to a comma-separated string
+      service: this.contactInfo.service.join(', '), // Convert array to a comma-separated string
       company: this.contactInfo.company,
-      industry: this.contactInfo.industry,
+      industry: this.contactInfo.industry.join(', '),
       phone: this.contactInfo.phone,
     };
 

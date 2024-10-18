@@ -125,7 +125,7 @@
               [(ngModel)]="contactInfo.number"
               required
             >
-              <option value="" disabled selected>Select company size</option>
+              <option value="" disabled selected>select company size</option>
               <option value="1-10">1-10</option>
               <option value="11-50">11-50</option>
               <option value="51-200">51-200</option>
@@ -152,7 +152,7 @@
               class="custom-ng-select"
               [(ngModel)]="contactInfo.service"
               [multiple]="true"
-              placeholder="Products"
+              placeholder="products"
             ></ng-select>
           </label>
 
@@ -165,14 +165,17 @@
                 aria-hidden="true"
               ></i
             ></span>
-            <input
-              type="text"
-              class="contact--input"
-              name="industry"
-              id="industry"
+
+            <ng-select
+              name="service"
+              [items]="industryOption"
+              bindLabel="option"
+              bindValue="option"
+              class="custom-ng-select"
               [(ngModel)]="contactInfo.industry"
-              required
-            />
+              [multiple]="true"
+              placeholder="industries"
+            ></ng-select>
           </label>
         </div>
 
