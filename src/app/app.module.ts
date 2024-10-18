@@ -29,8 +29,6 @@ import { ChoosePlanStep3Component } from './choose-plan-step3/choose-plan-step3.
 import { PlanNavigationComponent } from './plan-navigation/plan-navigation.component';
 import { ChoosePlanStep4Component } from './choose-plan-step4/choose-plan-step4.component';
 import { SmallScreenNavbarComponent } from './small-screen-navbar/small-screen-navbar.component';
-import { ContactUsComponent } from './contact-us/contact-us.component';
-import { FormsModule } from '@angular/forms';
 import { HttpBackend, HttpClientModule } from '@angular/common/http';
 import { FeaturesComponent } from './features/features.component';
 import { FinancialComponent } from './financial/financial.component';
@@ -58,6 +56,9 @@ import { ProcurementheroComponent } from './procurementhero/procurementhero.comp
 import { ProcurementitemsComponent } from './procurementitems/procurementitems.component';
 import { ProcurementfaqComponent } from './procurementfaq/procurementfaq.component';
 import { ContactmapComponent } from './contactmap/contactmap.component';
+import { NgSelectModule } from '@ng-select/ng-select';
+import { FormsModule } from '@angular/forms';
+import { ContactUsComponent } from './contact-us/contact-us.component';
 
 @NgModule({
   declarations: [
@@ -111,15 +112,16 @@ import { ContactmapComponent } from './contactmap/contactmap.component';
     ProcurementheroComponent,
     ProcurementitemsComponent,
     ProcurementfaqComponent,
+    ContactUsComponent,
   ],
   imports: [
     BrowserModule,
+    FormsModule,
     AppRoutingModule,
     SubscribeComponent,
     ContactmapComponent,
-    FormsModule,
-    ContactUsComponent,
-
+    // ContactUsComponent,
+    NgSelectModule,
     HttpClientModule,
   ],
   providers: [],

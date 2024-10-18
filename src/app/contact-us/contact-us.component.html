@@ -3,10 +3,11 @@
     <div class="right">
       <form class="contact--form--container" (ngSubmit)="handleSubmit()">
         <h2 class="moving-title">Contact Us Today</h2>
+
         <div class="form-group">
-          <label for="first-name" class="contact--label">
-            <span class="text-md"
-              >First Name
+          <label for="firstName" class="contact--label">
+            <span class="text-md">
+              First Name
               <i
                 class="fa fa-asterisk"
                 style="font-size: 12px; color: rgb(231, 93, 93)"
@@ -18,13 +19,14 @@
               class="contact--input"
               name="firstName"
               id="firstName"
-              [(ngModel)]="firstName"
+              [(ngModel)]="contactInfo.firstName"
               required
             />
           </label>
+
           <label for="lastName" class="contact--label">
-            <span>
-              Last Name
+            <span
+              >Last Name
               <i
                 class="fa fa-asterisk"
                 style="font-size: 12px; color: rgb(231, 93, 93)"
@@ -36,7 +38,7 @@
               class="contact--input"
               name="lastName"
               id="lastName"
-              [(ngModel)]="lastName"
+              [(ngModel)]="contactInfo.lastName"
               required
             />
           </label>
@@ -51,18 +53,18 @@
               ></i
             ></span>
             <input
-              type="email"
+              type="text"
               class="contact--input"
-              name="email"
-              id="email"
-              [(ngModel)]="company"
+              name="company"
+              id="company"
+              [(ngModel)]="contactInfo.company"
               required
             />
           </label>
         </div>
 
         <div class="form-container">
-          <!-- Email Field with larger size -->
+          <!-- Business Email Field -->
           <div class="form-field email-field">
             <label for="email" class="contact--label">
               <span
@@ -78,7 +80,7 @@
                 class="contact--input"
                 name="email"
                 id="email"
-                [(ngModel)]="email"
+                [(ngModel)]="contactInfo.email"
                 required
               />
             </label>
@@ -92,14 +94,14 @@
                   class="fa fa-asterisk"
                   style="font-size: 12px; color: rgb(231, 93, 93)"
                   aria-hidden="true"
-                ></i>
-              </span>
+                ></i
+              ></span>
               <input
-                class="contact--inputs"
                 type="tel"
                 name="phone"
+                class="contact--input"
                 id="phone"
-                [(ngModel)]="phone"
+                [(ngModel)]="contactInfo.phone"
                 required
               />
             </label>
@@ -114,16 +116,16 @@
                 class="fa fa-asterisk"
                 style="font-size: 12px; color: rgb(231, 93, 93)"
                 aria-hidden="true"
-              ></i>
-            </span>
+              ></i
+            ></span>
             <select
               id="company-size"
-              name="company"
+              name="companySize"
               class="contact--input"
-              [(ngModel)]="number"
+              [(ngModel)]="contactInfo.number"
               required
             >
-              <option value="" disabled selected>select company size</option>
+              <option value="" disabled selected>Select company size</option>
               <option value="1-10">1-10</option>
               <option value="11-50">11-50</option>
               <option value="51-200">51-200</option>
@@ -140,25 +142,20 @@
                 aria-hidden="true"
               ></i>
             </span>
-            <select
-              id="product-interests"
-              name="company"
-              class="contact--input"
-              [(ngModel)]="selectedServices"
-              required
-            >
-              <option value="" disabled selected>products</option>
-              <option value="Sales">Sales</option>
-              <option value="HRM">HRM</option>
-              <option value="Procurement">Procurement</option>
-              <option value="Inventory">Inventory</option>
-              <option value="POS">POS</option>
-              <option value="CRM">CRM</option>
-              <option value="Account">Account</option>
-              <option value="Expense">Expense</option>
-              <option value="Vendor">Vendor</option>
-            </select>
+
+            <!-- ng-select for multiple selections -->
+            <ng-select
+              name="service"
+              [items]="servicesOption"
+              bindLabel="options"
+              bindValue="options"
+              class="custom-ng-select"
+              [(ngModel)]="contactInfo.service"
+              [multiple]="true"
+              placeholder="Products"
+            ></ng-select>
           </label>
+
           <label for="industry" class="contact--label">
             <span
               >Your Industry
@@ -169,11 +166,11 @@
               ></i
             ></span>
             <input
-              type="email"
+              type="text"
               class="contact--input"
-              name="email"
-              id="email"
-              [(ngModel)]="industry"
+              name="industry"
+              id="industry"
+              [(ngModel)]="contactInfo.industry"
               required
             />
           </label>
@@ -192,17 +189,14 @@
             class="contact--input"
             name="message"
             id="message"
-            [(ngModel)]="message"
+            [(ngModel)]="contactInfo.message"
             rows="8"
             placeholder="Type your message..."
             required
           ></textarea>
         </label>
 
-        <div *ngIf="errorMessage" class="error-message">
-          {{ errorMessage }}
-        </div>
-
+        <div *ngIf="errorMessage" class="error-message">{{ errorMessage }}</div>
         <div *ngIf="successMessage" class="success-message">
           {{ successMessage }}
         </div>
