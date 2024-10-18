@@ -118,19 +118,16 @@
                 aria-hidden="true"
               ></i
             ></span>
-            <select
-              id="company-size"
-              name="companySize"
-              class="contact--input"
+
+            <ng-select
+              name="number"
+              [items]="numberOptions"
+              bindLabel="option"
+              bindValue="option"
+              class="custom-ng-select"
               [(ngModel)]="contactInfo.number"
-              required
-            >
-              <option value="" disabled selected>select company size</option>
-              <option value="1-10">1-10</option>
-              <option value="11-50">11-50</option>
-              <option value="51-200">51-200</option>
-              <option value="200+">200+</option>
-            </select>
+              placeholder="select company size"
+            ></ng-select>
           </label>
 
           <label for="product-interests" class="contact--label">
@@ -142,7 +139,6 @@
                 aria-hidden="true"
               ></i>
             </span>
-
             <!-- ng-select for multiple selections -->
             <ng-select
               name="service"
@@ -167,7 +163,7 @@
             ></span>
 
             <ng-select
-              name="service"
+              name="industry"
               [items]="industryOption"
               bindLabel="option"
               bindValue="option"

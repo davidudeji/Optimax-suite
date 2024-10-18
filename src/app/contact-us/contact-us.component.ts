@@ -5,7 +5,7 @@ interface ContactForm {
   firstName: string;
   lastName: string;
   email: string;
-  number: string;
+  number: string[];
   message: string;
   service: string[]; // Accepting array for services
   company: string;
@@ -25,7 +25,7 @@ export class ContactUsComponent implements OnInit {
     firstName: '',
     lastName: '',
     email: '',
-    number: '',
+    number: [],
     message: '',
     service: [], // Empty array for multiple services
     company: '',
@@ -72,6 +72,13 @@ export class ContactUsComponent implements OnInit {
     { option: 'Telecommunication' },
   ];
 
+  numberOptions = [
+    { option: '1-10' },
+    { option: '11-50' },
+    { option: '51-200' },
+    { option: '200+' },
+  ];
+
   ngOnInit(): void {
     // Initialize EmailJS safely
     if (!emailjs) {
@@ -86,7 +93,7 @@ export class ContactUsComponent implements OnInit {
       firstName: '',
       lastName: '',
       email: '',
-      number: '',
+      number: [],
       message: '',
       service: [], // Empty array for multiple services
       company: '',
@@ -123,7 +130,7 @@ export class ContactUsComponent implements OnInit {
       !firstName.trim() ||
       !lastName.trim() ||
       !email.trim() ||
-      !number.trim() ||
+      number.length == 0 ||
       !message.trim() ||
       service.length === 0 || // Check if at least one service is selected
       !company.trim() ||
