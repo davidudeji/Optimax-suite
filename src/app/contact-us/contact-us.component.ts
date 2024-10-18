@@ -1,114 +1,159 @@
-import { NgIf } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
-import { FormsModule } from '@angular/forms';
 import emailjs, { EmailJSResponseStatus } from 'emailjs-com';
-import { ContactmapComponent } from '../contactmap/contactmap.component';
 
 interface ContactForm {
   firstName: string;
   lastName: string;
   email: string;
-  number: string; // Added for company size
+  number: string;
   message: string;
-  service: string[]; // Change to accept an array of services
+  service: string[]; // Accepting array for services
   company: string;
   industry: string;
   phone: string;
-  [key: string]: unknown;
 }
 
 @Component({
   selector: 'app-contact-us',
   templateUrl: './contact-us.component.html',
   styleUrls: ['./contact-us.component.css'],
-  imports: [FormsModule, NgIf, ContactmapComponent],
-  standalone: true,
 })
 export class ContactUsComponent implements OnInit {
-  firstName: string = '';
-  lastName: string = '';
-  email: string = '';
-  number: string = '';
-  selectedServices: string[] = []; // Array to hold selected services
-  message: string = '';
-  phone: string = '';
-  company: string = '';
-  industry: string = '';
   isLoading: boolean = false;
+
+  contactInfo: ContactForm = {
+    firstName: '',
+    lastName: '',
+    email: '',
+    number: '',
+    message: '',
+    service: [], // Empty array for multiple services
+    company: '',
+    industry: '',
+    phone: '',
+  };
+
   errorMessage: string = '';
   successMessage: string = '';
 
+  servicesOption = [
+    { options: 'Sales' },
+    { options: 'HRM' },
+    { options: 'Procurement' },
+    { options: 'Inventory' },
+    { options: 'POS' },
+    { options: 'CRM' },
+    { options: 'Account' },
+    { options: 'Expense' },
+    { options: 'Total Package' },
+  ];
+
   ngOnInit(): void {
-    emailjs.init('Re2BpbVdhrQmZchl4');
+    // Initialize EmailJS safely
+    if (!emailjs) {
+      console.error('EmailJS not loaded.');
+    } else {
+      emailjs.init('Re2BpbVdhrQmZchl4'); // Your EmailJS user ID
+    }
   }
 
   clearState(): void {
-    this.firstName = '';
-    this.lastName = '';
-    this.email = '';
-    this.number = '';
-    this.message = '';
-    this.selectedServices = []; // Clear selected services
-    this.company = '';
-    this.phone = '';
-    this.industry = '';
+    this.contactInfo = {
+      firstName: '',
+      lastName: '',
+      email: '',
+      number: '',
+      message: '',
+      service: [], // Empty array for multiple services
+      company: '',
+      industry: '',
+      phone: '',
+    };
   }
 
   validateForm(): boolean {
+    const {
+      firstName,
+      lastName,
+      email,
+      number,
+      message,
+      service,
+      company,
+      industry,
+      phone,
+    } = this.contactInfo;
+
+    console.log('First Name:', firstName);
+    console.log('Last Name:', lastName);
+    console.log('Email:', email);
+    console.log('Number:', number);
+    console.log('Message:', message);
+    console.log('Service:', service);
+    console.log('Company:', company);
+    console.log('Industry:', industry);
+    console.log('Phone:', phone);
+
+    // Trim all input fields to remove extra spaces
     if (
-      !this.firstName ||
-      !this.lastName ||
-      !this.email ||
-      !this.number ||
-      !this.message ||
-      this.selectedServices.length === 0 || // Check if at least one service is selected
-      !this.company ||
-      !this.industry ||
-      !this.phone
+      !firstName.trim() ||
+      !lastName.trim() ||
+      !email.trim() ||
+      !number.trim() ||
+      !message.trim() ||
+      service.length === 0 || // Check if at least one service is selected
+      !company.trim() ||
+      !industry.trim() ||
+      !phone.trim()
     ) {
       this.errorMessage = 'Please fill in all fields.';
+      console.log('Please fill in all fields');
       return false;
     }
+
     // Basic email validation
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(this.email)) {
+    if (!emailRegex.test(email)) {
       this.errorMessage = 'Please enter a valid email address.';
       return false;
     }
+
     return true;
   }
 
   handleSubmit(): void {
     this.errorMessage = '';
     this.successMessage = '';
+
     if (!this.validateForm()) {
       return;
     }
 
     this.isLoading = true;
 
-    const templateParams: ContactForm = {
-      firstName: this.firstName,
-      lastName: this.lastName,
-      email: this.email,
-      number: this.number, // Include company size
-      message: this.message,
-      service: this.selectedServices, // Include selected services
-      company: this.company,
-      industry: this.industry,
-      phone: this.phone,
+    // Define templateParams to map the form data to EmailJS template fields
+    const templateParams = {
+      firstName: this.contactInfo.firstName,
+      lastName: this.contactInfo.lastName,
+      email: this.contactInfo.email,
+      number: this.contactInfo.number,
+      message: this.contactInfo.message,
+      service: this.contactInfo.service?.join(', '), // Convert array to a comma-separated string
+      company: this.contactInfo.company,
+      industry: this.contactInfo.industry,
+      phone: this.contactInfo.phone,
     };
 
     emailjs
       .send('service_5ie1h8n', 'template_8cyu3zm', templateParams)
       .then(
         (result: EmailJSResponseStatus) => {
-          console.log(result.text);
+          console.log('Success:', result.text);
           this.successMessage = 'Message sent successfully!';
           this.clearState();
         },
         (error: any) => {
-          console.log(error.text);
+          console.error('EmailJS error:', error);
           this.errorMessage = 'Failed to send message. Please try again.';
         }
       )

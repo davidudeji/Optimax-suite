@@ -5,19 +5,32 @@
 .hero {
   display: flex; /* Use flexbox for layout */
   width: 100%;
-  padding: 20px; /* Padding around the section */
+  padding: 5px; /* Padding around the section */
   padding-left: 100px;
   background-color: #2e6276;
   padding-top: 50px;
   padding-bottom: 50px;
 }
 
+.google-map {
+  padding-bottom: 50%;
+  position: relative;
+}
+
+.google-map iframe {
+  height: 100%;
+  width: 100%;
+  left: 0;
+  top: 0;
+  position: absolute;
+}
 .right {
   flex: 1; /* Right column takes 1 part of the space */
   padding: 20px; /* Padding around the content */
   gap: 20px;
   border-radius: 8px; /* Rounded corners */
   margin-right: 50px;
+  margin-top: 30px;
 }
 
 .left-column {

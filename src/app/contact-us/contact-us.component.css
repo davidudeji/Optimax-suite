@@ -198,3 +198,20 @@
 .email-field {
   flex: 2 1 45%; /* For email, it takes 60% of the width */
 }
+
+.invalid-feedback {
+  color: #e74c3c;
+  font-size: 15px;
+  margin-top: 5px;
+}
+
+.custom-ng-select {
+  display: flex;
+  align-items: center;
+  align-self: stretch;
+  border-radius: 8px;
+  border: 1.6px solid var(--primary);
+  padding: 5px;
+  margin-bottom: 3px;
+  background-color: #eceaea;
+}
