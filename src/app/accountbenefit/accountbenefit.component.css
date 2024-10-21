@@ -1,0 +1,60 @@
+.feature-image {
+  width: 50%; /* Adjust width for feature image */
+  margin-left: 100px;
+}
+
+.feature-image img {
+  max-width: 90%; /* Ensure image is responsive */
+  height: auto; /* Maintain aspect ratio */
+}
+
+.workerly-section {
+  background-color: whitesmoke;
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+  margin-right: 100px;
+  margin-left: 100px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Added box shadow */
+  border-radius: 10px;
+  gap: 20px;
+}
+.content-wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.text-content {
+  text-align: left;
+  width: 50%;
+}
+
+.text-content h2 {
+  width: 100%;
+  text-align: left;
+  font-size: 30px;
+  font-weight: 400;
+}
+
+h3 {
+  font-size: 25px;
+  margin-bottom: 10px;
+}
+p {
+  font-size: 20px;
+  line-height: 1.5;
+  margin-bottom: 30px;
+}
+
+.profile-card {
+  width: 200px;
+  height: 250px;
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  position: absolute;
+  top: 20px;
+  right: 100px;
+}

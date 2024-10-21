@@ -12,12 +12,12 @@ import { SignupComponent } from './signup/signup.component';
 import { ContactUsComponent } from './contact-us/contact-us.component';
 import { FeaturesComponent } from './features/features.component';
 import { FinancialComponent } from './financial/financial.component';
-import { TestimoniesComponent } from './testimonies/testimonies.component';
 import { AllmodulesComponent } from './allmodules/allmodules.component';
 import { InventoryComponent } from './inventory/inventory.component';
 import { PosComponent } from './pos/pos.component';
 import { ProcurementComponent } from './procurement/procurement.component';
 import { TawkService } from './tawk.service';
+import { AccountComponent } from './account/account.component';
 
 const routes: Routes = [
   { path: '', component: HomeComponent },
@@ -35,12 +35,12 @@ const routes: Routes = [
   { path: 'contact-us', component: ContactUsComponent },
   { path: 'signup', component: SignupComponent },
   { path: 'finance', component: FinancialComponent },
-  { path: 'testimonies', component: TestimoniesComponent },
   { path: 'all-modules', component: AllmodulesComponent },
   { path: 'inventory', component: InventoryComponent },
   { path: 'pos', component: PosComponent },
   { path: 'procurement', component: ProcurementComponent },
   { path: 'tawk', component: TawkService },
+  { path: 'account', component: AccountComponent },
 ];
 
 @NgModule({

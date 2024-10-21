@@ -46,7 +46,7 @@ export class AllmodulesComponent implements AfterViewInit {
     },
     {
       iconClass: 'fas fa-calculator',
-      url: '',
+      url: '/account',
       title: 'Accounting',
       description:
         'The Accounting in Optimax ERP is designed to manage and streamline all financial activities within a business. It serves as the backbone of financial management, integrating with sales, procurement, and inventory to provide a complete view of the companies financial health.',

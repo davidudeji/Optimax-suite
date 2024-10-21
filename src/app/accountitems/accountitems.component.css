@@ -1,0 +1,141 @@
+.features {
+  padding: 40px 50px;
+  text-align: center;
+  color: #0a0202;
+  background-color: white;
+}
+
+.features h2 {
+  font-size: 2.5em;
+  margin-bottom: 40px;
+  color: #494848;
+}
+
+.bold {
+  color: #af5498;
+  font-style: italic;
+}
+
+.feature-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 38px;
+  text-align: justify;
+  justify-content: center;
+  position: relative;
+  flex-wrap: wrap;
+  margin: 50px auto;
+  max-width: 80rem; /* Reduce the maximum width for the feature list */
+}
+
+.feature-item {
+  background-color: #fffffff8;
+  border-radius: 5px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+  padding: 20px;
+  text-align: left; /* Align text to the left */
+  transition: transform 1s cubic-bezier(0.68, -0.55, 0.265, 1.55),
+    box-shadow 3s ease; /* Slowed down the transition time */
+  position: relative;
+  opacity: 0;
+  transform: translateY(-60px);
+  animation: fadeInUp 5s ease forwards;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start; /* Align items to the left */
+  max-width: 750px; /* Set a maximum width for each feature item */
+}
+
+.feature-image,
+.textBlock {
+  height: 50%;
+  display: flex;
+  flex-direction: column;
+  /* align-items: center; */
+  justify-content: center;
+  text-align: start;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(-80px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.feature-item:hover {
+  transform: translateY(-40px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+
+.feature-image {
+  width: 100%; /* Make the image take the full width of the feature item */
+  height: auto;
+  border-radius: 5px;
+  margin-bottom: 15px; /* Add bottom margin */
+}
+
+.feature-item h3 {
+  font-size: 1.6em;
+  color: #0a0202;
+  margin-bottom: 10px;
+  margin-top: 10px;
+  text-align: left; /* Align text to the left */
+}
+
+.feature-item p {
+  font-size: 1.3em;
+  color: #1d1a1a;
+  text-align: left; /* Align text to the left */
+}
+
+/* Responsive design for different screen sizes */
+@media (max-width: 1200px) {
+  .features h2 {
+    font-size: 2.5em; /* Adjust font size for medium screens */
+  }
+
+  .feature-list {
+    grid-template-columns: repeat(2, 1fr); /* 2 columns for medium screens */
+    margin: 50px 20px;
+  }
+}
+
+@media (max-width: 992px) {
+  .features h2 {
+    font-size: 2.2em; /* Adjust font size for smaller screens */
+  }
+
+  .feature-list {
+    grid-template-columns: 1fr; /* 1 column for smaller screens */
+    margin: 50px 10px;
+  }
+
+  .feature-item {
+    width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .features h2 {
+    font-size: 2em; /* Adjust font size for small screens */
+  }
+
+  .feature-item {
+    padding: 15px; /* Adjust padding for small screens */
+  }
+}
+
+@media (max-width: 576px) {
+  .features h2 {
+    font-size: 1.8em; /* Adjust font size for extra small screens */
+  }
+
+  .feature-item {
+    padding: 10px; /* Adjust padding for extra small screens */
+  }
+}
