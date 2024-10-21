@@ -36,7 +36,6 @@ import { BackgroundComponent } from './background/background.component';
 import { KeyrollComponent } from './keyroll/keyroll.component';
 import { UsecaseComponent } from './usecase/usecase.component';
 import { HeroComponent } from './hero/hero.component';
-import { TestimoniesComponent } from './testimonies/testimonies.component';
 import { CorevaluesComponent } from './corevalues/corevalues.component';
 import { OpenAIService } from './openai.service';
 import { AllmodulesComponent } from './allmodules/allmodules.component';
@@ -59,6 +58,11 @@ import { ContactmapComponent } from './contactmap/contactmap.component';
 import { NgSelectModule } from '@ng-select/ng-select';
 import { FormsModule } from '@angular/forms';
 import { ContactUsComponent } from './contact-us/contact-us.component';
+import { TestimonialCarouselComponent } from './testimonial-carousel/testimonial-carousel.component';
+import { AccountComponent } from './account/account.component';
+import { AccountheroComponent } from './accounthero/accounthero.component';
+import { AccountitemsComponent } from './accountitems/accountitems.component';
+import { AccountbenefitComponent } from './accountbenefit/accountbenefit.component';
 
 @NgModule({
   declarations: [
@@ -94,7 +98,6 @@ import { ContactUsComponent } from './contact-us/contact-us.component';
     KeyrollComponent,
     UsecaseComponent,
     HeroComponent,
-    TestimoniesComponent,
     CorevaluesComponent,
     AllmodulesComponent,
     InventoryComponent,
@@ -113,6 +116,11 @@ import { ContactUsComponent } from './contact-us/contact-us.component';
     ProcurementitemsComponent,
     ProcurementfaqComponent,
     ContactUsComponent,
+    TestimonialCarouselComponent,
+    AccountComponent,
+    AccountheroComponent,
+    AccountitemsComponent,
+    AccountbenefitComponent,
   ],
   imports: [
     BrowserModule,

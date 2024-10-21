@@ -4,7 +4,7 @@
   align-items: flex-start;
   width: 100%;
   height: 20%; /* Further reduced height */
-  padding: 30px;
+  padding: 5px;
   background-color: #d3dbfb; /* Optional: Set a background color */
   max-width: 100%;
 }
