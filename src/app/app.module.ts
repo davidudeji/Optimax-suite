@@ -63,6 +63,14 @@ import { AccountComponent } from './account/account.component';
 import { AccountheroComponent } from './accounthero/accounthero.component';
 import { AccountitemsComponent } from './accountitems/accountitems.component';
 import { AccountbenefitComponent } from './accountbenefit/accountbenefit.component';
+import { AccountfaqComponent } from './accountfaq/accountfaq.component';
+import { ResourcesComponent } from './resources/resources.component';
+import { HumanresourcesComponent } from './humanresources/humanresources.component';
+import { HumanresourcesheroComponent } from './humanresourceshero/humanresourceshero.component';
+import { HumanresourceitemComponent } from './humanresourceitem/humanresourceitem.component';
+import { HumanresourcelistComponent } from './humanresourcelist/humanresourcelist.component';
+import { HumanresourcefeaturesComponent } from './humanresourcefeatures/humanresourcefeatures.component';
+import { HumanresourcefaqComponent } from './humanresourcefaq/humanresourcefaq.component';
 
 @NgModule({
   declarations: [
@@ -121,6 +129,14 @@ import { AccountbenefitComponent } from './accountbenefit/accountbenefit.compone
     AccountheroComponent,
     AccountitemsComponent,
     AccountbenefitComponent,
+    AccountfaqComponent,
+    ResourcesComponent,
+    HumanresourcesComponent,
+    HumanresourcesheroComponent,
+    HumanresourceitemComponent,
+    HumanresourcelistComponent,
+    HumanresourcefeaturesComponent,
+    HumanresourcefaqComponent,
   ],
   imports: [
     BrowserModule,

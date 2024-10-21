@@ -2,7 +2,6 @@ import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { NavigationComponent } from './navigation/navigation.component';
 import { HomeComponent } from './home/home.component';
-import { DashboardComponent } from './dashboard/dashboard.component';
 import { ErpPriceComponent } from './erp-price/erp-price.component';
 import { ChoosePlanStep1Component } from './choose-plan-step1/choose-plan-step1.component';
 import { ChoosePlanStep2Component } from './choose-plan-step2/choose-plan-step2.component';
@@ -18,11 +17,13 @@ import { PosComponent } from './pos/pos.component';
 import { ProcurementComponent } from './procurement/procurement.component';
 import { TawkService } from './tawk.service';
 import { AccountComponent } from './account/account.component';
+import { ResourcesComponent } from './resources/resources.component';
+import { HumanresourcesComponent } from './humanresources/humanresources.component';
 
 const routes: Routes = [
   { path: '', component: HomeComponent },
   { path: 'navigation/:navigation', component: NavigationComponent },
-  { path: 'dashboard', component: DashboardComponent },
+  { path: 'resources', component: ResourcesComponent },
   { path: '', redirectTo: '/dashboard', pathMatch: 'full' },
   { path: 'signup', component: SignupComponent },
   { path: '', redirectTo: '/pricing', pathMatch: 'full' },
@@ -41,6 +42,7 @@ const routes: Routes = [
   { path: 'procurement', component: ProcurementComponent },
   { path: 'tawk', component: TawkService },
   { path: 'account', component: AccountComponent },
+  { path: 'human resources', component: HumanresourcesComponent },
 ];
 
 @NgModule({

@@ -17,12 +17,13 @@ export class AllmodulesComponent implements AfterViewInit {
 
   services = [
     {
-      iconClass: 'fa fa-credit-card',
-      url: '/finance',
-      title: ' Sales ',
+      iconClass: 'fas fa-user',
+      url: '/human resources',
+      title: 'Human Resources',
       description:
-        'Optimax ERP (Enterprise Resource Planning) is a software solution designed to help businesses manage various aspects of their operations, including sales, inventory, finances, and customer relationships, in a streamlined and efficient manner.',
+        'The Human Resources (HR) in Optimax ERP is designed to streamline and automate the management of all HR-related activities, from employee onboarding and payroll processing to performance management and compliance. ',
     },
+
     {
       iconClass: 'fa fa-truck',
       url: '/inventory',
@@ -51,13 +52,15 @@ export class AllmodulesComponent implements AfterViewInit {
       description:
         'The Accounting in Optimax ERP is designed to manage and streamline all financial activities within a business. It serves as the backbone of financial management, integrating with sales, procurement, and inventory to provide a complete view of the companies financial health.',
     },
+
     {
-      iconClass: 'fas fa-user',
-      url: '',
-      title: 'Human Resources',
+      iconClass: 'fa fa-credit-card',
+      url: '/finance',
+      title: ' Sales ',
       description:
-        'The Human Resources (HR) in Optimax ERP is designed to streamline and automate the management of all HR-related activities, from employee onboarding and payroll processing to performance management and compliance. ',
+        'Optimax ERP (Enterprise Resource Planning) is a software solution designed to help businesses manage various aspects of their operations, including sales, inventory, finances, and customer relationships, in a streamlined and efficient manner.',
     },
+
     {
       iconClass: 'fas fa-commenting',
       url: '',
