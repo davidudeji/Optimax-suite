@@ -63,7 +63,7 @@ export class AllmodulesComponent implements AfterViewInit {
 
     {
       iconClass: 'fas fa-commenting',
-      url: '',
+      url: '/crm',
       title: 'CRM',
       description:
         'The Customer Relationship Management (CRM) in Optimax ERP helps businesses manage their interactions with current and potential customers. It streamlines the entire customer lifecycle, from lead generation and sales pipeline management to customer service and after-sales support.',

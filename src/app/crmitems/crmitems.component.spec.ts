@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { FirstBannerComponent } from './first-banner.component';
+import { CRMitemsComponent } from './crmitems.component';
 
-describe('FirstBannerComponent', () => {
-  let component: FirstBannerComponent;
-  let fixture: ComponentFixture<FirstBannerComponent>;
+describe('CRMitemsComponent', () => {
+  let component: CRMitemsComponent;
+  let fixture: ComponentFixture<CRMitemsComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [FirstBannerComponent]
+      declarations: [CRMitemsComponent]
     })
     .compileComponents();
     
-    fixture = TestBed.createComponent(FirstBannerComponent);
+    fixture = TestBed.createComponent(CRMitemsComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

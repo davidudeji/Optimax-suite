@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { InventorytargetComponent } from './inventorytarget.component';
+import { CRMcoreComponent } from './crmcore.component';
 
-describe('InventorytargetComponent', () => {
-  let component: InventorytargetComponent;
-  let fixture: ComponentFixture<InventorytargetComponent>;
+describe('CRMcoreComponent', () => {
+  let component: CRMcoreComponent;
+  let fixture: ComponentFixture<CRMcoreComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [InventorytargetComponent]
+      declarations: [CRMcoreComponent]
     })
     .compileComponents();
     
-    fixture = TestBed.createComponent(InventorytargetComponent);
+    fixture = TestBed.createComponent(CRMcoreComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

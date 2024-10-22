@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { LiveChatComponent } from './live-chat.component';
+import { CRMComponent } from './crm.component';
 
-describe('LiveChatComponent', () => {
-  let component: LiveChatComponent;
-  let fixture: ComponentFixture<LiveChatComponent>;
+describe('CRMComponent', () => {
+  let component: CRMComponent;
+  let fixture: ComponentFixture<CRMComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [LiveChatComponent]
+      declarations: [CRMComponent]
     })
     .compileComponents();
     
-    fixture = TestBed.createComponent(LiveChatComponent);
+    fixture = TestBed.createComponent(CRMComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
