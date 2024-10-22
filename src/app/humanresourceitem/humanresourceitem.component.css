@@ -67,7 +67,7 @@ p {
 .main-image {
   width: 80%;
   max-width: none; /* Remove max-width restriction */
-  height: 500px; /* Increased height for a more impressive look */
+  height: 650px; /* Increased height for a more impressive look */
   object-fit: cover; /* Ensure the image covers the area without distortion */
   border-radius: 12px;
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);

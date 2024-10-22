@@ -19,6 +19,7 @@ import { TawkService } from './tawk.service';
 import { AccountComponent } from './account/account.component';
 import { ResourcesComponent } from './resources/resources.component';
 import { HumanresourcesComponent } from './humanresources/humanresources.component';
+import { CRMComponent } from './crm/crm.component';
 
 const routes: Routes = [
   { path: '', component: HomeComponent },
@@ -43,6 +44,7 @@ const routes: Routes = [
   { path: 'tawk', component: TawkService },
   { path: 'account', component: AccountComponent },
   { path: 'human resources', component: HumanresourcesComponent },
+  { path: 'crm', component: CRMComponent },
 ];
 
 @NgModule({

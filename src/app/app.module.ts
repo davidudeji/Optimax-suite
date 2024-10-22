@@ -7,14 +7,9 @@ import { HomeComponent } from './home/home.component';
 import { NavigationComponent } from './navigation/navigation.component';
 import { LogoMarqueeComponent } from './logo-marquee/logo-marquee.component';
 import { FooterComponent } from './footer/footer.component';
-import { FlexContainerComponent } from './flex-container/flex-container.component';
-import { LiveChatComponent } from './live-chat/live-chat.component';
-import { DashboardComponent } from './dashboard/dashboard.component';
-import { FirstBannerComponent } from './first-banner/first-banner.component';
 import { AngularAnimateComponent } from './angular-animate/angular-animate.component';
 import { AnimateFeatureComponent } from './animate-feature/animate-feature.component';
 import { SecondBannerComponent } from './second-banner/second-banner.component';
-import { ERPModuleSelectionComponent } from './erpmodule-selection/erpmodule-selection.component';
 import { ERPServiceComponent } from './erp-service/erp-service.component';
 import { BannerComponent } from './banner/banner.component';
 import { QComponent } from './q/q.component';
@@ -37,12 +32,10 @@ import { KeyrollComponent } from './keyroll/keyroll.component';
 import { UsecaseComponent } from './usecase/usecase.component';
 import { HeroComponent } from './hero/hero.component';
 import { CorevaluesComponent } from './corevalues/corevalues.component';
-import { OpenAIService } from './openai.service';
 import { AllmodulesComponent } from './allmodules/allmodules.component';
 import { InventoryComponent } from './inventory/inventory.component';
 import { InventorybackComponent } from './inventoryback/inventoryback.component';
 import { InventorykeyComponent } from './inventorykey/inventorykey.component';
-import { InventorytargetComponent } from './inventorytarget/inventorytarget.component';
 import { InventorybenefitsComponent } from './inventorybenefits/inventorybenefits.component';
 import { InventoryfaqComponent } from './inventoryfaq/inventoryfaq.component';
 import { PosComponent } from './pos/pos.component';
@@ -71,6 +64,11 @@ import { HumanresourceitemComponent } from './humanresourceitem/humanresourceite
 import { HumanresourcelistComponent } from './humanresourcelist/humanresourcelist.component';
 import { HumanresourcefeaturesComponent } from './humanresourcefeatures/humanresourcefeatures.component';
 import { HumanresourcefaqComponent } from './humanresourcefaq/humanresourcefaq.component';
+import { CRMComponent } from './crm/crm.component';
+import { CRMheroComponent } from './crmhero/crmhero.component';
+import { CRMitemsComponent } from './crmitems/crmitems.component';
+import { CRMfeaturesComponent } from './crmfeatures/crmfeatures.component';
+import { CRMcoreComponent } from './crmcore/crmcore.component';
 
 @NgModule({
   declarations: [
@@ -79,14 +77,9 @@ import { HumanresourcefaqComponent } from './humanresourcefaq/humanresourcefaq.c
     NavigationComponent,
     LogoMarqueeComponent,
     FooterComponent,
-    FlexContainerComponent,
-    LiveChatComponent,
-    DashboardComponent,
-    FirstBannerComponent,
     AngularAnimateComponent,
     AnimateFeatureComponent,
     SecondBannerComponent,
-    ERPModuleSelectionComponent,
     ERPServiceComponent,
     BannerComponent,
     QComponent,
@@ -111,7 +104,6 @@ import { HumanresourcefaqComponent } from './humanresourcefaq/humanresourcefaq.c
     InventoryComponent,
     InventorybackComponent,
     InventorykeyComponent,
-    InventorytargetComponent,
     InventorybenefitsComponent,
     InventoryfaqComponent,
     PosComponent,
@@ -137,6 +129,11 @@ import { HumanresourcefaqComponent } from './humanresourcefaq/humanresourcefaq.c
     HumanresourcelistComponent,
     HumanresourcefeaturesComponent,
     HumanresourcefaqComponent,
+    CRMComponent,
+    CRMheroComponent,
+    CRMitemsComponent,
+    CRMfeaturesComponent,
+    CRMcoreComponent,
   ],
   imports: [
     BrowserModule,

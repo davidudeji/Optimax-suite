@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { FlexContainerComponent } from './flex-container.component';
+import { CRMheroComponent } from './crmhero.component';
 
-describe('FlexContainerComponent', () => {
-  let component: FlexContainerComponent;
-  let fixture: ComponentFixture<FlexContainerComponent>;
+describe('CRMheroComponent', () => {
+  let component: CRMheroComponent;
+  let fixture: ComponentFixture<CRMheroComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [FlexContainerComponent]
+      declarations: [CRMheroComponent]
     })
     .compileComponents();
     
-    fixture = TestBed.createComponent(FlexContainerComponent);
+    fixture = TestBed.createComponent(CRMheroComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
