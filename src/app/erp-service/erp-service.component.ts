@@ -17,11 +17,11 @@ export class ERPServiceComponent implements AfterViewInit {
 
   services = [
     {
-      iconClass: 'fa fa-credit-card',
-      url: '/finance',
-      title: ' Sales ',
+      iconClass: 'fas fa-user',
+      url: '/human resources',
+      title: 'Human Resources',
       description:
-        'Optimax ERP (Enterprise Resource Planning) is a software solution designed to help businesses manage various aspects of their operations.',
+        'The Human Resources (HR) is tailored to enhance and automate every aspect of HR operations, from recruitment to payroll, and performance management.',
     },
     {
       iconClass: 'fa fa-truck',

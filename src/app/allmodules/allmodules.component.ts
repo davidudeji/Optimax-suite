@@ -70,7 +70,7 @@ export class AllmodulesComponent implements AfterViewInit {
     },
     {
       iconClass: 'fas fa-chart-pie',
-      url: '',
+      url: '/expense',
       title: 'Expense',
       description:
         'The Expense Management in Optimax ERP streamlines the process of tracking, managing, and controlling company expenses. It helps businesses manage employee expenses, supplier payments, and internal cost tracking, providing visibility and control over financial outflows. ',

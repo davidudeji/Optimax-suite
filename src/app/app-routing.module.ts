@@ -20,6 +20,7 @@ import { AccountComponent } from './account/account.component';
 import { ResourcesComponent } from './resources/resources.component';
 import { HumanresourcesComponent } from './humanresources/humanresources.component';
 import { CRMComponent } from './crm/crm.component';
+import { ExpenseComponent } from './expense/expense.component';
 
 const routes: Routes = [
   { path: '', component: HomeComponent },
@@ -45,6 +46,7 @@ const routes: Routes = [
   { path: 'account', component: AccountComponent },
   { path: 'human resources', component: HumanresourcesComponent },
   { path: 'crm', component: CRMComponent },
+  { path: 'expense', component: ExpenseComponent },
 ];
 
 @NgModule({
