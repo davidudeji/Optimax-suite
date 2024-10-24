@@ -69,6 +69,11 @@ import { CRMheroComponent } from './crmhero/crmhero.component';
 import { CRMitemsComponent } from './crmitems/crmitems.component';
 import { CRMfeaturesComponent } from './crmfeatures/crmfeatures.component';
 import { CRMcoreComponent } from './crmcore/crmcore.component';
+import { ExpenseComponent } from './expense/expense.component';
+import { ExpenseheroComponent } from './expensehero/expensehero.component';
+import { ExpenseitemsComponent } from './expenseitems/expenseitems.component';
+import { ExpensefeaturesComponent } from './expensefeatures/expensefeatures.component';
+import { ExpenselistComponent } from './expenselist/expenselist.component';
 
 @NgModule({
   declarations: [
@@ -134,6 +139,11 @@ import { CRMcoreComponent } from './crmcore/crmcore.component';
     CRMitemsComponent,
     CRMfeaturesComponent,
     CRMcoreComponent,
+    ExpenseComponent,
+    ExpenseheroComponent,
+    ExpenseitemsComponent,
+    ExpensefeaturesComponent,
+    ExpenselistComponent,
   ],
   imports: [
     BrowserModule,
