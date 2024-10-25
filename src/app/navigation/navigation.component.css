@@ -111,7 +111,6 @@ html {
 }
 
 .dropdown-menu {
-  display: none;
   position: fixed;
   top: 70px;
   left: 4%;
@@ -122,13 +121,9 @@ html {
   list-style: none;
   z-index: 1000;
   border-radius: 8px;
-  transition: all 0.8s ease;
-  flex-wrap: wrap;
-  margin-top: 30px;
-  color: #02356b;
   opacity: 0;
   visibility: hidden;
-  transition: opacity 0.8s ease, visibility 0.8s ease;
+  transition: opacity 0.3s ease, visibility 0.3s ease; /* Use shorter transition duration for responsiveness */
 }
 
 .nav-item:hover .dropdown-menu {
@@ -140,13 +135,13 @@ html {
   border-bottom-right-radius: 8px;
   opacity: 1;
   visibility: visible;
-  transition-delay: 0s; /* No delay when appearing */
 }
 
 .nav-item:not(:hover) .dropdown-menu {
-  transition-delay: 0.9s; /* Delay before disappearing */
+  transition-delay: 0.3s; /* Delay before disappearing */
+  opacity: 0;
+  visibility: hidden;
 }
-
 .container {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -283,6 +278,13 @@ html {
 .hamburger .cancel {
   font-size: 25px;
   color: #224957;
+}
+
+/* Additional style to ensure dropdown stays visible while hovering */
+.nav-item:hover .dropdown-menu:hover {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s; /* No delay when hovering */
 }
 
 .mobile-menu {
