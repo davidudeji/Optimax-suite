@@ -47,6 +47,7 @@ const routes: Routes = [
   { path: 'human resources', component: HumanresourcesComponent },
   { path: 'crm', component: CRMComponent },
   { path: 'expense', component: ExpenseComponent },
+  { path: 'faq', component: ResourcesComponent },
 ];
 
 @NgModule({
