@@ -85,3 +85,106 @@ body {
 .subscribe-right p {
   font-size: 1.4rem;
 }
+
+/* Responsive design for different screen sizes */
+@media (max-width: 1200px) {
+  .subscribe-title {
+    font-size: 2rem; /* Adjust title font size for medium screens */
+  }
+
+  .email-label {
+    font-size: 1.1rem; /* Adjust label font size for medium screens */
+  }
+
+  .email-input {
+    font-size: 1.2rem; /* Adjust input font size for medium screens */
+  }
+
+  .subscribe-button {
+    font-size: 1.4rem; /* Adjust button font size for medium screens */
+  }
+}
+.subscribe-right p {
+  font-size: 1.2rem; /* Adjust paragraph font size for medium screens */
+}
+
+@media (max-width: 992px) {
+  .subscribe-container {
+    padding: 15px; /* Reduce padding for smaller screens */
+  }
+
+  .subscribe-title {
+    font-size: 1.8rem; /* Adjust title font size for smaller screens */
+  }
+
+  .email-label {
+    font-size: 1rem; /* Adjust label font size for smaller screens */
+  }
+
+  .email-input {
+    font-size: 1rem; /* Adjust input font size for smaller screens */
+  }
+
+  .subscribe-button {
+    font-size: 1.2rem; /* Adjust button font size for smaller screens */
+  }
+
+  .subscribe-right p {
+    font-size: 1rem; /* Adjust paragraph font size for smaller screens */
+  }
+}
+
+@media (max-width: 768px) {
+  .subscribe-container {
+    padding: 10px; /* Further reduce padding for small screens */
+  }
+
+  .subscribe-title {
+    font-size: 1.5rem; /* Further adjust title font size for small screens */
+  }
+
+  .email-label {
+    font-size: 0.9rem; /* Further adjust label font size for small screens */
+  }
+
+  .email-input {
+    font-size: 0.9rem; /* Further adjust input font size for small screens */
+    max-width: 80%; /* Further reduce max width for small screens */
+    padding: 10px; /* Further reduce padding for small screens */
+  }
+
+  .subscribe-button {
+    font-size: 1rem; /* Further adjust button font size for small screens */
+  }
+
+  .subscribe-right p {
+    font-size: 0.9rem; /* Further adjust paragraph font size for small screens */
+  }
+}
+
+@media (max-width: 576px) {
+  .subscribe-container {
+    padding: 5px; /* Further reduce padding for extra small screens */
+  }
+
+  .subscribe-title {
+    font-size: 1.8rem; /* Further adjust title font size for extra small screens */
+  }
+
+  .email-label {
+    font-size: 1.3rem; /* Further adjust label font size for extra small screens */
+  }
+
+  .email-input {
+    font-size: 1rem; /* Further adjust input font size for extra small screens */
+    max-width: 80%; /* Ensure it fits within the container */
+    padding: 20px; /* Further reduce padding for extra small screens */
+  }
+  .subscribe-right p {
+    font-size: 1.3rem; /* Further adjust paragraph font size for extra small screens */
+  }
+}
+
+.subscribe-button {
+  font-size: 0.9rem; /* Further adjust button font size for extra small screens */
+}

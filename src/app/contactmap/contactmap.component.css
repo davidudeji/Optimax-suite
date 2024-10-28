@@ -71,3 +71,63 @@ ul li {
   font-size: 17px;
   color: #babcbd;
 }
+
+@media (max-width: 768px) {
+  .hero {
+    flex-direction: column; /* Stack elements vertically */
+    padding-left: 10px; /* Adjust left padding */
+    padding-right: 10px; /* Adjust right padding */
+    padding-top: 20px; /* Adjust top padding */
+    padding-bottom: 20px; /* Adjust bottom padding */
+  }
+
+  .right {
+    margin-right: 0; /* Remove right margin */
+    margin-top: 20px; /* Adjust top margin */
+    padding: 10px; /* Reduce padding */
+  }
+
+  .left-column {
+    padding: 10px; /* Reduce padding */
+  }
+
+  .map-container {
+    height: 300px; /* Reduce height for smaller screens */
+  }
+
+  h2,
+  h3 {
+    font-size: 18px; /* Smaller font size for headings */
+  }
+
+  p {
+    font-size: 15px; /* Smaller font size for paragraphs */
+  }
+
+  ul li {
+    font-size: 15px; /* Smaller font size for list items */
+  }
+}
+
+@media (max-width: 480px) {
+  .hero {
+    padding-left: 5px; /* Further adjust left padding */
+    padding-right: 5px; /* Further adjust right padding */
+  }
+  .map-container {
+    height: 250px; /* Further reduce height for very small screens */
+  }
+
+  h2,
+  h3 {
+    font-size: 16px; /* Further reduce font size for headings */
+  }
+
+  p {
+    font-size: 14px; /* Further reduce font size for paragraphs */
+  }
+
+  ul li {
+    font-size: 14px; /* Further reduce font size for list items */
+  }
+}

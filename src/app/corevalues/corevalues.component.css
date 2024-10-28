@@ -93,7 +93,6 @@
   border-radius: 8px;
   object-fit: cover;
 }
-
 /* Responsive design for different screen sizes */
 @media (max-width: 1200px) {
   .left h2 {
@@ -114,15 +113,18 @@
 @media (max-width: 992px) {
   .hero {
     flex-direction: column; /* Stack elements vertically on smaller screens */
-    padding: 50px; /* Adjust padding for smaller screens */
+    padding: 20px; /* Adjust padding for smaller screens */
   }
 
   .left {
     height: auto; /* Adjust height for smaller screens */
+    margin-left: 0; /* Remove left margin */
+    margin-top: 20px; /* Adjust top margin */
   }
 
   .right {
     margin-top: 10px; /* Adjust margin for smaller screens */
+    margin-right: 0; /* Remove right margin */
   }
 }
 
@@ -130,7 +132,6 @@
   .left h2 {
     font-size: 1.8rem; /* Adjust font size for small screens */
   }
-
   .valuet h3,
   .value h3 {
     font-size: 1.6rem; /* Adjust font size for small screens */
@@ -142,7 +143,15 @@
   }
 
   .hero {
-    padding: 20px; /* Further adjust padding for small screens */
+    padding: 15px; /* Further adjust padding for small screens */
+  }
+
+  .left {
+    padding: 10px; /* Reduce padding for left section */
+    margin-top: 10px; /* Adjust top margin */
+  }
+  .right {
+    padding: 10px; /* Reduce padding for right section */
   }
 }
 
@@ -154,14 +163,28 @@
   .valuet h3,
   .value h3 {
     font-size: 1.4rem; /* Adjust font size for extra small screens */
+    margin-left: 10px;
+    margin-right: 10px;
   }
 
   .value li,
   .valuet li {
     font-size: 1rem; /* Adjust font size for extra small screens */
+    margin-right: 30px;
   }
 
   .hero {
     padding: 10px; /* Further adjust padding for extra small screens */
+  }
+
+  .left {
+    margin-left: 0; /* Remove left margin */
+    margin-top: 10px; /* Adjust top margin */
+  }
+
+  .right {
+    margin-right: 20px; /* Remove right margin */
+    margin-top: 5px; /* Adjust top margin */
+    margin-left: 5px;
   }
 }

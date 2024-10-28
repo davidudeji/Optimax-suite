@@ -82,3 +82,77 @@
   font-size: 1.5rem;
   background-color: none;
 }
+
+@media (max-width: 768px) {
+  .testimonials {
+    margin-top: 50px; /* Reduce margin for smaller screens */
+    padding: 10px; /* Reduce padding for smaller screens */
+  }
+
+  .testimonial-text {
+    font-size: 1.5rem; /* Reduce font size for testimonial text */
+    width: 90%; /* Increase width for smaller screens */
+  }
+
+  .testimonial-item h3 {
+    font-size: 1.2rem; /* Reduce font size for headings */
+  }
+
+  .text {
+    font-size: 1.2rem; /* Reduce font size for text */
+  }
+
+  .quote-icon,
+  .quote-icons {
+    font-size: 1.2rem; /* Reduce font size for quote icons */
+  }
+  .container h2 {
+    font-size: 1.4rem; /* Reduce font size for container heading */
+  }
+
+  .prev,
+  .next {
+    margin-left: 10px; /* Reduce margin for navigation buttons */
+    margin-right: 10px; /* Reduce margin for navigation buttons */
+    font-size: 1.2rem; /* Reduce font size for navigation buttons */
+  }
+}
+
+@media (max-width: 576px) {
+  .testimonials {
+    margin-top: 20px; /* Further reduce margin for extra small screens */
+  }
+
+  .carousel-inner {
+    margin-left: 30px;
+    margin-right: 30px;
+  }
+
+  .testimonial-text {
+    font-size: 1.3rem; /* Further reduce font size for testimonial text */
+  }
+
+  .testimonial-item h3 {
+    font-size: 1rem; /* Further reduce font size for headings */
+  }
+
+  .text {
+    font-size: 1rem; /* Further reduce font size for text */
+  }
+
+  .quote-icon,
+  .quote-icons {
+    font-size: 1rem; /* Further reduce font size for quote icons */
+  }
+
+  .container h2 {
+    font-size: 1.2rem; /* Further reduce font size for container heading */
+  }
+
+  .prev,
+  .next {
+    margin-left: 5px; /* Further reduce margin for navigation buttons */
+    margin-right: 5px; /* Further reduce margin for navigation buttons */
+    font-size: 1rem; /* Further reduce font size for navigation buttons */
+  }
+}

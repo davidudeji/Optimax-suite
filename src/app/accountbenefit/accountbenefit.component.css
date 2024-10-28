@@ -1,67 +1,4 @@
-.feature-image {
-  width: 50%; /* Adjust width for feature image */
-  margin-left: 100px;
-}
-
-.feature-image img {
-  max-width: 90%; /* Ensure image is responsive */
-  height: auto; /* Maintain aspect ratio */
-}
-
-.workerly-section {
-  background-color: whitesmoke;
-  padding: 20px;
-  position: relative;
-  overflow: hidden;
-  margin-right: 100px;
-  margin-left: 100px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Added box shadow */
-  border-radius: 10px;
-  gap: 20px;
-}
-.content-wrapper {
-  max-width: 1200px;
-  margin: 0 auto;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-.text-content {
-  text-align: left;
-  width: 50%;
-}
-
-.text-content h2 {
-  width: 100%;
-  text-align: left;
-  font-size: 30px;
-  font-weight: 400;
-  color: #02356b;
-  margin-bottom: 20px;
-}
-
-h3 {
-  font-size: 25px;
-  margin-bottom: 10px;
-}
-p {
-  font-size: 20px;
-  line-height: 1.5;
-  margin-bottom: 30px;
-  color: #02356b;
-}
-
-.profile-card {
-  width: 200px;
-  height: 250px;
-  background-color: white;
-  border-radius: 8px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-  position: absolute;
-  top: 20px;
-  right: 100px;
-}
-
+/* Global styles */
 * {
   margin: 0;
   padding: 0;
@@ -73,24 +10,88 @@ body {
   background-color: #f4f4f9;
 }
 
+/* Workerly Section */
+.workerly-section {
+  background-color: whitesmoke;
+  padding: 2rem;
+  position: relative;
+  overflow: hidden;
+  margin: 0 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.content-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Text Content */
+.text-content {
+  flex: 1 1 50%;
+  max-width: 600px;
+  text-align: left;
+  color: #02356b;
+}
+
+.text-content h2 {
+  font-size: 2rem;
+  font-weight: 400;
+  color: #02356b;
+  margin-bottom: 20px;
+}
+
+.text-content p {
+  font-size: 1.125rem;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+/* Feature Image */
+.feature-image {
+  flex: 1 1 50%;
+  max-width: 500px;
+}
+
+.feature-image img {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+/* Profile Card */
+.profile-card {
+  width: 200px;
+  height: 250px;
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  position: absolute;
+  top: 20px;
+  right: 100px;
+}
+
+/* Testimonials */
 .testimonials {
   display: flex;
   justify-content: center;
   gap: 30px;
-  margin-bottom: 30px;
-  margin-top: 30px;
   padding: 50px;
-  margin-left: 55px;
-  margin-right: 55px;
+  margin: 30px 0;
 }
 
 .testimonial-card {
   background-color: white;
   border-radius: 10px;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
-  padding: 50px;
+  padding: 40px;
   width: 45%;
-  position: relative;
+  transition: background-color 0.3s, color 0.3s;
 }
 
 .testimonial-card:hover {
@@ -98,20 +99,103 @@ body {
   color: #02356b;
 }
 
-.testimonial-card:hover h3,
-.testimonial-card:hover p {
-  color: #02356b; /* Change text color for child elements on hover */
-}
-
-h3 {
-  font-size: 22px;
+.testimonial-card h3,
+.testimonial-card p {
   margin-bottom: 10px;
   color: rgb(78, 76, 76);
 }
 
-.testimonial-text {
-  font-size: 18px;
-  margin-bottom: 10px;
-  margin-top: 20px;
-  color: rgb(78, 77, 77);
+/* Responsive Styles */
+@media (max-width: 1200px) {
+  .workerly-section {
+    margin: 0 40px;
+  }
+
+  .content-wrapper {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .text-content,
+  .feature-image {
+    max-width: 90%;
+  }
+
+  .profile-card {
+    width: 150px;
+    top: 10px;
+    right: 50px;
+  }
+
+  .testimonials {
+    flex-direction: column;
+    padding: 30px;
+  }
+}
+
+@media (max-width: 768px) {
+  .workerly-section {
+    margin: 0 20px;
+    padding: 1rem;
+  }
+
+  .text-content h2 {
+    font-size: 1.75rem;
+  }
+
+  .text-content p {
+    font-size: 1rem;
+  }
+
+  .feature-image {
+    margin: 0;
+    width: 100%;
+  }
+
+  .profile-card {
+    width: 130px;
+    top: 5px;
+    right: 20px;
+  }
+}
+
+@media (max-width: 600px) {
+  .workerly-section {
+    padding: 1rem;
+  }
+
+  .text-content h2 {
+    font-size: 1.5rem;
+  }
+
+  .text-content p {
+    font-size: 0.9rem;
+  }
+
+  .testimonials {
+    padding: 20px;
+  }
+
+  .testimonial-card {
+    width: 100%;
+    padding: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .text-content h2 {
+    font-size: 1.25rem;
+  }
+
+  .text-content p,
+  .testimonial-card p {
+    font-size: 0.875rem;
+    padding: 1rem;
+  }
+
+  .feature-image,
+  .profile-card {
+    width: 100%;
+    padding: 1rem;
+  }
 }
