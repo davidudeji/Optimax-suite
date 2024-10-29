@@ -155,17 +155,205 @@ p {
 
 /* Responsive adjustments */
 @media (max-width: 768px) {
-  .containers {
-    flex-direction: column;
-    text-align: center;
+  .container {
+    grid-template-columns: 1fr; /* Stack elements on smaller screens */
+    gap: 2rem;
   }
 
-  .contents {
-    padding-left: 0;
+  .content {
+    padding-left: 0; /* Remove left padding on smaller screens */
+    text-align: center; /* Center text for smaller screens */
+  }
+
+  h1 {
+    font-size: 2rem; /* Adjust heading size for smaller screens */
+  }
+
+  p {
+    font-size: 1rem; /* Adjust paragraph font size for smaller screens */
+  }
+}
+
+.containers {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  max-width: 1200px;
+  margin: auto;
+  gap: 50px;
+  margin-bottom: 30px;
+  margin-top: 100px;
+}
+
+.image-sections {
+  flex: 1;
+}
+
+.main-images {
+  width: 90%;
+  height: auto;
+  border-radius: 10px;
+}
+
+.contents {
+  padding-left: 2rem; /* Add padding to the left for spacing */
+  text-align: left; /* Align text to the left */
+}
+
+.featuress {
+  margin: 2rem 0;
+}
+
+.feature-items {
+  display: flex;
+  align-items: center;
+  margin-bottom: 1rem;
+  gap: 1rem;
+}
+
+.feature-icons {
+  font-size: 1.5rem;
+  color: rgb(175, 65, 65);
+  margin-right: 10px;
+}
+
+.feature-texts {
+  font-size: 1.3rem;
+  color: #333;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1200px) {
+  .text h2 {
+    font-size: 2.2rem; /* Adjust font size for medium screens */
+  }
+
+  .container {
+    padding: 20px; /* Reduce padding for medium screens */
+  }
+}
+
+@media (max-width: 992px) {
+  .container {
+    grid-template-columns: 1fr; /* Stack elements on smaller screens */
+    gap: 2rem; /* Adjust gap for smaller screens */
+  }
+
+  .content {
+    padding-left: 0; /* Remove left padding on smaller screens */
+    text-align: center; /* Center text for smaller screens */
+  }
+
+  h1 {
+    font-size: 1.8rem; /* Adjust heading size for smaller screens */
+  }
+
+  p {
+    font-size: 1.2rem; /* Adjust paragraph font size for smaller screens */
+  }
+}
+
+@media (max-width: 768px) {
+  .text h2 {
+    font-size: 2rem; /* Further adjust font size for extra small screens */
+    margin-left: 20px;
+    margin-right: 20px;
+  }
+
+  .text p {
+    font-size: 1.2rem; /* Further adjust font size for extra small screens */
+    margin-left: 40px;
+    margin-right: 40px;
+  }
+
+  .feature-item {
+    margin-left: 30px;
+    margin-right: 30px;
+  }
+
+  .feature-items {
+    margin-left: 30px;
+    margin-right: 30px;
+  }
+
+  .feature-texts {
+    font-size: 1.2rem; /* Adjust feature text size for extra small screens */
+    text-align: left;
+  }
+
+  .feature-text {
+    text-align: left;
+  }
+  .main-image {
+    width: 70%; /* Adjust main image width for extra small screens */
   }
 
   .main-images {
-    width: 80%;
-    margin: 0 auto;
+    width: 70%; /* Adjust main image width for extra small screens */
+  }
+
+  .contents h1 {
+    text-align: center;
+  }
+
+  h1 {
+    font-size: 1.5rem; /* Further adjust heading size for extra small screens */
+  }
+
+  p {
+    font-size: 1rem; /* Further adjust paragraph font size for extra small screens */
+  }
+}
+
+@media (max-width: 576px) {
+  .text h2 {
+    font-size: 2rem; /* Further adjust font size for extra small screens */
+    margin-left: 20px;
+    margin-right: 20px;
+  }
+
+  .text p {
+    font-size: 1.2rem; /* Further adjust font size for extra small screens */
+    margin-left: 40px;
+    margin-right: 40px;
+  }
+
+  .feature-item {
+    margin-left: 30px;
+    margin-right: 30px;
+  }
+
+  .feature-items {
+    margin-left: 30px;
+    margin-right: 30px;
+  }
+
+  .feature-texts {
+    font-size: 1.2rem; /* Adjust feature text size for extra small screens */
+    text-align: left;
+  }
+
+  .feature-text {
+    text-align: left;
+  }
+  .main-image {
+    width: 70%; /* Adjust main image width for extra small screens */
+  }
+
+  .main-images {
+    width: 70%; /* Adjust main image width for extra small screens */
+  }
+
+  .contents h1 {
+    text-align: center;
+  }
+
+  h1 {
+    font-size: 1.5rem; /* Further adjust heading size for extra small screens */
+  }
+
+  p {
+    font-size: 1rem; /* Further adjust paragraph font size for extra small screens */
   }
 }

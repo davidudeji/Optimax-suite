@@ -98,3 +98,62 @@ body {
 .custom-shape-divider-bottom-1729596827 .shape-fill {
   fill: #fff;
 }
+
+@media (max-width: 1200px) {
+  .sales-content h2 {
+    font-size: 2.2rem; /* Adjust font size for medium screens */
+  }
+
+  .logo-container {
+    margin: 50px 50px; /* Adjust margins for medium screens */
+  }
+}
+
+@media (max-width: 992px) {
+  .logo-container {
+    grid-template-columns: repeat(2, 1fr); /* Two columns on medium screens */
+  }
+
+  .sales-content h2 {
+    font-size: 2rem; /* Adjust font size for medium screens */
+  }
+}
+
+@media (max-width: 768px) {
+  .logo-container {
+    grid-template-columns: 1fr; /* Single column on small screens */
+    margin: 20px 20px; /* Adjust margins for small screens */
+  }
+  .sales-content h2 {
+    font-size: 1.8rem; /* Adjust font size for small screens */
+  }
+
+  .background-graphic img {
+    width: 80px; /* Adjust image size for small screens */
+  }
+}
+
+@media (max-width: 576px) {
+  .sales-content h2 {
+    font-size: 1.5rem; /* Further adjust font size for extra small screens */
+    margin-left: 20px;
+    margin-right: 20px;
+  }
+
+  .logo-box {
+    padding: 30px; /* Reduce padding for smaller boxes */
+  }
+
+  .logo-box p {
+    font-size: 1.2rem; /* Adjust paragraph font size for extra small screens */
+  }
+
+  .sales-content h2 {
+    margin-bottom: 50px;
+    margin-top: -40px;
+  }
+
+  .logo-box h3 {
+    font-size: 1.5rem; /* Adjust heading font size for extra small screens */
+  }
+}

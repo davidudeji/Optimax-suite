@@ -41,7 +41,7 @@
 }
 .testimonial-text {
   text-align: center; /* Centers the text */
-  font-size: 2rem;
+  font-size: 1.6rem;
   white-space: normal; /* Ensure text wraps naturally */
   word-wrap: break-word; /* Ensure long words break if necessary */
   width: 50%;
@@ -63,7 +63,7 @@
 .prev,
 .next {
   position: absolute;
-  top: 50%;
+  top: 30%;
   border: none;
   padding: 10px;
   cursor: pointer;
@@ -124,8 +124,8 @@
   }
 
   .carousel-inner {
-    margin-left: 30px;
-    margin-right: 30px;
+    margin-left: 40px;
+    margin-right: 40px;
   }
 
   .testimonial-text {
@@ -151,8 +151,8 @@
 
   .prev,
   .next {
-    margin-left: 5px; /* Further reduce margin for navigation buttons */
-    margin-right: 5px; /* Further reduce margin for navigation buttons */
-    font-size: 1rem; /* Further reduce font size for navigation buttons */
+    margin-left: 3px; /* Further reduce margin for navigation buttons */
+    margin-right: 3px; /* Further reduce margin for navigation buttons */
+    font-size: 1.2rem; /* Further reduce font size for navigation buttons */
   }
 }

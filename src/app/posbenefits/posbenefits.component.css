@@ -78,3 +78,59 @@
   line-height: 1.5; /* Line height for readability */
   color: rgb(77, 75, 75);
 }
+
+/* Responsive design for mobile screens */
+@media (max-width: 768px) {
+  .hero {
+    flex-direction: column; /* Stack elements vertically on smaller screens */
+    align-items: center; /* Center align items */
+  }
+
+  .left {
+    margin-left: 0; /* Remove left margin */
+    padding-right: 0; /* Remove right padding */
+    text-align: center; /* Center align text */
+  }
+
+  .right {
+    margin-right: 0; /* Remove right margin */
+    margin-top: 20px; /* Add top margin */
+  }
+  .left h2 {
+    font-size: 2em; /* Adjust font size for small screens */
+  }
+
+  .left p {
+    font-size: 1.1em; /* Adjust font size for small screens */
+  }
+
+  .benefits {
+    flex-direction: column; /* Stack benefits vertically on smaller screens */
+    margin-left: 0; /* Remove left margin */
+    margin-right: 0; /* Remove right margin */
+    padding: 0 20px; /* Add padding for smaller screens */
+  }
+
+  .benefit {
+    flex: 1 1 auto; /* Allow benefits to take full width */
+    margin: 10px 0; /* Adjust margin for benefits */
+  }
+}
+
+@media (max-width: 576px) {
+  .left h2 {
+    font-size: 1.5em; /* Further adjust font size for extra small screens */
+  }
+
+  .left p {
+    font-size: 1em; /* Further adjust font size for extra small screens */
+  }
+
+  .benefit h3 {
+    font-size: 1.5em; /* Adjust heading size for extra small screens */
+  }
+
+  .benefit p {
+    font-size: 1em; /* Adjust paragraph size for extra small screens */
+  }
+}

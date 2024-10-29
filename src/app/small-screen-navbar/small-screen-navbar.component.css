@@ -6,38 +6,53 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 0.4rem;
-  background-color: white;
+  padding: 10px; /* Increased padding for better spacing */
+  background-color: #ffffff; /* White background for contrast */
   color: #333;
-  height: 40px;
+  height: 70px; /* Increased height for a more spacious look */
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
 }
 
 .logo img {
-  height: 30px;
-  width: 80px;
+  height: 50px; /* Increased logo height for better visibility */
+  width: auto; /* Maintain aspect ratio */
   margin-top: 4px;
 }
 
 .logo {
-  font-size: 1.5rem;
+  font-size: 1.8rem; /* Increased font size for better readability */
+  font-weight: bold; /* Bold logo for emphasis */
+  color: #224957; /* Darker color for the logo */
+  margin-left: 5px;
 }
 
 .menu-icon {
-  font-size: 1.5rem;
+  font-size: 2rem; /* Increased icon size for better touch targets */
   cursor: pointer;
+  color: #224957; /* Match the color with the logo */
+  margin-right: 10px;
 }
 
 .menu-items {
   display: flex;
   flex-direction: column;
-  background-color: #224957;
+  background-color: #224957; /* Dark background for the menu */
   padding: 1rem;
+  border-radius: 8px; /* Rounded corners for a softer look */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Shadow for depth */
 }
 
 .menu-items a {
-  color: #fff;
+  color: #fff; /* White text for contrast */
   text-decoration: none;
-  padding: 0.5rem 0;
+  padding: 0.75rem 1rem; /* Increased padding for better touch targets */
+  border-radius: 5px; /* Rounded corners for menu items */
+  transition: background-color 0.3s ease; /* Smooth background transition */
+}
+
+.menu-items a:hover {
+  background-color: #10305a; /* Green background on hover */
+  color: white; /* Keep text white on hover */
 }
 
 .nav-links {
@@ -54,43 +69,36 @@
 }
 
 .nav-item a {
-  color: #224957;
+  color: #224957; /* Dark color for nav links */
   text-decoration: none;
-  font-size: 1rem;
+  font-size: 1.1rem; /* Slightly larger font size */
   transition: color 0.3s ease;
 }
 
 .nav-item a:hover {
-  color: #28a745;
+  color: #28a745; /* Green color on hover */
 }
 
 .btn {
-  padding: 0.5rem 1rem;
-  font-size: 1rem;
+  padding: 0.6rem 1rem; /* Increased padding for a more substantial button */
+  font-size: 1.1rem; /* Slightly larger font size for better readability */
   border: none;
-  background-color: #28a745;
   color: white;
   cursor: pointer;
-  transition: transform 0.3s, box-shadow 0.3s;
-  border-radius: 10px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease,
+    background-color 0.3s ease; /* Smooth transitions */
+  font-weight: bold; /* Bold text for emphasis */
+  text-transform: uppercase; /* Uppercase text for a more modern look */
 }
 
-.btn.signin {
-  background-color: #28a745;
-  color: white;
-}
-.btn:hover {
-  transform: translateY(-3px);
-}
-
-.btn-signin {
-  border-radius: 10px;
-}
-
+/* Hover effect */
+/* Active state */
 .btn:active {
-  transform: translateY(1px);
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  transform: translateY(1px); /* Pressed effect */
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2); /* Reduce shadow on active */
 }
+
+/* Focus state for accessibility */
 
 @media (max-width: 768px) {
   .small-screen-navbar {

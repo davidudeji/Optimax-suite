@@ -110,6 +110,10 @@
     padding: 10px;
   }
 
+  .services {
+    margin-top: -15px;
+  }
+
   .service-list {
     grid-template-columns: 1fr;
     padding: 0 5px;
@@ -127,6 +131,11 @@
   .service-item {
     width: 100%;
     margin: 0 auto;
+  }
+
+  .container p {
+    font-size: 19px;
+    margin-bottom: 20px;
   }
 
   .service-item h3 {

@@ -139,10 +139,18 @@
   }
 
   .left p {
-    font-size: 1rem; /* Adjust font size for extra small screens */
+    font-size: 1.2rem; /* Adjust font size for extra small screens */
+    text-align: center;
+  }
+
+  .right {
+    display: none;
   }
 
   .cta-button {
     font-size: 0.9rem; /* Adjust button font size for extra small screens */
+  }
+  .hero {
+    margin-top: -18px;
   }
 }

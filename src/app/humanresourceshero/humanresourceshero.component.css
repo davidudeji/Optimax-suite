@@ -114,16 +114,30 @@
 }
 
 @media (max-width: 768px) {
+  .left {
+    margin-left: 10px; /* Adjust margin for extra small screens */
+    padding: 10px; /* Adjust padding for extra small screens */
+  }
+
   .left h1 {
-    font-size: 2.5em; /* Adjust font size for small screens */
+    font-size: 2.5em; /* Adjust font size for extra small screens */
   }
 
   .left p {
-    font-size: 1.2rem; /* Adjust font size for small screens */
+    font-size: 1.5rem; /* Adjust font size for extra small screens */
+    margin-left: 10px;
+    margin-right: 10px;
+  }
+
+  .right {
+    display: none;
   }
 
   .cta-button {
-    font-size: 1rem; /* Adjust button font size for small screens */
+    font-size: 0.9rem; /* Adjust button font size for extra small screens */
+  }
+  .hero {
+    margin-top: -15px;
   }
 }
 
@@ -134,14 +148,23 @@
   }
 
   .left h1 {
-    font-size: 2em; /* Adjust font size for extra small screens */
+    font-size: 2.5em; /* Adjust font size for extra small screens */
   }
 
   .left p {
-    font-size: 1rem; /* Adjust font size for extra small screens */
+    font-size: 1.5rem; /* Adjust font size for extra small screens */
+    margin-left: 10px;
+    margin-right: 10px;
+  }
+
+  .right {
+    display: none;
   }
 
   .cta-button {
     font-size: 0.9rem; /* Adjust button font size for extra small screens */
+  }
+  .hero {
+    margin-top: -15px;
   }
 }

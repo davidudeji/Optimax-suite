@@ -72,3 +72,54 @@ h2 {
   background-color: #d8e2dc; /* Semi-transparent background color */
   z-index: 1; /* Ensure overlay is below the image */
 }
+
+/* Responsive design for mobile screens */
+@media (max-width: 768px) {
+  h2 {
+    font-size: 2em; /* Adjust font size for small screens */
+  }
+
+  .icon-section {
+    flex-direction: column; /* Stack items vertically on smaller screens */
+    padding: 0 20px; /* Reduce padding for smaller screens */
+    margin-left: 0; /* Remove left margin */
+    margin-right: 0; /* Remove right margin */
+  }
+
+  .icon-item {
+    margin: 10px 0; /* Adjust margin for icon items */
+    padding: 15px; /* Reduce padding for smaller screens */
+  }
+
+  .icon-text h3 {
+    font-size: 18px; /* Adjust heading size for smaller screens */
+  }
+
+  .icon-text p {
+    font-size: 16px; /* Adjust paragraph size for smaller screens */
+    margin-bottom: 30px; /* Adjust margin for smaller screens */
+  }
+
+  .container {
+    height: auto; /* Allow height to adjust based on content */
+    padding: 20px; /* Add padding for smaller screens */
+  }
+}
+
+@media (max-width: 576px) {
+  h2 {
+    font-size: 1.5em; /* Further adjust font size for extra small screens */
+  }
+
+  .icon-text h3 {
+    font-size: 16px; /* Further adjust heading size for extra small screens */
+  }
+
+  .icon-text p {
+    font-size: 14px; /* Further adjust paragraph size for extra small screens */
+  }
+
+  .icon-item {
+    padding: 10px; /* Further reduce padding for extra small screens */
+  }
+}

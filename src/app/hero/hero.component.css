@@ -147,4 +147,7 @@
   .right img {
     display: none;
   }
+  .hero {
+    margin-top: -20px;
+  }
 }

@@ -163,3 +163,87 @@
     text-align: center;
   }
 }
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .footer-col {
+    max-width: 45%; /* Adjust width for medium screens */
+  }
+}
+@media (max-width: 768px) {
+  /* Make columns two per row */
+  .footer-columns {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .footer-col {
+    flex: 1 1 50%; /* Two columns per row */
+    max-width: 50%;
+    margin-bottom: 20px;
+    text-align: center; /* Center-align content for smaller screens */
+  }
+
+  /* Align footer header, text, and button */
+  .footer-header,
+  .footer-bottom {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .footer-button {
+    font-size: 14px;
+    padding: 0.4rem 1rem;
+  }
+
+  .footer-text h2 {
+    font-size: 1.8rem;
+  }
+
+  /* Social links alignment */
+  .social-links {
+    margin-top: 1rem;
+  }
+  .custom-shape-divider-top-1730112180 {
+    display: none;
+  }
+}
+
+@media (max-width: 576px) {
+  /* Additional adjustments for extra-small screens */
+  .footer-col {
+    flex: 1 1 50%; /* Stack columns vertically for smallest screens */
+    max-width: 50%;
+  }
+
+  .footer-columns {
+    display: flex; /* Ensure flex display */
+    flex-wrap: wrap; /* Allow wrapping */
+    justify-content: center; /* Center the columns */
+  }
+
+  .footer-text h2,
+  .footer-col h3 {
+    font-size: 1.6rem;
+  }
+
+  .footer-logo {
+    height: 80px; /* Resize logo for smaller screens */
+    margin-top: -30px;
+  }
+
+  .footer-bottom {
+    font-size: 12px;
+    padding: 0.3rem 0.8rem;
+    margin-bottom: 15px;
+  }
+  .custom-shape-divider-top-1730112180 {
+    display: none;
+  }
+  .site-footer {
+    padding: 5px;
+    margin-top: -50px;
+  }
+}

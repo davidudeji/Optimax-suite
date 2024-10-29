@@ -269,7 +269,7 @@
     padding-left: 0; /* Remove left padding */
     padding-top: 50px; /* Adjust top padding */
     margin: 0 auto; /* Center the form */
-    margin-left: 30px;
+    margin-left: 25px;
   }
 
   .contact--form--container h2 {
@@ -299,5 +299,8 @@
   .success-message {
     font-size: 14px; /* Smaller font size for messages */
     padding: 8px; /* Adjust padding for messages */
+  }
+  .contact-section {
+    margin-top: -15px;
   }
 }
