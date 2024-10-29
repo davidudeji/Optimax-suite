@@ -118,6 +118,10 @@ ul li {
     height: 250px; /* Further reduce height for very small screens */
   }
 
+  .left-column {
+    margin-right: 10px;
+  }
+
   h2,
   h3 {
     font-size: 16px; /* Further reduce font size for headings */

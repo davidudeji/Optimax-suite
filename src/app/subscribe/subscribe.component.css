@@ -14,18 +14,6 @@
   color: rgb(101, 187, 101);
 }
 
-html,
-body {
-  font-size: 14px; /* Adjust base size as needed */
-  line-height: 1.5; /* Improves readability */
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  overflow-x: hidden;
-  background-color: white;
-  font-family: Arial, sans-serif;
-}
-
 .subscribe-form {
   display: flex; /* Use flexbox for layout */
   flex-direction: column; /* Stack form elements vertically */
@@ -63,7 +51,7 @@ body {
   color: white; /* Text color */
   border: none; /* Remove default border */
   border-radius: 4px; /* Rounded corners */
-  font-size: 1.6rem; /* Font size */
+  font-size: 1.9rem; /* Font size */
   cursor: pointer; /* Pointer cursor on hover */
   transition: background-color 0.3s, transform 0.3s; /* Smooth transition for hover effects */
   width: 100%; /* Reduce width of the input */
@@ -83,7 +71,7 @@ body {
 }
 
 .subscribe-right p {
-  font-size: 1.4rem;
+  font-size: 1.6rem;
 }
 
 /* Responsive design for different screen sizes */

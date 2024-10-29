@@ -52,3 +52,60 @@ p {
   margin-bottom: 10px;
   color: #02356b;
 }
+@media (max-width: 992px) {
+  .workerly-section {
+    margin: 0 20px; /* Reduce margin for smaller screens */
+  }
+
+  .content-wrapper {
+    flex-direction: column; /* Stack elements vertically */
+    align-items: center; /* Center align items */
+  }
+
+  .feature-image {
+    width: 100%; /* Full width for small screens */
+    margin-left: 0; /* Remove left margin */
+    order: 2; /* Position image below the text */
+  }
+
+  .text-content {
+    width: 100%; /* Full width for small screens */
+    text-align: center; /* Center align text */
+    order: 1; /* Position text above the image */
+  }
+
+  .text-content h2 {
+    font-size: 24px; /* Adjust font size for small screens */
+  }
+
+  h3 {
+    font-size: 20px; /* Adjust font size for small screens */
+  }
+
+  p {
+    font-size: 16px; /* Adjust font size for small screens */
+  }
+}
+
+@media (max-width: 576px) {
+  .workerly-section {
+    margin: 0 10px; /* Further reduce margin for extra small screens */
+  }
+
+  .text-content h2 {
+    font-size: 25px; /* Further adjust font size for extra small screens */
+    font-family: 500;
+    text-align: center;
+  }
+
+  h3 {
+    font-size: 18px; /* Further adjust font size for extra small screens */
+  }
+
+  p {
+    font-size: 16px; /* Further adjust font size for extra small screens */
+    margin-right: 20px;
+    margin-left: 20px;
+    text-align: left;
+  }
+}

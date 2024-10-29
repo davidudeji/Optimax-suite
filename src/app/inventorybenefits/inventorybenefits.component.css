@@ -257,3 +257,156 @@
     flex-direction: column;
   }
 }
+
+/* Responsive design for different screen sizes */
+@media (max-width: 1200px) {
+  .hero-content {
+    grid-template-columns: repeat(
+      2,
+      1fr
+    ); /* Change to 2 columns on medium screens */
+  }
+
+  .hero h1 {
+    font-size: 2.2em; /* Adjust font size for medium screens */
+  }
+
+  .section h2 {
+    font-size: 1.8em; /* Adjust section heading size for medium screens */
+  }
+}
+
+@media (max-width: 992px) {
+  .hero {
+    flex-direction: column; /* Stack elements vertically on smaller screens */
+    height: auto; /* Adjust height for smaller screens */
+  }
+
+  .hero-content {
+    grid-template-columns: 1fr; /* Change to 1 column on smaller screens */
+  }
+  .left {
+    margin-left: 0; /* Remove left margin */
+    text-align: center; /* Center align text */
+  }
+
+  .right {
+    margin-right: 0; /* Remove right margin */
+    margin-top: 20px; /* Add top margin */
+  }
+
+  .right img {
+    margin-right: 0; /* Remove right margin */
+  }
+
+  .section h2 {
+    font-size: 1.6em; /* Adjust section heading size for smaller screens */
+  }
+}
+@media (max-width: 768px) {
+  .hero {
+    padding: 80px 20px; /* Adjust padding for extra small screens */
+  }
+
+  .hero h1 {
+    font-size: 1.8em; /* Further adjust font size for extra small screens */
+  }
+
+  .section h2 {
+    font-size: 1.6em; /* Further adjust section heading size for extra small screens */
+  }
+  .section-text li {
+    font-size: 1.2em; /* Adjust list item font size for extra small screens */
+    margin-right: 120px;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+  }
+
+  .section-textss li {
+    font-size: 1.2em; /* Adjust list item font size for extra small screens */
+    margin-right: 10px;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+  }
+  .hero-content {
+    text-align: left;
+  }
+
+  .section-content h3 {
+    font-size: 1.5rem;
+  }
+
+  .section-images {
+    width: 70%;
+    margin-left: 80px;
+  }
+
+  .section-extra {
+    margin-left: 120px;
+    width: 100%;
+  }
+
+  .section-texts {
+    margin-left: 120px;
+    width: 100%;
+  }
+  .cta-button {
+    font-size: 0.9rem; /* Adjust button font size for extra small screens */
+  }
+}
+
+@media (max-width: 576px) {
+  .hero {
+    padding: 80px 20px; /* Adjust padding for extra small screens */
+  }
+
+  .hero h1 {
+    font-size: 1.8em; /* Further adjust font size for extra small screens */
+  }
+
+  .section h2 {
+    font-size: 1.6em; /* Further adjust section heading size for extra small screens */
+  }
+  .section-text li {
+    font-size: 1.2em; /* Adjust list item font size for extra small screens */
+    margin-right: 120px;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+  }
+
+  .section-textss li {
+    font-size: 1.2em; /* Adjust list item font size for extra small screens */
+    margin-right: 10px;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+  }
+  .hero-content {
+    text-align: left;
+  }
+
+  .section-content h3 {
+    font-size: 1.5rem;
+  }
+
+  .section-images {
+    width: 70%;
+    margin-left: 80px;
+  }
+
+  .section-extra {
+    margin-left: 120px;
+    width: 100%;
+  }
+
+  .section-texts {
+    margin-left: 120px;
+    width: 100%;
+  }
+  .cta-button {
+    font-size: 0.9rem; /* Adjust button font size for extra small screens */
+  }
+}

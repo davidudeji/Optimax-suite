@@ -71,3 +71,58 @@
   color: rgba(0, 0, 0, 0.815);
   word-spacing: 3px;
 }
+
+/* Responsive design for mobile screens */
+@media (max-width: 768px) {
+  .key-list {
+    grid-template-columns: repeat(
+      2,
+      1fr
+    ); /* Change to 2 columns on smaller screens */
+    margin-left: 20px; /* Adjust margins for smaller screens */
+    margin-right: 20px; /* Adjust margins for smaller screens */
+  }
+
+  .container h2 {
+    font-size: 2em; /* Adjust heading size for smaller screens */
+    margin-top: 30px; /* Adjust margin for smaller screens */
+  }
+
+  .key-item {
+    margin-right: 0; /* Remove right margin for smaller screens */
+    padding: 15px; /* Adjust padding for smaller screens */
+  }
+  .item {
+    font-size: 1.5rem; /* Adjust font size for smaller screens */
+  }
+
+  .list {
+    font-size: 1.1rem; /* Adjust font size for smaller screens */
+  }
+
+  .optin {
+    font-size: 1em; /* Adjust font size for opt-in text */
+  }
+}
+
+@media (max-width: 576px) {
+  .key-list {
+    grid-template-columns: 1fr; /* Change to 1 column on extra small screens */
+  }
+
+  .container h2 {
+    font-size: 1.8em; /* Further adjust heading size for extra small screens */
+  }
+  .item {
+    font-size: 1.5rem; /* Further adjust font size for extra small screens */
+    font-weight: 400;
+  }
+
+  .list {
+    font-size: 1.2rem; /* Further adjust font size for extra small screens */
+  }
+
+  .optin {
+    font-size: 0.9em; /* Further adjust font size for opt-in text */
+  }
+}

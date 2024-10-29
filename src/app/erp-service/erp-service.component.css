@@ -1,195 +1,218 @@
-.services {
+/*  */
+h2 {
   text-align: center;
-  margin-top: 0 auto;
-  padding-top: 25px;
-  background-color: white;
-  padding-bottom: 80px;
+  margin-top: 70px;
+  margin-bottom: 40px;
+  font-size: 2.5em;
+}
+.icon-section {
+  display: flex; /* Use flexbox for layout */
+  justify-content: space-between; /* Space between columns */
+  margin: 30px 0; /* Margin for spacing */
+  padding: 0 80px; /* Padding for left and right */
+  margin-bottom: 100px;
+  margin-left: 80px;
+  margin-right: 80px;
 }
 
-.services h2 {
-  font-size: 3.2em;
-  margin-bottom: 20px;
-  color: #0a0202;
+.icon-item {
+  flex: 1; /* Allow each icon item to take equal space */
+  margin: 0 10px; /* Margin between icon items */
+  padding: 20px; /* Padding inside each icon item */
+  background-color: #f9f9f9; /* Background color for each icon item */
+  border-radius: 8px; /* Rounded corners */
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Shadow for depth */
+  text-align: center; /* Center text */
+  transition: transform 0.3s; /* Smooth transition for hover effect */
 }
 
-.service-list {
-  display: grid; /* Use CSS Grid */
-  grid-template-columns: repeat(4, 1fr); /* 4 columns */
-  gap: 30px; /* Increased gap for better spacing */
-  padding: 40px; /* Added padding for more space around the list */
-  max-width: 1200px; /* Set a max-width for better layout control */
-  margin: 0 auto; /* Center the service list */
+.icon-item:hover {
+  transform: scale(1.05); /* Scale up on hover */
 }
 
-.service-item {
-  background-color: white;
-  border-radius: 10px;
-  padding: 20px;
-  transition: transform 0.3s, box-shadow 0.3s;
-  opacity: 0;
-  transform: translateX(-100%);
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+.icon {
+  font-size: 40px; /* Increase icon size */
+  margin-bottom: 10px; /* Space below the icon */
+  color: rgb(81, 76, 221);
 }
 
-.container p {
-  font-size: 1.6em;
+.opti {
   text-align: center;
-  color: #1d1a1a;
+  font-size: 21px;
+  margin-top: 10px;
+  padding-bottom: 50px;
 }
 
-.service-item:nth-child(even) {
-  transform: translateX(100%);
+.icon-text h3 {
+  margin: 10px 0; /* Space above and below the heading */
+  margin-top: 50px;
+  font-size: 22px;
 }
 
-@keyframes slideInLeft {
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-@keyframes slideInRight {
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-.slide-in-left {
-  animation: slideInLeft 1s forwards;
-}
-
-.slide-in-right {
-  animation: slideInRight 1s forwards;
-}
-
-.service-item:hover {
-  transform: translateY(-10px);
-}
-
-.service-icon {
-  font-size: 1.5em;
-  color: #fff;
-  margin-bottom: 15px;
-  transition: color 0.3s;
-  margin-right: 190px;
-  padding-top: 5px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-  font-size: 1.5em;
-  align-self: flex-start;
-  border: 2px solid #224957; /* Added border */
-  border-radius: 50%; /* Makes it circular */
-  padding: 10px; /* Adds some space inside the border */
-  background-color: #007bff;
-}
-
-.service-item:hover .service-icon {
-  color: #817979;
+.icon-text p {
+  color: #555; /* Text color */
+  font-size: 2rem;
+  margin-bottom: 30px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
 }
 
 .show {
-  font-size: 22px;
+  font-size: 20px;
   color: #224957;
   cursor: pointer;
+  text-align: center;
 }
 
 .shows {
-  margin-top: 40px;
-}
-
-.service-item h3 {
-  font-size: em;
-  color: #0a0202;
-  margin-bottom: 10px;
-  padding-top: 0px;
-  padding-top: 5px;
-  margin-top: 5px;
-  font-weight: 500;
-  text-align: left; /* Added to align text to the left */
-  width: 100%;
-}
-
-.item {
-  font-size: 2em;
-}
-
-.service-item p {
-  color: #1d1a1a;
-  word-spacing: 2.5px;
   margin-top: 20px;
-  text-align: left; /* Added to align text to the left */
-  width: 100%;
-  font-size: 1.3em;
-  font-weight: 0;
+  margin-bottom: 40px;
+}
+.icon-item p {
+  font-size: 25px;
+}
+.container {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center; /* Center vertically */
+  height: 100vh; /* Full viewport height */
+  overflow: hidden;
 }
 
-/* Responsive design for different screen sizes */
+.container img {
+  max-width: 100%; /* Make the image responsive */
+  max-height: 100%;
+  object-fit: cover;
+  position: relative;
+  z-index: 2;
+}
+
+.icon-item p {
+  font-size: 16px; /* Further adjust paragraph size for extra small screens */
+  margin-left: 15px;
+  margin-right: 15px;
+  color: rgb(63, 62, 62);
+}
+
+.overlay {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 50%;
+  background-color: #d8e2dc; /* Semi-transparent background color */
+  z-index: 1; /* Ensure overlay is below the image */
+}
+
 @media (max-width: 1200px) {
-  .services h2 {
-    font-size: 2.8em; /* Adjust font size for medium screens */
+  h2 {
+    font-size: 2.2em; /* Adjust font size for medium screens */
   }
 
-  .service-list {
-    grid-template-columns: repeat(3, 1fr); /* 3 columns for medium screens */
+  .icon-section {
+    padding: 0 40px; /* Reduce padding for medium screens */
+  }
+
+  .icon-item {
+    margin: 0 5px; /* Reduce margin for medium screens */
+  }
+
+  .icon {
+    font-size: 35px; /* Adjust icon size for medium screens */
   }
 }
 
 @media (max-width: 992px) {
-  .services h2 {
-    font-size: 2.5em; /* Adjust font size for smaller screens */
+  h2 {
+    font-size: 2em; /* Adjust font size for smaller screens */
   }
 
-  .service-list {
-    grid-template-columns: repeat(2, 1fr); /* 2 columns for smaller screens */
+  .icon-section {
+    flex-direction: column; /* Stack items vertically */
+    padding: 0 20px; /* Further reduce padding for smaller screens */
+  }
+
+  .icon-item {
+    margin: 10px 0; /* Adjust margin for vertical stacking */
+  }
+
+  .icon {
+    font-size: 30px; /* Adjust icon size for smaller screens */
   }
 }
-
 @media (max-width: 768px) {
-  .services h2 {
-    font-size: 2.2em; /* Adjust font size for small screens */
+  h2 {
+    font-size: 1.8em; /* Adjust font size for small screens */
   }
 
-  .service-list {
-    grid-template-columns: 1fr; /* 1 column for small screens */
-    width: 90%;
-    margin: 0 auto;
+  .opti {
+    font-size: 18px; /* Adjust font size for small screens */
   }
 
-  .service-item {
-    width: 100%;
-    margin: 0 auto;
+  .icon-item {
+    padding: 15px; /* Reduce padding for small screens */
+  }
+
+  .icon {
+    font-size: 28px; /* Adjust icon size for small screens */
+  }
+
+  .icon-text h3 {
+    font-size: 20px; /* Adjust heading size for small screens */
+  }
+
+  .icon-text p {
+    font-size: 20px; /* Adjust paragraph size for small screens */
   }
 }
 
 @media (max-width: 576px) {
-  .services h2 {
-    font-size: 2em; /* Adjust font size for extra small screens */
+  h2 {
+    font-size: 1.8em; /* Adjust font size for extra small screens */
   }
 
-  .service-list {
-    padding: 20px; /* Adjust padding for extra small screens */
+  .opti {
+    font-size: 16px; /* Adjust font size for extra small screens */
+    margin-left: 35px;
+    margin-right: 35px;
   }
 
-  .service-item {
-    padding: 15px; /* Adjust padding for extra small screens */
+  .icon-item {
+    padding: 5px; /* Further reduce padding for extra small screens */
+    transition: transform 0.3s; /* Smooth transition for hover effect */
   }
-}
 
-/* General styles for service items */
-.service-item {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin-bottom: 20px;
-}
+  .icon-section {
+    padding: 10px;
+    width: 80%;
+    margin-left: 30px;
+  }
 
-.service-item h3 {
-  font-size: 1.6em;
-  color: #0a0202;
-  margin-bottom: 10px;
-  padding-top: 5px;
-  margin-top: 5px;
-  font-weight: 600;
-  align-self: flex-start; /* Added to align title to the left */
-  width: 100%; /* Added to ensure full width */
+  .icon {
+    font-size: 26px; /* Adjust icon size for extra small screens */
+    margin-top: 20px;
+  }
+
+  .icon-text h3 {
+    font-size: 20px; /* Further adjust heading size for extra small screens */
+  }
+
+  .icon-text p {
+    font-size: 14px; /* Further adjust paragraph size for extra small screens */
+    margin-left: 15px;
+    margin-right: 15px;
+  }
+
+  .icon-item p {
+    font-size: 16px; /* Further adjust paragraph size for extra small screens */
+    margin-left: 15px;
+    margin-right: 15px;
+    color: rgb(63, 62, 62);
+  }
+
+  .icon-item:hover {
+    transform: scale(1.05); /* Scale up on hover */
+  }
 }
