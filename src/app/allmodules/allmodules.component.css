@@ -95,10 +95,40 @@
   overflow: hidden;
 }
 
-@media (max-width: 1024px) {
+@media (min-width: 676px) and (max-width: 1020px) {
   .service-list {
     grid-template-columns: repeat(2, 1fr);
     padding: 0 10px;
+  }
+
+  .service-icon {
+    font-size: 1.2em; /* Smaller icon size for mobile */
+    padding: 8px; /* Adjust padding for small screens */
+    margin: 0 10px 0 0; /* Keep icon on the left with less margin */
+    width: 10%;
+    height: auto;
+  }
+
+  .service-item {
+    width: 70%;
+    margin: 0 auto;
+  }
+
+  .container p {
+    font-size: 19px;
+    margin-bottom: 20px;
+  }
+
+  .service-item h3 {
+    font-size: 25px;
+    margin-left: 20px;
+  }
+
+  .service-item h3,
+  .service-item p {
+    text-align: left; /* Ensure text aligns from the left on small screens */
+    padding-left: 10px; /* Add some padding for spacing from the left edge */
+    padding-right: 10px; /* Optional: padding for better spacing */
   }
 }
 

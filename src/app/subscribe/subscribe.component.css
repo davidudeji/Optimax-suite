@@ -122,35 +122,30 @@
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 768px) and (max-width: 767px) {
   .subscribe-container {
-    padding: 10px; /* Further reduce padding for small screens */
+    padding: 5px; /* Further reduce padding for extra small screens */
   }
 
   .subscribe-title {
-    font-size: 1.5rem; /* Further adjust title font size for small screens */
+    font-size: 1.8rem; /* Further adjust title font size for extra small screens */
   }
 
   .email-label {
-    font-size: 0.9rem; /* Further adjust label font size for small screens */
+    font-size: 1.3rem; /* Further adjust label font size for extra small screens */
   }
 
   .email-input {
-    font-size: 0.9rem; /* Further adjust input font size for small screens */
-    max-width: 80%; /* Further reduce max width for small screens */
-    padding: 10px; /* Further reduce padding for small screens */
+    font-size: 1rem; /* Further adjust input font size for extra small screens */
+    max-width: 80%; /* Ensure it fits within the container */
+    padding: 20px; /* Further reduce padding for extra small screens */
   }
-
-  .subscribe-button {
-    font-size: 1rem; /* Further adjust button font size for small screens */
-  }
-
   .subscribe-right p {
-    font-size: 0.9rem; /* Further adjust paragraph font size for small screens */
+    font-size: 1.3rem; /* Further adjust paragraph font size for extra small screens */
   }
 }
 
-@media (max-width: 576px) {
+@media (min-width: 576px) and (max-width: 767px) {
   .subscribe-container {
     padding: 5px; /* Further reduce padding for extra small screens */
   }
@@ -174,5 +169,5 @@
 }
 
 .subscribe-button {
-  font-size: 0.9rem; /* Further adjust button font size for extra small screens */
+  font-size: 1.3rem; /* Further adjust button font size for extra small screens */
 }

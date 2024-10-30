@@ -221,3 +221,113 @@ p {
   background-color: #e0e0e0;
   margin: 10px auto;
 }
+/* Responsive design for mobile screens */
+@media (max-width: 768px) {
+  .solutions-grid {
+    flex-direction: column; /* Stack solutions vertically */
+    align-items: center; /* Center align items */
+    margin-top: 40px; /* Adjust margin for top */
+  }
+
+  .solution-card,
+  .solution-cards {
+    flex-direction: column; /* Stack card content vertically */
+    align-items: center; /* Center items */
+    max-width: 90%; /* Make cards responsive */
+    margin: 10px 0; /* Adjust margin for cards */
+  }
+
+  .left,
+  .right {
+    width: 100%; /* Full width for mobile */
+    margin-left: 0; /* Remove left margin */
+    margin-right: 0; /* Remove right margin */
+  }
+  .feature {
+    flex-direction: column; /* Stack features vertically */
+    margin-left: 0; /* Remove left margin */
+    margin-right: 0; /* Remove right margin */
+  }
+
+  .feature-content,
+  .feature-image {
+    width: 100%; /* Full width for mobile */
+    text-align: center; /* Center text */
+  }
+
+  h1 {
+    font-size: 2rem; /* Adjust heading size for mobile */
+  }
+
+  h2 {
+    font-size: 1.5rem; /* Adjust subheading size for mobile */
+  }
+  h3 {
+    font-size: 1.5rem; /* Adjust feature heading size for mobile */
+  }
+
+  p {
+    font-size: 1rem; /* Adjust paragraph size for mobile */
+  }
+
+  .profile-card {
+    width: 100%; /* Full width for mobile */
+    height: auto; /* Adjust height for mobile */
+    margin: 20px 0; /* Add margin for spacing */
+  }
+}
+
+@media (max-width: 576px) {
+  h1 {
+    font-size: 1.8rem; /* Further adjust heading size for extra small screens */
+    margin-left: 50px;
+    margin-right: 50px;
+  }
+
+  h2 {
+    font-size: 1.4rem; /* Further adjust subheading size for extra small screens */
+  }
+
+  h3 {
+    font-size: 1.3rem; /* Further adjust feature heading size for extra small screens */
+  }
+
+  p {
+    font-size: 0.9rem; /* Further adjust paragraph size for extra small screens */
+  }
+  .solutions-grid {
+    flex-direction: column; /* Stack solutions vertically */
+    align-items: center; /* Center align items */
+    margin-top: 40px; /* Adjust margin for top */
+  }
+
+  .solution-card,
+  .solution-cards {
+    flex-direction: column; /* Stack card content vertically */
+    align-items: center; /* Center items */
+    max-width: 90%; /* Make cards responsive */
+    margin: 10px 0; /* Adjust margin for cards */
+  }
+
+  .left,
+  .right {
+    width: 100%; /* Full width for mobile */
+    margin-left: 0; /* Remove left margin */
+    margin-right: 0; /* Remove right margin */
+  }
+  .feature {
+    flex-direction: column; /* Stack features vertically */
+    margin-left: 0; /* Remove left margin */
+    margin-right: 0; /* Remove right margin */
+  }
+
+  .feature-content,
+  .feature-image {
+    width: 100%; /* Full width for mobile */
+    text-align: center; /* Center text */
+  }
+
+  .featured {
+    padding: 80px; /* Adjust padding for extra small screens */
+  }
+}

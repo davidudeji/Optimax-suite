@@ -118,7 +118,7 @@
   }
 }
 
-@media (max-width: 576px) {
+@media (min-width: 576px) and (max-width: 767px) {
   .testimonials {
     margin-top: 20px; /* Further reduce margin for extra small screens */
   }

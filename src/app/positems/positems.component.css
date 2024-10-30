@@ -108,15 +108,17 @@ h2 {
 
 @media (max-width: 576px) {
   h2 {
-    font-size: 1.5em; /* Further adjust font size for extra small screens */
+    font-size: 1.8em; /* Further adjust font size for extra small screens */
   }
 
   .icon-text h3 {
-    font-size: 16px; /* Further adjust heading size for extra small screens */
+    font-size: 20px; /* Further adjust heading size for extra small screens */
   }
 
   .icon-text p {
-    font-size: 14px; /* Further adjust paragraph size for extra small screens */
+    font-size: 18px; /* Further adjust paragraph size for extra small screens */
+    margin-left: 20px;
+    margin-right: 20px;
   }
 
   .icon-item {

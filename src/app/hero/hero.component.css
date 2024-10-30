@@ -126,7 +126,7 @@
   }
 }
 
-@media (max-width: 576px) {
+@media (min-width: 400px) and (max-width: 767px) {
   .left {
     margin-left: 0; /* Remove left margin for extra small screens */
     padding: 10px; /* Adjust padding for extra small screens */

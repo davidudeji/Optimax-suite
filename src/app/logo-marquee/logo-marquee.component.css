@@ -94,7 +94,7 @@
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 768px) and (max-width: 1020px) {
   .container h3 {
     font-size: 1.1rem; /* Adjust font size for small screens */
     margin-top: 30px;
@@ -113,7 +113,7 @@
   }
 }
 
-@media (max-width: 576px) {
+@media (min-width: 576px) and (max-width: 767) {
   .container h3 {
     font-size: 1rem; /* Adjust font size for extra small screens */
     margin-top: 5px;

@@ -119,18 +119,24 @@
 
 @media (max-width: 576px) {
   .left h2 {
-    font-size: 1.5em; /* Further adjust font size for extra small screens */
+    font-size: 1.8em; /* Further adjust font size for extra small screens */
   }
 
   .left p {
-    font-size: 1em; /* Further adjust font size for extra small screens */
+    font-size: 1.3em; /* Further adjust font size for extra small screens */
+    margin-right: 30px;
+    margin-left: 30px;
   }
 
   .benefit h3 {
-    font-size: 1.5em; /* Adjust heading size for extra small screens */
+    font-size: 1.7em; /* Adjust heading size for extra small screens */
+    margin-right: 30px;
+    margin-left: 30px;
   }
 
   .benefit p {
-    font-size: 1em; /* Adjust paragraph size for extra small screens */
+    font-size: 1.2em; /* Adjust paragraph size for extra small screens */
+    margin-right: 30px;
+    margin-left: 30px;
   }
 }

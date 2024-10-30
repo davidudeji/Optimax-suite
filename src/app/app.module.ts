@@ -75,6 +75,8 @@ import { ExpenseitemsComponent } from './expenseitems/expenseitems.component';
 import { ExpensefeaturesComponent } from './expensefeatures/expensefeatures.component';
 import { ExpenselistComponent } from './expenselist/expenselist.component';
 import { ResourcesitemComponent } from './resourcesitem/resourcesitem.component';
+import { BlogComponent } from './blog/blog.component';
+import { BloghomeComponent } from './bloghome/bloghome.component';
 
 @NgModule({
   declarations: [
@@ -146,6 +148,8 @@ import { ResourcesitemComponent } from './resourcesitem/resourcesitem.component'
     ExpensefeaturesComponent,
     ExpenselistComponent,
     ResourcesitemComponent,
+    BlogComponent,
+    BloghomeComponent,
   ],
   imports: [
     BrowserModule,
