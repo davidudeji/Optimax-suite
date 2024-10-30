@@ -128,34 +128,41 @@
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 768px) and (max-width: 1020px) {
   .left h2 {
-    font-size: 1.8rem; /* Adjust font size for small screens */
+    font-size: 1.5rem; /* Adjust font size for extra small screens */
   }
+
   .valuet h3,
   .value h3 {
-    font-size: 1.6rem; /* Adjust font size for small screens */
+    font-size: 1.4rem; /* Adjust font size for extra small screens */
+    margin-left: 10px;
+    margin-right: 10px;
   }
 
   .value li,
   .valuet li {
-    font-size: 1.2rem; /* Adjust font size for small screens */
+    font-size: 1rem; /* Adjust font size for extra small screens */
+    margin-right: 30px;
   }
 
   .hero {
-    padding: 15px; /* Further adjust padding for small screens */
+    padding: 10px; /* Further adjust padding for extra small screens */
   }
 
   .left {
-    padding: 10px; /* Reduce padding for left section */
+    margin-left: 0; /* Remove left margin */
     margin-top: 10px; /* Adjust top margin */
   }
+
   .right {
-    padding: 10px; /* Reduce padding for right section */
+    margin-right: 20px; /* Remove right margin */
+    margin-top: 5px; /* Adjust top margin */
+    margin-left: 5px;
   }
 }
 
-@media (max-width: 576px) {
+@media (min-width: 576px) and (max-width: 767px) {
   .left h2 {
     font-size: 1.5rem; /* Adjust font size for extra small screens */
   }

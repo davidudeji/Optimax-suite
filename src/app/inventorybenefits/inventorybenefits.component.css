@@ -315,14 +315,17 @@
   .section h2 {
     font-size: 1.6em; /* Further adjust section heading size for extra small screens */
   }
-  .section-text li {
+  .section-text {
     font-size: 1.2em; /* Adjust list item font size for extra small screens */
-    margin-right: 120px;
+    margin-right: 40px;
     align-items: center;
     text-align: center;
     width: 100%;
   }
 
+  .section-text h3 {
+    margin-right: 50px;
+  }
   .section-textss li {
     font-size: 1.2em; /* Adjust list item font size for extra small screens */
     margin-right: 10px;
@@ -339,17 +342,17 @@
   }
 
   .section-images {
-    width: 70%;
-    margin-left: 80px;
+    width: 80%;
+    margin-left: 60px;
   }
 
   .section-extra {
-    margin-left: 120px;
+    margin-left: 60px;
     width: 100%;
   }
 
   .section-texts {
-    margin-left: 120px;
+    margin-left: 60px;
     width: 100%;
   }
   .cta-button {
@@ -369,14 +372,17 @@
   .section h2 {
     font-size: 1.6em; /* Further adjust section heading size for extra small screens */
   }
-  .section-text li {
+  .section-text {
     font-size: 1.2em; /* Adjust list item font size for extra small screens */
-    margin-right: 120px;
+    margin-right: 40px;
     align-items: center;
     text-align: center;
     width: 100%;
   }
 
+  .section-text h3 {
+    margin-right: 50px;
+  }
   .section-textss li {
     font-size: 1.2em; /* Adjust list item font size for extra small screens */
     margin-right: 10px;
@@ -393,17 +399,17 @@
   }
 
   .section-images {
-    width: 70%;
-    margin-left: 80px;
+    width: 80%;
+    margin-left: 60px;
   }
 
   .section-extra {
-    margin-left: 120px;
+    margin-left: 60px;
     width: 100%;
   }
 
   .section-texts {
-    margin-left: 120px;
+    margin-left: 60px;
     width: 100%;
   }
   .cta-button {

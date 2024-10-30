@@ -113,20 +113,33 @@
 }
 
 @media (max-width: 768px) {
-  .text h2 {
-    font-size: 2.5em; /* Adjust font size for small screens */
+  .text {
+    padding: 10px; /* Adjust padding for extra small screens */
   }
 
+  .text h2 {
+    font-size: 2em; /* Adjust font size for extra small screens */
+    margin-left: 20px;
+    margin-right: 20px;
+  }
   .text p {
-    font-size: 1.2rem; /* Adjust font size for small screens */
+    font-size: 1.3rem; /* Adjust font size for extra small screens */
+    margin-left: 40px;
+    margin-right: 40px;
   }
 
   .cta-button {
-    font-size: 1rem; /* Adjust button font size for small screens */
+    font-size: 0.9rem; /* Adjust button font size for extra small screens */
+    margin-left: 50px;
+  }
+
+  .right img {
+    margin-right: 0; /* Remove margin for extra small screens */
+    display: none;
   }
 
   .hero {
-    padding: 10px; /* Adjust padding for small screens */
+    margin-top: -20px;
   }
 }
 
@@ -137,13 +150,18 @@
 
   .text h2 {
     font-size: 2em; /* Adjust font size for extra small screens */
+    margin-left: 20px;
+    margin-right: 20px;
   }
   .text p {
-    font-size: 1rem; /* Adjust font size for extra small screens */
+    font-size: 1.3rem; /* Adjust font size for extra small screens */
+    margin-left: 40px;
+    margin-right: 40px;
   }
 
   .cta-button {
     font-size: 0.9rem; /* Adjust button font size for extra small screens */
+    margin-left: 50px;
   }
 
   .right img {
