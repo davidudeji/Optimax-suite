@@ -41,7 +41,7 @@ body {
 }
 
 .main-image {
-  width: 90%; /* Set width to 100% for responsiveness */
+  width: 85%; /* Set width to 100% for responsiveness */
   height: auto; /* Maintain aspect ratio */
   border-radius: 12px;
   transition: box-shadow 0.3s ease; /* Smooth transition for hover effect */
@@ -92,25 +92,6 @@ p {
   font-size: 1.3rem;
 }
 
-@media (max-width: 768px) {
-  .container {
-    grid-template-columns: 1fr; /* Stack elements on smaller screens */
-    gap: 2rem;
-  }
-
-  .content {
-    padding-left: 0; /* Remove left padding on smaller screens */
-  }
-
-  h1 {
-    font-size: 2rem; /* Adjust heading size for smaller screens */
-  }
-
-  p {
-    font-size: 1rem; /* Adjust paragraph font size for smaller screens */
-  }
-}
-
 .containers {
   display: flex;
   justify-content: space-between;
@@ -118,7 +99,7 @@ p {
   padding: 20px;
   max-width: 1200px;
   margin: auto;
-  gap: 50px;
+  gap: 150px;
   margin-bottom: 30px;
   margin-top: 100px;
 }
@@ -128,7 +109,7 @@ p {
 }
 
 .main-images {
-  width: 85%;
+  width: 90%;
   height: auto;
   border-radius: 10px;
 }
@@ -140,6 +121,9 @@ p {
 
 .featuress {
   margin: 2rem 0;
+}
+.featuress h1 {
+  margin-bottom: 30px;
 }
 
 .feature-items {
@@ -200,11 +184,14 @@ p {
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 768px) and (max-width: 1020px) {
   .main-image,
   .main-images {
     width: 80%;
     margin: 0 auto;
+  }
+  .content {
+    margin-bottom: 50px;
   }
 
   h1 {
@@ -212,7 +199,8 @@ p {
   }
 
   p {
-    font-size: 1rem;
+    font-size: 1.2rem;
+    margin-top: 30px;
   }
 }
 
@@ -242,10 +230,15 @@ p {
     font-size: 1.6rem; /* Further adjust font size */
   }
 
+  .content {
+    margin-bottom: 50px;
+  }
+
   p {
     font-size: 1.2rem;
     margin-left: 30px;
     margin-right: 30px;
     margin-bottom: 40px;
+    margin-top: 30px;
   }
 }

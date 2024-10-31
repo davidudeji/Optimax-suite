@@ -15,6 +15,10 @@
   color: #0a0202;
 }
 
+.container {
+  margin-left: 90px;
+}
+
 .services p {
   margin-bottom: 20px;
   color: #1d1a1a;
@@ -99,6 +103,10 @@
   .service-list {
     grid-template-columns: repeat(2, 1fr);
     padding: 0 10px;
+    width: 80%;
+    margin: auto;
+    padding: 10px;
+    margin-left: 20px;
   }
 
   .service-icon {
@@ -117,6 +125,10 @@
   .container p {
     font-size: 19px;
     margin-bottom: 20px;
+  }
+
+  .container {
+    margin-left: 40px;
   }
 
   .service-item h3 {
@@ -138,6 +150,11 @@
     width: 80%;
     margin: auto;
     padding: 10px;
+    margin-left: 20px;
+  }
+
+  .container {
+    margin-left: 40px;
   }
 
   .services {

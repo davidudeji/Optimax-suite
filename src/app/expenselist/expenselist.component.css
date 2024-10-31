@@ -73,3 +73,43 @@ h2 {
   background-color: #d8e2dc; /* Semi-transparent background color */
   z-index: 1; /* Ensure overlay is below the image */
 }
+
+/* Responsive design for mobile screens */
+@media (max-width: 768px) and (max-width: 1020px) {
+  .icon-section {
+    flex-direction: column; /* Stack icon items vertically on smaller screens */
+    padding: 0 20px; /* Adjust padding for smaller screens */
+    margin-bottom: 50px; /* Adjust bottom margin */
+  }
+
+  .icon-item {
+    margin: 10px 0; /* Adjust margin for icon items */
+    padding: 15px; /* Adjust padding for icon items */
+  }
+
+  h2 {
+    font-size: 2em; /* Adjust heading size for smaller screens */
+  }
+
+  .icon-text h3 {
+    font-size: 20px; /* Adjust heading size for icon text */
+  }
+
+  .icon-text p {
+    font-size: 16px; /* Adjust paragraph size for icon text */
+  }
+}
+
+@media (min-width: 576px) and (max-width: 767px) {
+  h2 {
+    font-size: 1.5em; /* Further adjust heading size for extra small screens */
+  }
+
+  .icon-text h3 {
+    font-size: 22px; /* Further adjust heading size for extra small screens */
+  }
+
+  .icon-text p {
+    font-size: 17px; /* Further adjust paragraph size for extra small screens */
+  }
+}

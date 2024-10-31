@@ -55,7 +55,7 @@
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 768px) and (max-width: 1020px) {
   .hero {
     height: 60vh;
     padding: 30px 10px;
@@ -75,9 +75,12 @@
     font-size: 1.3em;
     padding: 8px;
   }
+  .hero {
+    margin-top: -20px;
+  }
 }
 
-@media (max-width: 576px) {
+@media (min-width: 576px) and (max-width: 767px) {
   .hero {
     height: 55vh;
     padding: 20px 10px;
@@ -95,7 +98,9 @@
     font-size: 2em;
     text-align: center;
   }
-
+  .hero {
+    margin-top: -20px;
+  }
   .sales p {
     font-size: 1.2em;
     padding: 5px;

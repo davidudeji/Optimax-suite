@@ -90,6 +90,7 @@
   justify-content: space-between;
   align-items: center;
   margin-top: 20px;
+  gap: 150px;
 }
 
 .section-images,
@@ -99,7 +100,7 @@
 }
 
 .section-images img {
-  max-width: 100%;
+  max-width: 80%;
   border-radius: 10px;
 }
 
@@ -150,7 +151,7 @@
 }
 
 .section-image img {
-  max-width: 70%;
+  max-width: 80%;
   border-radius: 10px;
 }
 
@@ -231,6 +232,10 @@
   margin-bottom: 20px; /* Add margin to space out elements */
 }
 
+.section-image img {
+  margin-left: 20px;
+}
+
 .section-textss h3 {
   font-size: 1.4em;
   margin-bottom: 30px;
@@ -303,7 +308,7 @@
     font-size: 1.6em; /* Adjust section heading size for smaller screens */
   }
 }
-@media (max-width: 768px) {
+@media (max-width: 768px) and (max-width: 1020px) {
   .hero {
     padding: 80px 20px; /* Adjust padding for extra small screens */
   }
@@ -346,9 +351,23 @@
     margin-left: 60px;
   }
 
+  .section-image {
+    width: 80%;
+    margin-left: 60px;
+  }
+
   .section-extra {
     margin-left: 60px;
     width: 100%;
+  }
+
+  .section-textss {
+    margin-left: 100px;
+  }
+  .sec {
+    width: 80%;
+    margin-left: 80px;
+    margin-top: -150px;
   }
 
   .section-texts {
@@ -360,7 +379,7 @@
   }
 }
 
-@media (max-width: 576px) {
+@media (min-width: 576px) and (max-width: 767px) {
   .hero {
     padding: 80px 20px; /* Adjust padding for extra small screens */
   }
@@ -400,7 +419,13 @@
 
   .section-images {
     width: 80%;
-    margin-left: 60px;
+    margin-left: 80px;
+  }
+
+  .sec {
+    width: 80%;
+    margin-left: 80px;
+    margin-top: -150px;
   }
 
   .section-extra {
@@ -411,6 +436,10 @@
   .section-texts {
     margin-left: 60px;
     width: 100%;
+  }
+
+  .section-textss {
+    margin-left: 100px;
   }
   .cta-button {
     font-size: 0.9rem; /* Adjust button font size for extra small screens */

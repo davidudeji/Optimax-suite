@@ -72,3 +72,63 @@
   margin-right: 20px; /* Space between icon and text */
   font-size: 1.2rem; /* Size of the icon */
 }
+/* Responsive design for mobile screens */
+@media (max-width: 768px) and (max-width: 1020px) {
+  .left-content,
+  .right-content {
+    max-width: 100%; /* Full width on smaller screens */
+    margin-left: 0; /* Remove left margin */
+    margin-right: 0; /* Remove right margin */
+    padding: 20px; /* Adjust padding for smaller screens */
+  }
+
+  .hero-section {
+    flex-direction: column; /* Stack elements vertically on smaller screens */
+    align-items: center; /* Center align items */
+  }
+
+  .left-content {
+    margin-top: 20px; /* Adjust top margin for smaller screens */
+  }
+
+  .left-content h1 {
+    font-size: 2rem; /* Adjust heading size for smaller screens */
+  }
+
+  .left-content p {
+    font-size: 1.2rem; /* Adjust paragraph size for smaller screens */
+  }
+  .right-content {
+    top: 0; /* Reset top position for smaller screens */
+    margin-bottom: 20px; /* Add margin below the right content */
+  }
+
+  .testimonial h2 {
+    font-size: 1.8rem; /* Adjust heading size for testimonials */
+  }
+
+  .quote {
+    font-size: 1rem; /* Adjust quote size for smaller screens */
+  }
+
+  .feature-list li {
+    font-size: 1.1rem; /* Adjust list item size for smaller screens */
+  }
+}
+@media (min-width: 576px) and (max-width: 767px) {
+  .left-content h1 {
+    font-size: 1.5rem; /* Further adjust heading size for extra small screens */
+  }
+
+  .left-content p {
+    font-size: 1rem; /* Further adjust paragraph size for extra small screens */
+  }
+
+  .testimonial h2 {
+    font-size: 1.5rem; /* Further adjust heading size for testimonials */
+  }
+
+  .quote {
+    font-size: 0.9rem; /* Further adjust quote size for extra small screens */
+  }
+}
