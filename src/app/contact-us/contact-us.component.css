@@ -63,7 +63,7 @@
 }
 
 .contact--form--container {
-  max-width: 600px; /* Optional: limit the width of the form */
+  max-width: 650px; /* Optional: limit the width of the form */
   width: 50%; /* Full width of the right column */
   padding-left: 120px;
   padding-top: 70px;
@@ -267,9 +267,9 @@
   .contact--form--container {
     width: 80%; /* Adjust form width for small screens */
     padding-left: 0; /* Remove left padding */
-    padding-top: 50px; /* Adjust top padding */
+    padding-top: 80px; /* Adjust top padding */
     margin: 0 auto; /* Center the form */
-    margin-left: 25px;
+    margin-left: 50px;
   }
 
   .contact--form--container h2 {

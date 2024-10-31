@@ -113,13 +113,19 @@
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 768px) and (max-width: 1020px) {
   .left h1 {
-    font-size: 2.5em; /* Adjust font size for small screens */
+    font-size: 2.3em; /* Adjust font size for small screens */
   }
 
   .left p {
     font-size: 1.2rem; /* Adjust font size for small screens */
+  }
+  .right {
+    display: none;
+  }
+  .hero {
+    margin-top: -15px;
   }
 
   .cta-button {
@@ -127,21 +133,30 @@
   }
 }
 
-@media (max-width: 576px) {
+@media (min-width: 576px) and (max-width: 767px) {
   .left {
     margin-left: 10px; /* Adjust margin for extra small screens */
     padding: 10px; /* Adjust padding for extra small screens */
   }
 
   .left h1 {
-    font-size: 2em; /* Adjust font size for extra small screens */
+    font-size: 2.3em; /* Adjust font size for extra small screens */
   }
 
   .left p {
-    font-size: 1rem; /* Adjust font size for extra small screens */
+    font-size: 1.3rem; /* Adjust font size for extra small screens */
+    text-align: center;
+  }
+
+  .right {
+    display: none;
   }
 
   .cta-button {
     font-size: 0.9rem; /* Adjust button font size for extra small screens */
+    margin-left: 10px;
+  }
+  .hero {
+    margin-top: -15px;
   }
 }

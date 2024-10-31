@@ -1,61 +1,92 @@
-<div
-  class="min-h-screen bg-gradient-to-br from-gray-100 to-gray-200 flex flex-col"
->
-  <main class="layout-container flex h-full grow flex-col">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-      <app-hero-section [latestPosts]="posts.slice(0, 10)"></app-hero-section>
+<div class="blog-container">
+  <!-- Blog Header -->
+  <header class="blog-header">
+    <h1>Optimax Insights & Stories</h1>
+    <p>Exploring the Latest in Optimax ERP</p>
+  </header>
 
-      <div class="flex flex-col lg:flex-row gap-6">
-        <section class="flex-grow lg:w-2/3" aria-label="Featured Articles">
-          <app-latest-posts [posts]="posts.slice(0, 6)"></app-latest-posts>
-          <h2
-            class="text-[#111418] text-2xl font-bold leading-tight tracking-[-0.015em] mb-4 pb-2 border-b border-gray-200"
-          >
-            Featured Articles
-          </h2>
-          <ul class="space-y-6">
-            <li *ngFor="let post of posts">
-              <app-featured-article [post]="post"></app-featured-article>
-            </li>
-          </ul>
-          <nav aria-label="Pagination">
-            <!-- 
-              <app-pagination
-                [currentPage]="currentPage"
-                [totalPages]="Math.ceil(posts.length / postsPerPage)"
-                (pageChange)="paginate($event)"
-              ></app-pagination> -->
-          </nav>
-        </section>
-
-        <aside class="lg:w-1/3 space-y-6" aria-label="Sidebar">
-          <app-advertisement></app-advertisement>
-          <section
-            class="bg-gray-100 p-4 rounded-xl"
-            aria-labelledby="recommended-heading"
-          >
-            <h2
-              id="recommended-heading"
-              class="text-xl font-bold mb-4 text-indigo-700"
-            >
-              Recommended for You
-            </h2>
-            <ul class="space-y-2">
-              <li
-                *ngFor="let post of posts | slice : 0 : 4"
-                class="bg-white p-3 rounded-lg shadow-sm hover:shadow-md transition-shadow duration-200"
-              >
-                <a
-                  [routerLink]="['/article', post.id]"
-                  class="text-indigo-600 hover:text-indigo-800 transition-colors duration-200"
-                >
-                  {{ post.title }}
-                </a>
-              </li>
-            </ul>
-          </section>
-        </aside>
+  <!-- Blog Posts Grid -->
+  <div class="posts-grid">
+    <!-- Post Card 1 -->
+    <div class="post-card">
+      <img src="/api/placeholder/300/250" alt="Blog Post" class="post-image" />
+      <div class="post-content">
+        <h2 class="post-title">POS Optimax</h2>
+        <p class="post-excerpt">
+          The Rise of OPTIMAX in Modern Development....
+        </p>
+        <a href="#" class="read-more">Read Full Article</a>
       </div>
     </div>
-  </main>
+
+    <!-- Post Card 2 -->
+    <div class="post-card">
+      <img src="/api/placeholder/300/250" alt="Blog Post" class="post-image" />
+      <div class="post-content">
+        <h2 class="post-title">Making wave in the market with HR Optimax</h2>
+        <p class="post-excerpt">
+          Understanding the evolving landscape of HR and protecting your
+          Business presence...
+        </p>
+        <a href="#" class="read-more">Read Full Article</a>
+      </div>
+    </div>
+
+    <!-- Post Card 3 -->
+    <div class="post-card">
+      <img src="/api/placeholder/300/250" alt="Blog Post" class="post-image" />
+      <div class="post-content">
+        <h2 class="post-title">Making wave in the market with HR Optimax</h2>
+        <p class="post-excerpt">
+          Understanding the evolving landscape of HR and protecting your
+          Business presence...
+        </p>
+        <a href="#" class="read-more">Read Full Article</a>
+      </div>
+    </div>
+
+    <!-- Post Card 4 -->
+    <div class="post-card">
+      <img src="/api/placeholder/300/250" alt="Blog Post" class="post-image" />
+      <div class="post-content">
+        <h2 class="post-title">Procurement Optimax</h2>
+        <p class="post-excerpt">
+          Understanding the evolving landscape of HR and protecting your
+          Business presence...
+        </p>
+        <a href="#" class="read-more">Read Full Article</a>
+      </div>
+    </div>
+    <div class="post-card">
+      <img src="/api/placeholder/300/250" alt="Blog Post" class="post-image" />
+      <div class="post-content">
+        <h2 class="post-title">HR Optimax</h2>
+        <p class="post-excerpt">
+          Understanding the evolving landscape of HR and protecting your
+          Business presence...
+        </p>
+        <a href="#" class="read-more">Read Full Article</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pagination -->
+  <div class="pagination">
+    <button disabled>Previous</button>
+    <button>Next</button>
+  </div>
+
+  <!-- Single Post Page (Example) -->
+  <div class="single-post" style="display: none">
+    <img
+      src="/api/placeholder/800/500"
+      alt="Full Article Image"
+      class="single-post-image"
+    />
+    <h1>The Rise of OPTIMAX in Modern Development</h1>
+    <p>
+      Detailed article content would go here, providing an in-depth exploration
+      of the topic with rich insights and analysis...
+    </p>
+  </div>
 </div>

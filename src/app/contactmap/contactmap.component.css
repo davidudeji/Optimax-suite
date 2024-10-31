@@ -51,12 +51,14 @@ h3 {
   color: #cdcfcf;
   font-size: 22px;
   font-weight: bold;
+  margin-bottom: 10px;
 }
 
 p {
   color: #babcbd; /* Medium color for paragraphs */
   font-size: 17px;
   flex-wrap: wrap;
+  margin-bottom: 10px;
 }
 
 ul {
@@ -66,10 +68,11 @@ ul {
 
 ul li {
   margin: 3px 0; /* Space between list items */
-  padding: 0px; /* Padding inside list items */
+  padding: 5px; /* Padding inside list items */
   border-radius: 4px; /* Rounded corners */
   font-size: 17px;
   color: #babcbd;
+  margin-right: 5px;
 }
 
 @media (max-width: 768px) {

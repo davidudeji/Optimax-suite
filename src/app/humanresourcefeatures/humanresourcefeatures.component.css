@@ -85,25 +85,6 @@ p {
   font-size: 1.3rem;
 }
 
-@media (max-width: 768px) {
-  .container {
-    grid-template-columns: 1fr; /* Stack elements on smaller screens */
-    gap: 2rem;
-  }
-
-  .content {
-    padding-left: 0; /* Remove left padding on smaller screens */
-  }
-
-  h1 {
-    font-size: 2rem; /* Adjust heading size for smaller screens */
-  }
-
-  p {
-    font-size: 1rem; /* Adjust paragraph font size for smaller screens */
-  }
-}
-
 .containers {
   display: flex;
   justify-content: space-between;
@@ -134,77 +115,9 @@ p {
 .featuress {
   margin: 2rem 0;
 }
-
-.feature-items {
-  display: flex;
-  align-items: center;
-  margin-bottom: 1rem;
-  gap: 1rem;
+.featuress h1 {
+  margin-bottom: 25px;
 }
-
-.feature-icons {
-  font-size: 1.5rem;
-  color: rgb(175, 65, 65);
-  margin-right: 10px;
-}
-
-.feature-texts {
-  font-size: 1.3rem;
-  color: #333;
-}
-
-/* Responsive adjustments */
-@media (max-width: 768px) {
-  .container {
-    grid-template-columns: 1fr; /* Stack elements on smaller screens */
-    gap: 2rem;
-  }
-
-  .content {
-    padding-left: 0; /* Remove left padding on smaller screens */
-    text-align: center; /* Center text for smaller screens */
-  }
-
-  h1 {
-    font-size: 2rem; /* Adjust heading size for smaller screens */
-  }
-
-  p {
-    font-size: 1rem; /* Adjust paragraph font size for smaller screens */
-  }
-}
-
-.containers {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 20px;
-  max-width: 1200px;
-  margin: auto;
-  gap: 50px;
-  margin-bottom: 30px;
-  margin-top: 100px;
-}
-
-.image-sections {
-  flex: 1;
-}
-
-.main-images {
-  width: 90%;
-  height: auto;
-  border-radius: 10px;
-}
-
-.contents {
-  padding-left: 2rem; /* Add padding to the left for spacing */
-  text-align: left; /* Align text to the left */
-}
-
-.featuress {
-  margin: 2rem 0;
-}
-
 .feature-items {
   display: flex;
   align-items: center;
@@ -254,7 +167,7 @@ p {
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 768px) and (max-width: 1020px) {
   .text h2 {
     font-size: 2rem; /* Further adjust font size for extra small screens */
     margin-left: 20px;
@@ -287,6 +200,7 @@ p {
   }
   .main-image {
     width: 70%; /* Adjust main image width for extra small screens */
+    margin-left: 80px;
   }
 
   .main-images {
@@ -306,7 +220,7 @@ p {
   }
 }
 
-@media (max-width: 576px) {
+@media (min-width: 576px) and (max-width: 676px) {
   .text h2 {
     font-size: 2rem; /* Further adjust font size for extra small screens */
     margin-left: 20px;
@@ -339,6 +253,7 @@ p {
   }
   .main-image {
     width: 70%; /* Adjust main image width for extra small screens */
+    margin-left: 80px;
   }
 
   .contents h1 {

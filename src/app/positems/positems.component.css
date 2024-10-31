@@ -53,6 +53,7 @@ h2 {
   align-items: center; /* Center vertically */
   height: 100vh; /* Full viewport height */
   overflow: hidden;
+  max-width: 100%;
 }
 
 .container img {
@@ -74,7 +75,7 @@ h2 {
 }
 
 /* Responsive design for mobile screens */
-@media (max-width: 768px) {
+@media (max-width: 768px) and (max-width: 1020px) {
   h2 {
     font-size: 2em; /* Adjust font size for small screens */
   }
@@ -106,7 +107,7 @@ h2 {
   }
 }
 
-@media (max-width: 576px) {
+@media (min-width: 576px) and (max-width: 767px) {
   h2 {
     font-size: 1.8em; /* Further adjust font size for extra small screens */
   }

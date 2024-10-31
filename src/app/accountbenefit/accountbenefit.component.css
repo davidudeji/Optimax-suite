@@ -31,6 +31,10 @@ body {
   margin: 0 auto;
 }
 
+.testimonial-text {
+  font-size: 1.3rem;
+}
+
 /* Text Content */
 .text-content {
   flex: 1 1 50%;
@@ -47,9 +51,13 @@ body {
 }
 
 .text-content p {
-  font-size: 1.125rem;
+  font-size: 1.4rem;
   line-height: 1.6;
   margin-bottom: 20px;
+}
+
+.testimonial-card h3 {
+  font-size: 1.6rem;
 }
 
 /* Feature Image */
@@ -133,14 +141,18 @@ body {
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 768px) and (max-width: 1020px) {
   .workerly-section {
     margin: 0 20px;
     padding: 1rem;
   }
-
+  .testimonial-card h3 {
+    font-size: 1.7rem;
+    text-align: center;
+  }
   .text-content h2 {
-    font-size: 1.75rem;
+    font-size: 2rem;
+    margin-left: 20px;
   }
 
   .text-content p {
@@ -165,11 +177,15 @@ body {
   }
 
   .text-content h2 {
-    font-size: 1.5rem;
+    font-size: 2rem;
+    margin-left: 20px;
   }
-
   .text-content p {
     font-size: 0.9rem;
+  }
+  .testimonial-card h3 {
+    font-size: 1.7rem;
+    text-align: center;
   }
 
   .testimonials {
@@ -182,14 +198,20 @@ body {
   }
 }
 
-@media (max-width: 480px) {
+@media (min-width: 480px) and (max-width: 767px) {
   .text-content h2 {
-    font-size: 1.25rem;
+    font-size: 2rem;
+    margin-left: 20px;
+  }
+
+  .testimonial-card h3 {
+    font-size: 1.7rem;
+    text-align: center;
   }
 
   .text-content p,
   .testimonial-card p {
-    font-size: 0.875rem;
+    font-size: 1.3rem;
     padding: 1rem;
   }
 

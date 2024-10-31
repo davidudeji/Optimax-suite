@@ -25,6 +25,7 @@ h1 {
   line-height: 1.2;
   margin-bottom: 1rem; /* Adjusted margin for better spacing */
   font-weight: 700;
+  margin-top: 20px;
 }
 
 p {
@@ -71,8 +72,7 @@ p {
   object-fit: cover; /* Ensure the image covers the area without distortion */
   border-radius: 12px;
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
-  margin-left: -40px; /* Adjust left margin to center the image */
-  margin-right: -40px; /* Adjust right margin to center the image */
+  margin: 0 auto; /* Center the image */
 }
 .floating-card {
   position: absolute;
@@ -109,7 +109,15 @@ p {
     max-width: 100%;
     grid-template-columns: 1fr 1fr; /* Two columns on medium screens */
   }
-
+  .main-image {
+    width: 80%;
+    max-width: none; /* Remove max-width restriction */
+    height: 650px; /* Increased height for a more impressive look */
+    object-fit: cover; /* Ensure the image covers the area without distortion */
+    border-radius: 12px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    margin: 0 auto; /* Center the image */
+  }
   h1 {
     font-size: 2.2rem;
   }
@@ -140,12 +148,14 @@ p {
 
   .main-image {
     height: auto;
+    margin-left: 60px;
   }
 
   h1 {
     font-size: 1.75rem;
     margin-left: 25px;
     margin-right: 25px;
+    margin-top: 20px;
   }
 
   p {
@@ -170,12 +180,17 @@ p {
     font-size: 1.75rem;
     margin-left: 25px;
     margin-right: 25px;
+    margin-top: 20px;
   }
 
   p {
     font-size: 1.2rem;
     margin-left: 50px;
     margin-right: 50px;
+  }
+  .main-image {
+    height: auto;
+    margin-left: 60px;
   }
 
   .container {
