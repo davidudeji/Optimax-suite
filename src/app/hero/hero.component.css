@@ -151,3 +151,29 @@
     margin-top: -20px;
   }
 }
+
+@media (min-width: 100px) and (max-width: 767px) {
+  .left {
+    margin-left: 0; /* Remove left margin for extra small screens */
+    padding: 10px; /* Adjust padding for extra small screens */
+  }
+
+  .left h1 {
+    font-size: 2em; /* Adjust font size for extra small screens */
+  }
+
+  .left p {
+    font-size: 1.3rem; /* Adjust font size for extra small screens */
+  }
+
+  .cta-button {
+    font-size: 0.9rem; /* Adjust button font size for extra small screens */
+  }
+
+  .right img {
+    display: none;
+  }
+  .hero {
+    margin-top: -20px;
+  }
+}
