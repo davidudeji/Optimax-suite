@@ -10,6 +10,10 @@
   margin-top: 20px;
 }
 
+.container {
+  margin-left: 100px;
+}
+
 .testimonials {
   padding: 20px;
   color: rgb(56, 56, 112);
@@ -112,9 +116,18 @@
 
   .prev,
   .next {
-    margin-left: 10px; /* Reduce margin for navigation buttons */
-    margin-right: 10px; /* Reduce margin for navigation buttons */
+    margin-left: 3px; /* Reduce margin for navigation buttons */
+    margin-right: 3px; /* Reduce margin for navigation buttons */
     font-size: 1.2rem; /* Reduce font size for navigation buttons */
+  }
+
+  .carousel-inner {
+    margin-left: 40px;
+    margin-right: 40px;
+  }
+
+  .container {
+    margin-left: 0px;
   }
 }
 
@@ -126,6 +139,10 @@
   .carousel-inner {
     margin-left: 40px;
     margin-right: 40px;
+  }
+
+  .container {
+    margin-left: 0px;
   }
 
   .testimonial-text {
