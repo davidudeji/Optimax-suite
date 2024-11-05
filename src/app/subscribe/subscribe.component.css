@@ -68,10 +68,12 @@
   font-size: 2.5rem;
   color: #007bff;
   font-weight: 500;
+  margin-top: 20px;
 }
 
 .subscribe-right p {
-  font-size: 1.6rem;
+  font-size: 1.7rem;
+  margin-top: 20px;
 }
 
 /* Responsive design for different screen sizes */
