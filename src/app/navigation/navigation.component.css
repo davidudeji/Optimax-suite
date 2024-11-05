@@ -162,6 +162,19 @@ html {
   font-size: 18px;
   font-weight: 600;
 }
+.tech {
+  animation: float 2s infinite ease-in-out;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(3px);
+  }
+}
 
 .red p {
   font-size: 10px;
