@@ -1,3 +1,4 @@
+import { Router } from '@angular/router';
 import { TawkService } from './tawk.service';
 import { Component } from '@angular/core';
 
@@ -9,5 +10,10 @@ import { Component } from '@angular/core';
 export class AppComponent {
   title = 'ERP_landingPage';
 
-  constructor(private tawkService: TawkService) {}
+  constructor(private tawkService: TawkService, private router: Router) {}
+
+
+  hideLayout(): boolean {
+    return this.router.url === '/get-started';
+  }
 }

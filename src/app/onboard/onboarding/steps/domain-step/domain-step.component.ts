@@ -1,0 +1,71 @@
+import { Component, EventEmitter, Output } from '@angular/core';
+import { FormGroup, FormBuilder, Validators } from '@angular/forms';
+import { debounceTime, switchMap, of } from 'rxjs';
+import { OnboardingService } from '../../onboarding.service';
+
+@Component({
+  selector: 'app-domain-step',
+  templateUrl: './domain-step.component.html',
+  styleUrl: './domain-step.component.scss'
+})
+export class DomainStepComponent {
+  @Output() completed = new EventEmitter<void>();
+  @Output() back = new EventEmitter<void>();
+
+
+// @Output() domainSelected = new EventEmitter<string>();
+  domainForm: FormGroup;
+  domainAvailable: boolean | null = null;
+  loading = false;
+
+  constructor(private fb: FormBuilder, private onboardingService: OnboardingService) {
+    this.domainForm = this.fb.group({
+      domain: ['', [
+        Validators.required,
+        Validators.pattern('^[a-z0-9-]+$'), // lowercase, numbers, hyphen only
+        Validators.minLength(3)
+      ]]
+    });
+
+    this.domainForm.get('domain')?.valueChanges
+      .pipe(
+        debounceTime(500),
+        switchMap(value => {
+          if (this.domainForm.get('domain')?.valid) {
+            this.loading = true;
+            return this.onboardingService.checkAvailability(value);
+          }
+          return of(null);
+        })
+      )
+      .subscribe(res => {
+        this.loading = false;
+        this.domainAvailable = res;
+      });
+
+       const business = this.onboardingService.business();
+  if (business) {
+    this.domainForm.patchValue({
+      domain: business.companyName
+    });
+  } 
+  }
+
+  // submit() {
+  //   if (this.domainForm.valid && this.domainAvailable) {
+  //     this.domainSelected.emit(this.domainForm.value.domain);
+  //   }
+  // }
+
+  submit() {
+  
+    if (this.domainForm.valid && this.domainAvailable) {;
+    this.onboardingService.domain.set(this.domainForm.value.domain as any);
+    this.completed.emit();
+  } else return
+  }
+
+  goBack(){
+    this.back.emit();
+  }
+}
