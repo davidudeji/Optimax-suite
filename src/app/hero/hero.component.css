@@ -54,6 +54,23 @@
   background-color: #0056b3;
 }
 
+.inq-button {
+  padding: 10px 20px;
+  font-size: 1.2rem;
+  color: #007bff;
+  border: 2px solid #007bff;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  margin-top: 10px;
+  width: fit-content; /* Adjust the width to fit the content */
+  align-self: flex-start; /* Align the button to the start of the flex container */
+}
+
+/* .start-button:hover {
+  background-color: #0056b3;
+} */
+
 .right {
   flex: 1;
   display: flex;

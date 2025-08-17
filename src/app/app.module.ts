@@ -49,7 +49,7 @@ import { ProcurementitemsComponent } from './procurementitems/procurementitems.c
 import { ProcurementfaqComponent } from './procurementfaq/procurementfaq.component';
 import { ContactmapComponent } from './contactmap/contactmap.component';
 import { NgSelectModule } from '@ng-select/ng-select';
-import { FormsModule } from '@angular/forms';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { ContactUsComponent } from './contact-us/contact-us.component';
 import { TestimonialCarouselComponent } from './testimonial-carousel/testimonial-carousel.component';
 import { AccountComponent } from './account/account.component';
@@ -77,6 +77,10 @@ import { ExpenselistComponent } from './expenselist/expenselist.component';
 import { ResourcesitemComponent } from './resourcesitem/resourcesitem.component';
 import { BlogComponent } from './blog/blog.component';
 import { BloghomeComponent } from './bloghome/bloghome.component';
+import { OnboardingComponent } from './onboard/onboarding/onboarding.component';
+import { BusinessInfoStepComponent } from './onboard/onboarding/steps/business-info-step/business-info-step.component';
+import { DomainStepComponent } from './onboard/onboarding/steps/domain-step/domain-step.component';
+import { SuperAdminStepComponent } from './onboard/onboarding/steps/super-admin-step/super-admin-step.component';
 
 @NgModule({
   declarations: [
@@ -150,6 +154,10 @@ import { BloghomeComponent } from './bloghome/bloghome.component';
     ResourcesitemComponent,
     BlogComponent,
     BloghomeComponent,
+    OnboardingComponent,
+    BusinessInfoStepComponent,
+    DomainStepComponent,
+    SuperAdminStepComponent
   ],
   imports: [
     BrowserModule,
@@ -157,6 +165,7 @@ import { BloghomeComponent } from './bloghome/bloghome.component';
     AppRoutingModule,
     SubscribeComponent,
     ContactmapComponent,
+    ReactiveFormsModule,
     // ContactUsComponent,
     NgSelectModule,
     HttpClientModule,
