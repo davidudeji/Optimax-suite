@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 
 @Component({
   selector: 'app-signup',
@@ -41,6 +41,9 @@ export class SignupComponent implements OnInit {
       return;
     }
 
+     const headers = new HttpHeaders({
+    'X-Tenant-ID': 'ApiKey fefb4b28df82025b62362bce051d41a2',
+    });
     this.http
       .post('https://be.optimaxsuites.com/x/api/v2/auth/signup', {
         username: this.contact.Username,

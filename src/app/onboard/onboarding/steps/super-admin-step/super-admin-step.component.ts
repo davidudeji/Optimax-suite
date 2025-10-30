@@ -1,5 +1,7 @@
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Component, EventEmitter, Output } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { BusinessInfo, DomainInfo, OnboardingService } from '../../onboarding.service';
 
 @Component({
   selector: 'app-super-admin-step',
@@ -22,8 +24,10 @@ export class SuperAdminStepComponent {
     hasSpecialChar: false
   };
 
+  business: BusinessInfo | null = {} as BusinessInfo
+  domain: any =""
 
-  constructor(private fb: FormBuilder){
+  constructor(private fb: FormBuilder, private http: HttpClient, private onboardingService: OnboardingService){
      this.authForm = this.fb.group({
       email: [null, [Validators.email, Validators.required]],
           username: ['', [
@@ -37,6 +41,12 @@ export class SuperAdminStepComponent {
       this.authForm.get('password')?.valueChanges.subscribe(password => {
       this.updatePasswordValidation(password || '');
     });
+
+    this.business = this.onboardingService.business();
+    this.domain = this.onboardingService.domain();
+
+
+    console.log(this.business, this.domain)
   }
 
    private updatePasswordValidation(password: string) {
@@ -49,6 +59,48 @@ export class SuperAdminStepComponent {
 
   submit(){
 
+     const headers = new HttpHeaders({
+    'X-Tenant-ID': this.domain?.toLowerCase() || ''
+    });
+    const body = {
+        username: this.authForm.value.username,
+        email: this.authForm.value.email,
+        password: this.authForm.value.password,
+        apiKey: 'ApiKey b784e00442334be0497f434d2a4cbefd',
+        project: 'ERP',
+        upi: {
+          fullname: this.business?.fullName,
+          email: this.business?.email,
+          phoneNumber: this.business?.phoneNumber,
+          username: this.authForm.value.username,
+          city: this.business?.city,
+          state: this.business?.state,
+          country: this.business?.country,
+          profileImage: this.business?.profileImage || '',
+          address: this.business?.address,
+          clientType: this.business?.clientType,
+          companyName: this.business?.companyName,
+          industry: this.business?.industry,
+          bio: this.business?.bio,
+          postalCode: this.business?.postalCode,
+          currency: this.business?.currency,
+          language: this.business?.language,
+          timeZone: this.business?.timeZone
+        }
+      }
+
+    this.http
+      .post('https://be.optimaxsuites.com/x/api/v2/auth/signup', body, {headers})
+      .subscribe({
+        next: (response: any) => {
+          // this.message = `Successfully signed up as ${this.contact.Username}`;
+        },
+        error: (error) => {
+          // this.message = `Sign Up failed: ${
+          //   error.error.message || error.message
+          // }`;
+        },
+      });
   }
 
   togglePasswordVisibility(){
