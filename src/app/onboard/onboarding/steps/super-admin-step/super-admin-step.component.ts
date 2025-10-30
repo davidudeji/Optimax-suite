@@ -94,6 +94,7 @@ export class SuperAdminStepComponent {
       .subscribe({
         next: (response: any) => {
           // this.message = `Successfully signed up as ${this.contact.Username}`;
+          this.onboardingService.isSuccessful();
         },
         error: (error) => {
           // this.message = `Sign Up failed: ${
@@ -101,6 +102,10 @@ export class SuperAdminStepComponent {
           // }`;
         },
       });
+
+    // console.log(body)
+    //       this.onboardingService.isSuccessful();
+
   }
 
   togglePasswordVisibility(){

@@ -1,4 +1,4 @@
-<div class="flex max-h-screen h-screen w-full">
+<div class="flex max-h-screen h-screen w-full" >
   
 
     <!-- <img src="assets/9874e776-bd80-4270-b110-7ec12ea93a60.png" alt="" class="w-[45%] rounded-r-2xl h-auto max-h-screen"> -->
@@ -9,7 +9,7 @@
 
 
   <div class="bg-gray-100 h-screen w-[65%]">
-     <div class=" bg-gray-100 flex flex-col items-center py-10 justify-center h-screen">
+     <div class=" bg-gray-100 flex flex-col items-center py-10 justify-center h-screen" *ngIf="!isSucessful()">
       
        <div class="relative mb-6 w-[85%]">
   <!-- Background Line with Gradient -->
@@ -86,6 +86,48 @@
     </div>
    
   
+<div *ngIf="isSucessful()">
+
+<div class="flex flex-col items-center justify-center min-h-screen bg-gray-50 text-center p-8">
+  <!-- Success Icon -->
+  <div class="flex items-center justify-center bg-green-100 rounded-full w-24 h-24 mb-6 animate-bounce">
+    <svg xmlns="http://www.w3.org/2000/svg" 
+         fill="none" viewBox="0 0 24 24" stroke-width="2" 
+         stroke="currentColor" 
+         class="w-12 h-12 text-green-600">
+      <path stroke-linecap="round" stroke-linejoin="round" 
+            d="M5 13l4 4L19 7" />
+    </svg>
+  </div>
+
+  <!-- Main Message -->
+  <h1 class="text-3xl font-semibold text-gray-800 mb-3">
+    Registration Successful!
+  </h1>
+  
+  <p class="text-gray-600 text-base max-w-md mb-6">
+    We’ve sent a confirmation link to your email address.  
+    Please check your inbox (and spam folder) to verify your account before continuing.
+  </p>
+
+  <!-- Email Illustration -->
+  <img src="https://cdn.pixabay.com/photo/2015/11/03/09/03/at-1019990_640.jpg" alt="Email Sent Illustration" class="w-64 mb-8">
+
+  <!-- Button -->
+  <button 
+    (click)="goToMail()"
+    class="px-6 py-3 bg-customBlue text-white my-1 rounded-xl font-medium hover:bg-customBlueHover transition">
+    Open My Email App
+  </button>
+
+  <!-- Optional: Resend -->
+  <p class="mt-6 text-sm text-gray-500">
+    Didn’t get the email? 
+    <a href="#" class="text-customBlue hover:underline font-medium">Resend Confirmation</a>
+  </p>
+</div>
+
+</div>
 </div>
 
 

@@ -33,6 +33,7 @@ export class OnboardingService {
   domain = signal<DomainInfo | null>(null);
   superAdmin = signal<SuperAdminInfo | null>(null);
   tenantId = signal<string | null>(null);
+  success = signal<boolean>(false);
 
   isComplete = computed(() => !!(this.business() && this.domain() && this.superAdmin() && this.tenantId()));
   constructor(private http: HttpClient) {}
@@ -49,6 +50,10 @@ export class OnboardingService {
         map(res => res.available),
         catchError(() => of(true))
       );
+  }
+
+  isSuccessful() {
+     this.success.set(true)
   }
 }
 
