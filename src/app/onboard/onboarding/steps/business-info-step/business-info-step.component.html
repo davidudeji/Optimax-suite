@@ -20,9 +20,15 @@
         <input 
           type="email" 
           formControlName="email" 
+           [class.border-red-500]="f.email.touched && f.email.invalid"
           class="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all duration-200 placeholder-gray-400" 
           placeholder="ademola@example.com"
         />
+          <div *ngIf="f.email.touched && f.email.invalid" class="text-red-500 text-sm mt-1">
+    <span *ngIf="f.email.errors?.['required']">Email is required.</span>
+    <span *ngIf="f.email.errors?.['email']">Invalid email format.</span>
+  </div>
+
       </div>
       
       <div class="space-y-2">
@@ -32,9 +38,15 @@
         <input 
           type="tel" 
           formControlName="phoneNumber" 
+           [class.border-red-500]="f.phoneNumber.touched && f.phoneNumber.invalid"
           class="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all duration-200 placeholder-gray-400" 
           placeholder="+2349011234567"
         />
+          <div *ngIf="f.phoneNumber.touched && f.phoneNumber.invalid" class="text-red-500 text-sm mt-1">
+    <span *ngIf="f.phoneNumber.errors?.['required']">Phone Number is required.</span>
+    <span *ngIf="f.phoneNumber.errors?.['phoneNumber']">Invalid phone number format.</span>
+  </div>
+
       </div>
       
       <div class="space-y-2 lg:col-span-2">
@@ -44,9 +56,14 @@
         <input 
           type="text" 
           formControlName="address" 
+           [class.border-red-500]="f.address.touched && f.address.invalid"
           class="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all duration-200 placeholder-gray-400" 
           placeholder="23 Oladipo diya Street, Giwa street"
         />
+          <div *ngIf="f.address.touched && f.address.invalid" class="text-red-500 text-sm mt-1">
+    <span *ngIf="f.address.errors?.['required']">address is required.</span>
+  </div>
+
       </div>
       
       <div class="space-y-2">
@@ -58,9 +75,14 @@
           [items]="countries"
           bindLabel="name"
           bindValue="name"
+           [class.border-red-500]="f.country.touched && f.country.invalid"
           (change)="onCountrySelect($event)"
           class="ng-select-custom"
         ></ng-select>
+          <div *ngIf="f.country.touched && f.country.invalid" class="text-red-500 text-sm mt-1">
+    <span *ngIf="f.country.errors?.['required']">country is required.</span>
+  </div>
+
       </div>
       
       <div class="space-y-2">
@@ -72,9 +94,14 @@
           [items]="states"
           bindLabel="name"
           bindValue="name"
+           [class.border-red-500]="f.state.touched && f.state.invalid"
           (change)="onStateSelect($event)"
           class="ng-select-custom"
         ></ng-select>
+          <div *ngIf="f.state.touched && f.state.invalid" class="text-red-500 text-sm mt-1">
+    <span *ngIf="f.state.errors?.['required']">state is required.</span>
+  </div>
+
       </div>
       
       <div class="space-y-2">
@@ -85,9 +112,14 @@
           formControlName="city"
           [items]="cities"
           bindLabel="name"
+           [class.border-red-500]="f.city.touched && f.city.invalid"
           bindValue="name"
           class="ng-select-custom"
         ></ng-select>
+          <div *ngIf="f.city.touched && f.city.invalid" class="text-red-500 text-sm mt-1">
+    <span *ngIf="f.city.errors?.['required']">city is required.</span>
+  </div>
+
       </div>
       
       <div class="space-y-2">
@@ -97,9 +129,14 @@
         <input 
           type="text" 
           formControlName="postalCode" 
+           [class.border-red-500]="f.postalCode.touched && f.postalCode.invalid"
           class="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all duration-200 placeholder-gray-400" 
           placeholder="900210"
         />
+          <div *ngIf="f.postalCode.touched && f.postalCode.invalid" class="text-red-500 text-sm mt-1">
+    <span *ngIf="f.postalCode.errors?.['required']">postal code is required.</span>
+  </div>
+
       </div>
     </div>
   </section>
@@ -123,9 +160,14 @@
           formControlName="industry" 
           [items]="industries" 
           bindLabel="name" 
+           [class.border-red-500]="f.industry.touched && f.industry.invalid"
           bindValue="name"
           class="ng-select-custom"
         ></ng-select>
+          <div *ngIf="f.industry.touched && f.industry.invalid" class="text-red-500 text-sm mt-1">
+    <span *ngIf="f.industry.errors?.['required']">industry is required.</span>
+  </div>
+
       </div>
       
       <div class="space-y-2">
@@ -135,9 +177,14 @@
         <input 
           type="text" 
           formControlName="companyName" 
+           [class.border-red-500]="f.companyName.touched && f.companyName.invalid"
           class="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all duration-200 placeholder-gray-400" 
           placeholder="Your Company Ltd."
         />
+          <div *ngIf="f.companyName.touched && f.companyName.invalid" class="text-red-500 text-sm mt-1">
+    <span *ngIf="f.companyName.errors?.['required']">company name is required.</span>
+  </div>
+
       </div>
       
       <div class="space-y-2">
@@ -146,9 +193,14 @@
         </label>
         <ng-select 
           formControlName="clientType" 
+           [class.border-red-500]="f.clientType.touched && f.clientType.invalid"
           [items]="['Company', 'Client', 'Individual', 'Group']"
           class="ng-select-custom"
         ></ng-select>
+          <div *ngIf="f.clientType.touched && f.clientType.invalid" class="text-red-500 text-sm mt-1">
+    <span *ngIf="f.clientType.errors?.['required']">client type is required.</span>
+  </div>
+
       </div>
     </div>
     
@@ -159,9 +211,14 @@
       <textarea 
         rows="4" 
         formControlName="bio" 
+         [class.border-red-500]="f.bio.touched && f.bio.invalid"
         class="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all duration-200 placeholder-gray-400 resize-none" 
         placeholder="Tell us about yourself and your business goals..."
       ></textarea>
+        <div *ngIf="f.bio.touched && f.bio.invalid" class="text-red-500 text-sm mt-1">
+    <span *ngIf="f.bio.errors?.['required']">bio is required.</span>
+  </div>
+
     </div>
   </section>
 
@@ -184,9 +241,14 @@
           formControlName="currency" 
           [items]="currencies" 
           bindLabel="label" 
+           [class.border-red-500]="f.currency.touched && f.currency.invalid"
           bindValue="code"
           class="ng-select-custom"
         ></ng-select>
+          <div *ngIf="f.currency.touched && f.currency.invalid" class="text-red-500 text-sm mt-1">
+    <span *ngIf="f.currency.errors?.['required']">currency is required.</span>
+  </div>
+
       </div>
       
       <div class="space-y-2">
@@ -196,8 +258,13 @@
         <ng-select 
           formControlName="language" 
           [items]="languages"
+           [class.border-red-500]="f.language.touched && f.language.invalid"
           class="ng-select-custom"
         ></ng-select>
+          <div *ngIf="f.language.touched && f.language.invalid" class="text-red-500 text-sm mt-1">
+    <span *ngIf="f.language.errors?.['required']">language is required.</span>
+  </div>
+
       </div>
       
       <div class="space-y-2">
@@ -207,10 +274,15 @@
         <ng-select 
           formControlName="timeZone" 
           [items]="timeZones" 
+           [class.border-red-500]="f.timeZone.touched && f.timeZone.invalid"
           bindLabel="label" 
           bindValue="value"
           class="ng-select-custom"
         ></ng-select>
+          <div *ngIf="f.timeZone.touched && f.timeZone.invalid" class="text-red-500 text-sm mt-1">
+    <span *ngIf="f.timeZone.errors?.['required']">time zone is required.</span>
+  </div>
+
       </div>
     </div>
   </section>

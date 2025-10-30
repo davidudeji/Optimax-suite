@@ -16,6 +16,7 @@ export class BusinessInfoStepComponent {
   countries: Country[] = countriesData;
   states: any[] = [];
   cities: any[] = [];
+  
 
   industries: any[] = [
     { id: 1, name: 'Retail' },
@@ -100,6 +101,10 @@ export class BusinessInfoStepComponent {
   ngOnDestroy() {
   this.ob.business.set(this.form.value as any);
 }
+
+  get f() {
+    return this.form.controls;
+  }
 
   onImageUpload(event: Event) {
   const file = (event.target as HTMLInputElement).files?.[0];
