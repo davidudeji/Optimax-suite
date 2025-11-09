@@ -1,10 +1,102 @@
-<div class="flex max-h-screen h-screen w-full" >
+<div class="flex max-h-screen h-screen overflow-hidden w-full" >
   
 
     <!-- <img src="assets/9874e776-bd80-4270-b110-7ec12ea93a60.png" alt="" class="w-[45%] rounded-r-2xl h-auto max-h-screen"> -->
 
-  <div class="bg-customBlue rounded-r-2xl h-screen w-[45%] flex justify-center items-center">
+  <div class="bg-customBlue rounded-r-2xl h-screen max-h-screen w-[45%] px-16 flex justify-center items-center">
+     <div class="flex flex-col items-center text-center px-6 py-8  text-gray-800">
     <img src="assets/logo.PNG" alt="" class="w-auto h-auto">
+
+  <!-- <h1 class="text-5xl font-bold text-green-600 mb-2">Optimax ERP</h1> -->
+  <p class="text-gray-200 text-xl mb-6">
+    All your business operations - <br class="sm:hidden" /> in one smart platform
+  </p>
+
+  <!-- Central Icon -->
+  <div class="mb-8">
+    <div class="w-14 h-14 rounded-full bg-green-100 flex items-center justify-center">
+      <svg xmlns="http://www.w3.org/2000/svg" class="w-20 h-20 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <circle cx="12" cy="12" r="3" />
+        <path d="M12 5v2m0 10v2m7-7h-2M7 12H5m10.5 5.5l1.5 1.5m-9-9L6 6m12 0l-1.5 1.5m-9 9L6 18" />
+      </svg>
+    </div>
+  </div>
+
+  <!-- Features grid -->
+  <div class="grid sm:grid-cols-3 lg:grid-cols-2 gap-7 max-w-5xl">
+    <div class="bg-green-100 rounded-xl py-4 w-80 shadow-sm hover:shadow-md transition">
+      <div class="flex justify-center mb-3">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path d="M3 3h18v18H3z" />
+        </svg>
+      </div>
+      <h3 class="font-semibold text-lg">Inventory Management</h3>
+      <p class="text-gray-600  mt-2">Track and control stock in <br> real time</p>
+    </div>
+
+    <div class="bg-green-100 rounded-xl py-4 w-80 shadow-sm hover:shadow-md transition">
+      <div class="flex justify-center mb-3">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path d="M12 11c1.657 0 3-1.343 3-3S13.657 5 12 5s-3 1.343-3 3 1.343 3 3 3zM5 21h14v-2a7 7 0 10-14 0v2z" />
+        </svg>
+      </div>
+      <h3 class="font-semibold text-lg">Human Resources</h3>
+      <p class="text-gray-600  mt-2">Simplify employee data & <br> payroll</p>
+    </div>
+
+    <div class="bg-green-100 rounded-xl py-4 w-80 shadow-sm hover:shadow-md transition">
+      <div class="flex justify-center mb-3">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path d="M12 8v8m0 0l-3-3m3 3l3-3M4 4h16v16H4z" />
+        </svg>
+      </div>
+      <h3 class="font-semibold text-lg">Finance</h3>
+      <p class="text-gray-600  mt-2">Automate accounting and <br> expense tracking</p>
+    </div>
+
+    <div class="bg-green-100 rounded-xl py-4 w-80 shadow-sm hover:shadow-md transition">
+      <div class="flex justify-center mb-3">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path d="M8 10h8M8 14h6m-6 4h8M4 6h16v12H4z" />
+        </svg>
+      </div>
+      <h3 class="font-semibold text-lg">CRM</h3>
+      <p class="text-gray-600  mt-2">Build lasting customer <br> relationships</p>
+    </div>
+
+    <div class="bg-green-100 rounded-xl py-4 w-80 shadow-sm hover:shadow-md transition">
+      <div class="flex justify-center mb-3">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path d="M3 3h18v18H3z" />
+        </svg>
+      </div>
+      <h3 class="font-semibold text-lg">Sales</h3>
+      <p class="text-gray-600  mt-2">Manage orders, billing & <br> performance</p>
+    </div>
+
+    <div class="bg-green-100 rounded-xl py-4 w-80 shadow-sm hover:shadow-md transition">
+      <div class="flex justify-center mb-3">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+      </div>
+      <h3 class="font-semibold text-lg">Supply Chain</h3>
+      <p class="text-gray-600  mt-2">Streamline sourcing &  <br> logistics</p>
+    </div>
+  </div>
+
+  <!-- Bottom section -->
+  <div class="mt-8 flex items-center justify-center gap-3 bg-green-100 rounded-xl px-6 py-3">
+    <svg xmlns="http://www.w3.org/2000/svg" class="w-16 h-16 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path d="M4 17h4v2H4zm6-4h4v6h-4zm6-8h4v14h-4z" />
+    </svg>
+    <p class="text-gray-700 text-left font-medium">
+      Real-time Data. Smarter Decisions. <br> Improved Efficiency.
+    </p>
+  </div>
+
+  <p class="text-sm text-gray-200 mt-2">www.optimaxsuites.com</p>
+</div>
   </div> 
 
 
