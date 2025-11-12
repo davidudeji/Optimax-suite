@@ -15,6 +15,8 @@ export class SuperAdminStepComponent {
   errorMessage = '';
   isLoading = false;
   showPassword = false;
+  captchaVerified = false;
+
 
   passwordValidation = {
     minLength: false,
@@ -35,7 +37,9 @@ export class SuperAdminStepComponent {
             Validators.pattern('^[a-z0-9-]+$'),
             Validators.minLength(3)
           ]],
-          password: [null, Validators.required]
+          password: [null, Validators.required],
+          recaptcha: ['', Validators.required],
+
         });
 
       this.authForm.get('password')?.valueChanges.subscribe(password => {
@@ -56,7 +60,10 @@ export class SuperAdminStepComponent {
     this.passwordValidation.hasNumbers = /[0-9]/.test(password);
     this.passwordValidation.hasSpecialChar = /[^A-Za-z0-9]/.test(password);
   }
-
+onCaptchaResolved(token: string | null) {
+    this.captchaVerified = !!token;
+    this.authForm.patchValue({ recaptcha: token });
+  }
   submit(){
 
      const headers = new HttpHeaders({

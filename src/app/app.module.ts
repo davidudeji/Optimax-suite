@@ -81,6 +81,8 @@ import { OnboardingComponent } from './onboard/onboarding/onboarding.component';
 import { BusinessInfoStepComponent } from './onboard/onboarding/steps/business-info-step/business-info-step.component';
 import { DomainStepComponent } from './onboard/onboarding/steps/domain-step/domain-step.component';
 import { SuperAdminStepComponent } from './onboard/onboarding/steps/super-admin-step/super-admin-step.component';
+import { RecaptchaModule } from 'ng-recaptcha';
+import { RECAPTCHA_V3_SITE_KEY, RecaptchaV3Module } from "ng-recaptcha";
 
 @NgModule({
   declarations: [
@@ -169,8 +171,10 @@ import { SuperAdminStepComponent } from './onboard/onboarding/steps/super-admin-
     // ContactUsComponent,
     NgSelectModule,
     HttpClientModule,
+    RecaptchaModule,
+    RecaptchaV3Module
   ],
-  providers: [],
+  providers: [{ provide: RECAPTCHA_V3_SITE_KEY, useValue: "6LdoOAosAAAAAJ0HNQztpmK1jIS1NLdZtxjY2V8x" }],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   bootstrap: [AppComponent],
 })
