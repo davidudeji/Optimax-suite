@@ -11,7 +11,7 @@
       <p class="text-2xl text-gray-600 opacity-70">.optimaxsuites.com</p>
     </div>
 
-    <div *ngIf="domainForm.get('domain')?.dirty" class="w-full text-center">
+    <div *ngIf="domainForm.get('domain')?.value" class="w-full text-center">
       <p *ngIf="loading" class="text-blue-500 text-sm">Checking availability...</p>
       <p *ngIf="!loading && domainAvailable === true" class="text-green-500 text-sm">
         ✅ Domain is available

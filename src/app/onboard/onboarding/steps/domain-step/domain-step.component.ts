@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Output } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { FormGroup, FormBuilder, Validators } from '@angular/forms';
 import { debounceTime, switchMap, of, distinctUntilChanged } from 'rxjs';
 import { OnboardingService } from '../../onboarding.service';
@@ -8,7 +8,7 @@ import { OnboardingService } from '../../onboarding.service';
   templateUrl: './domain-step.component.html',
   styleUrl: './domain-step.component.scss'
 })
-export class DomainStepComponent {
+export class DomainStepComponent implements OnInit {
   @Output() completed = new EventEmitter<void>();
   @Output() back = new EventEmitter<void>();
 
@@ -19,6 +19,7 @@ export class DomainStepComponent {
   loading = false;
 
   constructor(private fb: FormBuilder, private onboardingService: OnboardingService) {
+this.loading = true;
     this.domainForm = this.fb.group({
       domain: ['', [
         Validators.required,
@@ -26,6 +27,16 @@ export class DomainStepComponent {
         Validators.minLength(3)
       ]]
     });
+
+      const business = this.onboardingService.business();
+       if (business) {
+          const sanitized = business.companyName
+            .split(' ')[0]
+            .toLowerCase()
+            .replace(/[^a-z0-9-]/g, '');
+
+          this.domainForm.patchValue({ domain: sanitized });
+        }
 
     this.domainForm.get('domain')?.valueChanges
       .pipe(
@@ -44,15 +55,21 @@ export class DomainStepComponent {
         this.domainAvailable = res;
       });
 
-       const business = this.onboardingService.business();
-       if (business) {
-          const sanitized = business.companyName
-            .split(' ')[0]
-            .toLowerCase()
-            .replace(/[^a-z0-9-]/g, '');
+    // const domainValue = this.domainForm.get('domain')?.value;
 
-          this.domainForm.patchValue({ domain: sanitized });
-        }
+    //   if (!domainValue) {
+    //     this.loading = false 
+    //     return
+    //   }
+
+    //   if (this.domainForm.get('domain')?.valid) {
+    //     this.onboardingService.checkAvailability(domainValue)
+    //       .subscribe(res => {
+    //         this.loading = false;
+    //         this.domainAvailable = res;
+    //       });
+
+    //   }
   
   }
 
@@ -61,6 +78,27 @@ export class DomainStepComponent {
   //     this.domainSelected.emit(this.domainForm.value.domain);
   //   }
   // }
+
+  ngOnInit() {
+    this.loading = true;
+
+  const domainValue = this.domainForm.get('domain')?.value;
+
+  if (!domainValue) {
+    this.loading = false 
+    return
+  }
+
+  if (this.domainForm.get('domain')?.valid) {
+    this.onboardingService.checkAvailability(domainValue)
+      .subscribe(res => {
+        this.loading = false;
+        this.domainAvailable = res;
+      });
+
+  }
+}
+
 
   submit() {
   

@@ -1,5 +1,5 @@
-import { Component, EventEmitter, Output } from '@angular/core';
-import { Validators, FormBuilder } from '@angular/forms';
+import { Component, EventEmitter, OnInit, Output } from '@angular/core';
+import { Validators, FormBuilder, ValidatorFn, AbstractControl, ValidationErrors } from '@angular/forms';
 import { OnboardingService } from '../../onboarding.service';
 import { countriesData } from '../../../core/country-data';
 import { Country } from '../../../domain/country-data.model';
@@ -9,7 +9,7 @@ import { Country } from '../../../domain/country-data.model';
   templateUrl: './business-info-step.component.html',
   styleUrl: './business-info-step.component.scss'
 })
-export class BusinessInfoStepComponent {
+export class BusinessInfoStepComponent  {
   @Output() completed = new EventEmitter<void>();
  defaultImage = 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTr3jhpAFYpzxx39DRuXIYxNPXc0zI5F6IiMQ&s';
 
@@ -58,7 +58,7 @@ export class BusinessInfoStepComponent {
       username: [ ""],
       profileImage: [''],
       email: ['', [Validators.email, Validators.required]],
-      phoneNumber: ['', Validators.required],
+      phoneNumber: ['', [Validators.required, this.phoneNumberValidator()]],
       address: ['', Validators.required],
       country: ['', Validators.required],
       state: ['', Validators.required],
@@ -118,6 +118,22 @@ export class BusinessInfoStepComponent {
     };
     reader.readAsDataURL(file);
   }
+}
+
+allowNumbersOnly(event: KeyboardEvent) {
+  const charCode = event.key;
+  // Allow only digits and '+' at the start
+  if (!/[\d+]/.test(charCode)) {
+    event.preventDefault();
+  }
+}
+
+ phoneNumberValidator(): ValidatorFn {
+  return (control: AbstractControl): ValidationErrors | null => {
+    const value = control.value;
+    const valid = /^\d+$/.test(value); // only digits
+    return valid ? null : { phoneNumber: true };
+  };
 }
 
   submit() {

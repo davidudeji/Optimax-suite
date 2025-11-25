@@ -46,15 +46,17 @@
           Phone Number <span class="text-red-500">*</span>
         </label>
         <input 
-          type="tel" 
+          type="phone" 
           formControlName="phoneNumber" 
            [class.border-red-500]="f.phoneNumber.touched && f.phoneNumber.invalid"
           class="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all duration-200 placeholder-gray-400" 
           placeholder="+2349011234567"
+          (keypress)="allowNumbersOnly($event)"
+
         />
           <div *ngIf="f.phoneNumber.touched && f.phoneNumber.invalid" class="text-red-500 text-sm mt-1">
     <span *ngIf="f.phoneNumber.errors?.['required']">Phone Number is required.</span>
-    <span *ngIf="f.phoneNumber.errors?.['phoneNumber']">Invalid phone number format.</span>
+    <!-- <span *ngIf="f.phoneNumber.errors?.['phoneNumber']">Invalid phone number format.</span> -->
   </div>
 
       </div>
