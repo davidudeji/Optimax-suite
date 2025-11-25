@@ -92,7 +92,8 @@ onCaptchaResolved(token: string | null) {
           postalCode: this.business?.postalCode,
           currency: this.business?.currency,
           language: this.business?.language,
-          timeZone: this.business?.timeZone
+          timeZone: this.business?.timeZone,
+          domain: this.domain?.toLowerCase() || ''
         }
       }
 

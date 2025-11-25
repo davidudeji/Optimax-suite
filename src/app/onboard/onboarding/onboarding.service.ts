@@ -44,13 +44,18 @@ export class OnboardingService {
     this.tenantId.set(null);
   }
 
-   checkAvailability(domain: string): Observable<boolean> {
-    return this.http.get<{ available: boolean }>(`/api/check-domain?name=${domain}`)
-      .pipe(
-        map(res => res.available),
-        catchError(() => of(true))
-      );
+  checkAvailability(domain: string): Observable<boolean> {
+    const url = `https://be.optimaxsuites.com/x/api/v2/us/ur/get/tenant/domain/${domain}`;
+
+    return this.http.get<any>(url).pipe(
+      map(res => {
+        return res && res.id ? false : true;
+      }),
+      catchError(() => of(true))
+    );
   }
+
+
 
   isSuccessful() {
      this.success.set(true)

@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Output } from '@angular/core';
 import { FormGroup, FormBuilder, Validators } from '@angular/forms';
-import { debounceTime, switchMap, of } from 'rxjs';
+import { debounceTime, switchMap, of, distinctUntilChanged } from 'rxjs';
 import { OnboardingService } from '../../onboarding.service';
 
 @Component({
@@ -22,7 +22,7 @@ export class DomainStepComponent {
     this.domainForm = this.fb.group({
       domain: ['', [
         Validators.required,
-        Validators.pattern('^[a-z0-9-]+$'), // lowercase, numbers, hyphen only
+        Validators.pattern('^[a-z0-9-]+$'),
         Validators.minLength(3)
       ]]
     });
@@ -30,6 +30,7 @@ export class DomainStepComponent {
     this.domainForm.get('domain')?.valueChanges
       .pipe(
         debounceTime(500),
+        distinctUntilChanged(),
         switchMap(value => {
           if (this.domainForm.get('domain')?.valid) {
             this.loading = true;
@@ -44,11 +45,15 @@ export class DomainStepComponent {
       });
 
        const business = this.onboardingService.business();
-  if (business) {
-    this.domainForm.patchValue({
-      domain: business.companyName
-    });
-  } 
+       if (business) {
+          const sanitized = business.companyName
+            .split(' ')[0]
+            .toLowerCase()
+            .replace(/[^a-z0-9-]/g, '');
+
+          this.domainForm.patchValue({ domain: sanitized });
+        }
+  
   }
 
   // submit() {
@@ -68,4 +73,9 @@ export class DomainStepComponent {
   goBack(){
     this.back.emit();
   }
+
+  get domain() {
+    return this.domainForm.get('domain');
+  }
+
 }

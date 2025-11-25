@@ -20,6 +20,14 @@
         ❌ Domain is taken
       </p>
     </div>
+
+    <div *ngIf="domainForm.get('domain')?.touched && domainForm.get('domain')?.invalid" class="text-red-500 text-sm mt-1">
+      <span *ngIf="domainForm.get('domain')?.errors?.['pattern']">
+        Domain must contain only lowercase letters, numbers, and hyphens.
+      </span>
+    </div>
+
+
   </div>
 
   <div class="flex gap-5 justify-center pt-6">
