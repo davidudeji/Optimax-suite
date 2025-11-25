@@ -8,7 +8,7 @@ import { OnboardingService } from './onboarding.service';
 })
 export class OnboardingComponent {
   steps = [{name: 'Business Registration', label: "Register your business details"}, {name: 'Domain Selection', label: "Choose your domain name"}, {name: 'Super Admin Setup', label: "Create your admin account"}];
-  step = signal(2);
+  step = signal(1);
   submitting = signal(false);
   Math = Math
 
