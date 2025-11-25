@@ -16,7 +16,7 @@ export class SuperAdminStepComponent {
   isLoading = false;
   showPassword = false;
   captchaVerified = false;
-
+  message = '';
 
   passwordValidation = {
     minLength: false,
@@ -37,7 +37,7 @@ export class SuperAdminStepComponent {
             Validators.pattern('^[a-z0-9-]+$'),
             Validators.minLength(3)
           ]],
-          password: [null, Validators.required],
+          password: [null, [Validators.required, this.strongPasswordValidator]],
           recaptcha: ['', Validators.required],
 
         });
@@ -60,12 +60,26 @@ export class SuperAdminStepComponent {
     this.passwordValidation.hasNumbers = /[0-9]/.test(password);
     this.passwordValidation.hasSpecialChar = /[^A-Za-z0-9]/.test(password);
   }
+
+strongPasswordValidator(control: any) {
+  const value = control.value || '';
+
+  const valid =
+    value.length >= 8 &&
+    /[A-Z]/.test(value) &&
+    /[a-z]/.test(value) &&
+    /[0-9]/.test(value) &&
+    /[^A-Za-z0-9]/.test(value);
+
+  return valid ? null : { weakPassword: true };
+}
+
 onCaptchaResolved(token: string | null) {
     this.captchaVerified = !!token;
     this.authForm.patchValue({ recaptcha: token });
   }
   submit(){
-
+    this.isLoading = true
      const headers = new HttpHeaders({
     'X-Tenant-ID': this.domain?.toLowerCase() || ''
     });
@@ -101,13 +115,15 @@ onCaptchaResolved(token: string | null) {
       .post('https://be.optimaxsuites.com/x/api/v2/auth/signup', body, {headers})
       .subscribe({
         next: (response: any) => {
+          this.isLoading = false; 
           // this.message = `Successfully signed up as ${this.contact.Username}`;
           this.onboardingService.isSuccessful();
         },
         error: (error) => {
-          // this.message = `Sign Up failed: ${
-          //   error.error.message || error.message
-          // }`;
+          this.isLoading = false;
+          this.message = `Sign Up failed: ${
+            error.error.message || error.message
+          }`;
         },
       });
 

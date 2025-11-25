@@ -111,6 +111,7 @@
 
 </div>
 
+
       
 <div class="flex justify-center pt-4">
   <re-captcha
@@ -119,6 +120,15 @@
     formControlName="recaptcha"
   ></re-captcha>
 </div>
+
+
+  @if(message.length > 0){
+    <div class="mt-4 p-4 rounded-lg" 
+         [ngClass]="message.startsWith('Successfully') ? 'bg-green-50 border border-green-200 text-green-800' : 'bg-red-50 border border-red-200 text-red-800'">
+      {{ message }}
+    </div>
+  }
+
 
   <div class="flex gap-5 justify-center pt-6">
 
@@ -140,7 +150,7 @@
       class="bg-customGreen text-white font-semibold px-8 py-3 rounded-xl transition-all duration-200 transform hover:scale-105 hover:shadow-lg disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none flex items-center space-x-2 w-auto text-center"
       [disabled]="!authForm.valid"
     >
-      <span>Submit</span>
+      <span>{{ isLoading ? "Submitting..." :"Submit"}}</span>
       <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
               d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
