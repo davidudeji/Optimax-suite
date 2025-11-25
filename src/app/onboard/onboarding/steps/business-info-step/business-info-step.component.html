@@ -13,23 +13,33 @@
     </div>
     
     <div class="grid lg:grid-cols-2 gap-6">
-      <div class="space-y-2">
+        <div class="space-y-2">
+        
         <label class="block text-sm font-semibold text-gray-700">
-          Email Address <span class="text-red-500">*</span>
+         Business Email Address <span class="text-red-500">*</span>
         </label>
+
         <input 
           type="email" 
           formControlName="email" 
-           [class.border-red-500]="f.email.touched && f.email.invalid"
+          [class.border-red-500]="f.email.touched && f.email.invalid"
           class="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all duration-200 placeholder-gray-400" 
           placeholder="ademola@optimax.com"
         />
-          <div *ngIf="f.email.touched && f.email.invalid" class="text-red-500 text-sm mt-1">
-    <span *ngIf="f.email.errors?.['required']">Email is required.</span>
-    <span *ngIf="f.email.errors?.['email']">Invalid email format.</span>
-  </div>
+
+        <!-- info here -->
+        <p class="text-customBlue/80 text-xs mt-1">
+          This is the business email and will be used to communicate all business-related information.
+        </p>
+
+        <!-- validation -->
+        <div *ngIf="f.email.touched && f.email.invalid" class="text-red-500 text-sm mt-1">
+          <span *ngIf="f.email.errors?.['required']">Email is required.</span>
+          <span *ngIf="f.email.errors?.['email']">Invalid email format.</span>
+        </div>
 
       </div>
+
       
       <div class="space-y-2">
         <label class="block text-sm font-semibold text-gray-700">
