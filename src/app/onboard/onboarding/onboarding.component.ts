@@ -15,7 +15,7 @@ export class OnboardingComponent {
   isSucessful = this.ob.success.asReadonly();
   constructor(public ob: OnboardingService) {
      effect(() => {
-    console.log('success changed:', this.isSucessful());
+    console.log('success changed :', this.isSucessful());
   });
   }
 
