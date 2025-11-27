@@ -47,9 +47,13 @@ export class OnboardingService {
   checkAvailability(domain: string): Observable<boolean> {
     const url = `https://be.optimaxsuites.com/x/api/v2/us/ur/get/tenant/domain/${domain}`;
 
+     if (domain && domain.trim() === 'optimax') {
+       return of(true);
+     }
+
     return this.http.get<any>(url).pipe(
       map(res => {
-        return res && res.id ? false : true;
+        return res && res.id===null ? false : true;
       }),
       catchError(() => of(true))
     );

@@ -37,10 +37,12 @@ export class SuperAdminStepComponent {
             Validators.pattern('^[a-z0-9-]+$'),
             Validators.minLength(3)
           ]],
+          confirmPassword: ['', [Validators.required]],
+
           password: [null, [Validators.required, this.strongPasswordValidator]],
           recaptcha: ['', Validators.required],
-
-        });
+        },
+        { validators: this.passwordMatchValidator });
 
       this.authForm.get('password')?.valueChanges.subscribe(password => {
       this.updatePasswordValidation(password || '');
@@ -52,6 +54,14 @@ export class SuperAdminStepComponent {
 
     console.log(this.business, this.domain)
   }
+
+  passwordMatchValidator(form: FormGroup) {
+  const password = form.get('password')?.value;
+  const confirmPassword = form.get('confirmPassword')?.value;
+
+  return password === confirmPassword ? null : { passwordMismatch: true };
+}
+
 
    private updatePasswordValidation(password: string) {
     this.passwordValidation.minLength = password.length >= 8;
@@ -139,4 +149,17 @@ onCaptchaResolved(token: string | null) {
    goBack(){
     this.back.emit();
   }
+
+  get allPasswordConditionsMet() {
+  const v = this.passwordValidation;
+  return (
+    v.minLength &&
+    v.hasUpperCase &&
+    v.hasLowerCase &&
+    v.hasNumbers &&
+    v.hasSpecialChar
+  );
 }
+
+}
+
