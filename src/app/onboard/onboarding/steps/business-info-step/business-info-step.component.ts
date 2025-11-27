@@ -58,7 +58,9 @@ export class BusinessInfoStepComponent  {
       username: [ ""],
       profileImage: [''],
       email: ['', [Validators.email, Validators.required]],
-      phoneNumber: ['', [Validators.required, this.phoneNumberValidator()]],
+      phoneNumber: ['', [Validators.required,  Validators.pattern(
+        /^(?:0\d{10}|\+?[1-9]\d{9,14})$/
+      )]],
       address: ['', Validators.required],
       country: ['', Validators.required],
       state: ['', Validators.required],

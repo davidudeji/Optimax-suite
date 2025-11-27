@@ -55,7 +55,9 @@
 
         />
           <div *ngIf="f.phoneNumber.touched && f.phoneNumber.invalid" class="text-red-500 text-sm mt-1">
-    <span *ngIf="f.phoneNumber.errors?.['required']">Phone Number is required.</span>
+          <span *ngIf="f.phoneNumber.errors?.['required']">Phone Number is required.</span>
+          <span *ngIf="f.phoneNumber.errors?.['pattern']">Enter a valid phone number.</span>
+
     <!-- <span *ngIf="f.phoneNumber.errors?.['phoneNumber']">Invalid phone number format.</span> -->
   </div>
 
