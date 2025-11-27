@@ -3,28 +3,13 @@
 
     <!-- <img src="assets/9874e776-bd80-4270-b110-7ec12ea93a60.png" alt="" class="w-[45%] rounded-r-2xl h-auto max-h-screen"> -->
 
-  <div class="bg-customBlue rounded-r-2xl h-screen max-h-screen w-[45%] mx-auto py-24  flex justify-center items-center">
+  <div class="bg-customBlue rounded-r-2xl h-screen max-h-screen w-[45%] mx-auto py-24  justify-center items-center hidden md:flex">
      <div class="flex flex-col items-center text-center px-6 py-8  text-gray-800">
     <img src="assets/logo.PNG" alt="" class="w-auto h-auto">
-    <!-- <img src="assets/images/pos.png" alt="" class="w-auto h-44"> -->
+=
 
-
-  <!-- <h1 class="text-5xl font-bold text-green-600 mb-2">Optimax ERP</h1> -->
-  <!-- <p class="text-gray-200 text-xl mb-4">
-    All your business operations - <br class="sm:hidden" /> in one smart platform
-  </p>
-
-  <div class="mb-6">
-    <div class="w-14 h-14 rounded-full bg-gray-50 flex items-center justify-center">
-      <svg xmlns="http://www.w3.org/2000/svg" class="w-20 h-20 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-        <circle cx="12" cy="12" r="3" />
-        <path d="M12 5v2m0 10v2m7-7h-2M7 12H5m10.5 5.5l1.5 1.5m-9-9L6 6m12 0l-1.5 1.5m-9 9L6 18" />
-      </svg>
-    </div>
-  </div> -->
-
-  <div class="grid sm:grid-cols-3 lg:grid-cols-2 mx-auto gap-5">
-    <div class="bg-gray-50 rounded-xl py-4 w-72 shadow-sm hover:shadow-md transition">
+  <div class="grid md:grid-cols-1 lg:grid-cols-2 mx-auto gap-5 shrink">
+    <div class="bg-gray-50 rounded-xl py-4 w-96 lg:w-72 shadow-sm hover:shadow-md transition">
       <div class="flex justify-center mb-3">
         <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path d="M3 3h18v18H3z" />
@@ -34,7 +19,7 @@
       <p class="text-gray-600  mt-2">Track and control stock in real time</p>
     </div>
 
-    <div class="bg-gray-50 rounded-xl py-4 w-72 shadow-sm hover:shadow-md transition">
+    <div class="bg-gray-50 rounded-xl py-4 w-96 lg:w-72 shadow-sm hover:shadow-md transition">
       <div class="flex justify-center mb-3">
         <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path d="M12 11c1.657 0 3-1.343 3-3S13.657 5 12 5s-3 1.343-3 3 1.343 3 3 3zM5 21h14v-2a7 7 0 10-14 0v2z" />
@@ -44,7 +29,7 @@
       <p class="text-gray-600  mt-2">Simplify employee data & payroll</p>
     </div>
 
-    <div class="bg-gray-50 rounded-xl py-4 w-72 shadow-sm hover:shadow-md transition">
+    <div class="bg-gray-50 rounded-xl py-4 w-96 lg:w-72 shadow-sm hover:shadow-md transition">
       <div class="flex justify-center mb-3">
         <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path d="M12 8v8m0 0l-3-3m3 3l3-3M4 4h16v16H4z" />
@@ -54,7 +39,7 @@
       <p class="text-gray-600  mt-2">Automate accounting and expense tracking</p>
     </div>
 
-    <div class="bg-gray-50 rounded-xl py-4 w-72 shadow-sm hover:shadow-md transition">
+    <div class="bg-gray-50 rounded-xl py-4 w-72 shadow-sm hover:shadow-md transition hidden lg:block">
       <div class="flex justify-center mb-3">
         <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path d="M8 10h8M8 14h6m-6 4h8M4 6h16v12H4z" />
@@ -64,7 +49,7 @@
       <p class="text-gray-600  mt-2">Build lasting customer relationships</p>
     </div>
 
-    <div class="bg-gray-50 rounded-xl py-4 w-72 shadow-sm hover:shadow-md transition">
+    <div class="bg-gray-50 rounded-xl py-4 w-72 shadow-sm hover:shadow-md transition hidden lg:block">
       <div class="flex justify-center mb-3">
         <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path d="M3 3h18v18H3z" />
@@ -74,7 +59,7 @@
       <p class="text-gray-600  mt-2">Manage orders, billing & performance</p>
     </div>
 
-    <div class="bg-gray-50 rounded-xl py-4 w-800 shadow-sm hover:shadow-md transition">
+    <div class="bg-gray-50 rounded-xl py-4 w-800 shadow-sm hover:shadow-md transition hidden lg:block">
       <div class="flex justify-center mb-3">
         <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path d="M4 7h16M4 12h16M4 17h16" />
@@ -100,10 +85,10 @@
   </div> 
 
 
-  <div class="bg-gray-100 h-screen w-[65%]">
-     <div class=" bg-gray-100 flex flex-col items-center py-10 justify-center h-screen" *ngIf="!isSucessful()">
+  <div class="bg-gray-100 h-screen w-full md:w-[65%]">
+    <div class=" bg-gray-100 flex flex-col items-center py-10 justify-center h-screen" *ngIf="!isSucessful()">
       
-       <div class="relative mb-6 w-[85%]">
+       <div class="relative mb-6 w-full px-3 md:px-0 md:w-[85%]">
   <!-- Background Line with Gradient -->
   <div class="absolute -top-3 left-0 right-0 h-1 bg-gradient-to-r from-gray-200 to-gray-300 rounded-full transform -translate-y-1/2"></div>
   
@@ -168,7 +153,7 @@
 
 
     <!-- Step Content -->
-    <div class="min-w-lg w-full px-10 transition-all   max-h-1/2 duration-300 overflow-y-scroll">
+    <div class="min-w-lg w-full px-3 md:px-10 transition-all   max-h-1/2 duration-300 overflow-y-scroll">
       <ng-container [ngSwitch]="step()">
         <app-business-info-step *ngSwitchCase="1" (completed)="next()"></app-business-info-step>
         <app-domain-step *ngSwitchCase="2" (back)="prev()" (completed)="next()"></app-domain-step>
@@ -178,48 +163,48 @@
     </div>
    
   
-<div *ngIf="isSucessful()">
+    <div *ngIf="isSucessful()">
 
-<div class="flex flex-col items-center justify-center min-h-screen bg-gray-50 text-center p-8">
-  <!-- Success Icon -->
-  <div class="flex items-center justify-center bg-gray-50 rounded-full w-24 h-24 mb-6 animate-bounce">
-    <svg xmlns="http://www.w3.org/2000/svg" 
-         fill="none" viewBox="0 0 24 24" stroke-width="2" 
-         stroke="currentColor" 
-         class="w-12 h-12 text-green-600">
-      <path stroke-linecap="round" stroke-linejoin="round" 
-            d="M5 13l4 4L19 7" />
-    </svg>
-  </div>
+    <div class="flex flex-col items-center justify-center min-h-screen bg-gray-50 text-center p-8">
+      <!-- Success Icon -->
+      <div class="flex items-center justify-center bg-gray-50 rounded-full w-24 h-24 mb-6 animate-bounce">
+        <svg xmlns="http://www.w3.org/2000/svg" 
+            fill="none" viewBox="0 0 24 24" stroke-width="2" 
+            stroke="currentColor" 
+            class="w-12 h-12 text-green-600">
+          <path stroke-linecap="round" stroke-linejoin="round" 
+                d="M5 13l4 4L19 7" />
+        </svg>
+      </div>
 
-  <!-- Main Message -->
-  <h1 class="text-3xl font-semibold text-gray-8000 mb-3">
-    Registration Successful!
-  </h1>
-  
-  <p class="text-gray-600 text-base max-w-md mb-6">
-    We’ve sent a confirmation link to your email address.  
-    Please check your inbox (and spam folder) to verify your account before continuing.
-  </p>
+      <!-- Main Message -->
+      <h1 class="text-3xl font-semibold text-gray-8000 mb-3">
+        Registration Successful!
+      </h1>
+      
+      <p class="text-gray-600 text-base max-w-md mb-6">
+        We’ve sent a confirmation link to your email address.  
+        Please check your inbox (and spam folder) to verify your account before continuing.
+      </p>
 
-  <!-- Email Illustration -->
-  <img src="https://cdn.pixabay.com/photo/2015/11/03/09/03/at-1019990_640.jpg" alt="Email Sent Illustration" class="w-64 mb-8">
+      <!-- Email Illustration -->
+      <img src="https://cdn.pixabay.com/photo/2015/11/03/09/03/at-1019990_640.jpg" alt="Email Sent Illustration" class="w-64 mb-8">
 
-  <!-- Button -->
-  <button 
-    (click)="goToMail()"
-    class="px-6 py-3 bg-customBlue text-white my-1 rounded-xl font-medium hover:bg-customBlueHover transition">
-    Open My Email App
-  </button>
+      <!-- Button -->
+      <button 
+        (click)="goToMail()"
+        class="px-6 py-3 bg-customBlue text-white my-1 rounded-xl font-medium hover:bg-customBlueHover transition">
+        Open My Email App
+      </button>
 
-  <!-- Optional: Resend -->
-  <p class="mt-6 text-sm text-gray-500">
-    Didn’t get the email? 
-    <a href="#" class="text-customBlue hover:underline font-medium">Resend Confirmation</a>
-  </p>
-</div>
+      <!-- Optional: Resend -->
+      <p class="mt-6 text-sm text-gray-500">
+        Didn’t get the email? 
+        <a href="#" class="text-customBlue hover:underline font-medium">Resend Confirmation</a>
+      </p>
+    </div>
 
-</div>
+    </div>
 </div>
 
 
