@@ -48,12 +48,12 @@ export class OnboardingService {
     const url = `https://be.optimaxsuites.com/x/api/v2/us/ur/get/tenant/domain/${domain}`;
 
      if (domain && domain.trim() === 'optimax') {
-       return of(true);
+       return of(false);
      }
 
     return this.http.get<any>(url).pipe(
       map(res => {
-        return res && res.id===null ? false : true;
+        return res && res.id!==null ? false : true;
       }),
       catchError(() => of(true))
     );
