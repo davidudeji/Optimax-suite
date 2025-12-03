@@ -44,3 +44,7 @@ li,
 div {
   font-weight: 400; /* Normal weight for body text */
 }
+
+input[type="text"], textarea {
+  text-transform: capitalize;
+}
