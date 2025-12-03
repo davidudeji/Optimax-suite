@@ -29,13 +29,16 @@ this.loading = true;
     });
 
       const business = this.onboardingService.business();
-       if (business) {
+      const domain = this.onboardingService.domain()
+      console.log(domain)
+       if (business && !domain ) {
           const sanitized = business.companyName
             .split(' ')[0]
             .toLowerCase()
             .replace(/[^a-z0-9-]/g, '');
-
           this.domainForm.patchValue({ domain: sanitized });
+        }else {
+          this.domainForm.patchValue({ domain: domain });
         }
 
     this.domainForm.get('domain')?.valueChanges
@@ -99,6 +102,10 @@ this.loading = true;
   }
 }
 
+  onChange(e: any){
+    console.log(e.target.value)
+      this.onboardingService.domain.set(e.target.value as any);
+  }
 
   submit() {
   
