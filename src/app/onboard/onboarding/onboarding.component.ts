@@ -17,6 +17,8 @@ export class OnboardingComponent {
      effect(() => {
     console.log('success changed :', this.isSucessful());
   });
+
+  console.log(this.step())
   }
 
 
