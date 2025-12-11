@@ -49,7 +49,7 @@ export class SignupComponent implements OnInit {
         username: this.contact.Username,
         email: this.contact.Email,
         password: this.contact.Password,
-        apiKey: 'ApiKey fefb4b28df82025b62362bce051d41a2',
+        apiKey: 'ApiKey 644667b7c973660f0d1e8dd3dcf20de1',
         project: 'ERP',
       })
       .subscribe({
@@ -69,7 +69,7 @@ export class SignupComponent implements OnInit {
       .post('https://prod.optimaxsuites.com/x/api/v2/auth/signin', {
         username: this.contact.Username,
         password: this.contact.Password,
-        apiKey: 'ApiKey fefb4b28df82025b62362bce051d41a2',
+        apiKey: 'ApiKey 644667b7c973660f0d1e8dd3dcf20de1',
         project: 'ERP',
       })
       .subscribe({
