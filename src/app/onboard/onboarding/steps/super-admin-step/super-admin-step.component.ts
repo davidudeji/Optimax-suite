@@ -122,7 +122,7 @@ onCaptchaResolved(token: string | null) {
       }
 
     this.http
-      .post('https://be.optimaxsuites.com/x/api/v2/auth/signup', body, {headers})
+      .post('https://prod.optimaxsuites.com/x/api/v2/auth/signup', body, {headers})
       .subscribe({
         next: (response: any) => {
           this.isLoading = false; 

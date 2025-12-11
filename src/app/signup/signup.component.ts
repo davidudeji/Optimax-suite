@@ -45,7 +45,7 @@ export class SignupComponent implements OnInit {
     'X-Tenant-ID': 'ApiKey fefb4b28df82025b62362bce051d41a2',
     });
     this.http
-      .post('https://be.optimaxsuites.com/x/api/v2/auth/signup', {
+      .post('https://prod.optimaxsuites.com/x/api/v2/auth/signup', {
         username: this.contact.Username,
         email: this.contact.Email,
         password: this.contact.Password,
@@ -66,7 +66,7 @@ export class SignupComponent implements OnInit {
 
   private signIn(): void {
     this.http
-      .post('https://be.optimaxsuites.com/x/api/v2/auth/signin', {
+      .post('https://prod.optimaxsuites.com/x/api/v2/auth/signin', {
         username: this.contact.Username,
         password: this.contact.Password,
         apiKey: 'ApiKey fefb4b28df82025b62362bce051d41a2',
