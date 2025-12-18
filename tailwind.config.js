@@ -9,7 +9,11 @@ module.exports = {
                         customBlueHover: '#4291b1',
                         customGreenHover: '#47e797',
                      },
+      screens: {
+        mid: '1358px'
+      },
     },
+
   },
   plugins: [],
 };
