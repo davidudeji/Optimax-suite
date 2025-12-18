@@ -1,5 +1,6 @@
-import { Component, effect, signal } from '@angular/core';
+import { Component, computed, effect, signal } from '@angular/core';
 import { OnboardingService } from './onboarding.service';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 
 @Component({
   selector: 'app-onboarding',
@@ -11,14 +12,20 @@ export class OnboardingComponent {
   step = signal(1);
   submitting = signal(false);
   Math = Math
+  admin = computed(() => this.ob.superAdmin());
+  domain = computed<string | null>(() => this.ob.domain() as string | null);;
 
+  message: string =""
   isSucessful = this.ob.success.asReadonly();
-  constructor(public ob: OnboardingService) {
-     effect(() => {
-    console.log('success changed :', this.isSucessful());
-  });
+  resendInProgress = signal(false);
+  constructor(public ob: OnboardingService, private http: HttpClient,) {
+   
+    effect(() => {
+      console.log('Admin changed:', this.admin());
+      console.log('Domain changed:', this.domain());
+    });
 
-  console.log(this.step())
+   
   }
 
 
@@ -33,6 +40,31 @@ export class OnboardingComponent {
 
   goToMail() {
   window.open('https://mail.google.com', '_blank');
+  }
+
+
+  triggerResend() {
+    this.resendInProgress.set(true);
+         const headers = new HttpHeaders({
+        'X-Tenant-ID': this.domain()?.toLowerCase() || ''
+        });
+
+    const body = {
+      email: this.admin()?.email || '',
+      apiKey: "ApiKey 644667b7c973660f0d1e8dd3dcf20de1"
+    }
+     this.http
+      .post('https://prod.optimaxsuites.com/x/api/v2/auth/resend/verification/link', body, {headers})
+      .subscribe({
+        next: (response: any) => {
+          this.message = `A verification link has been sent to ${this.admin()?.email}`;
+        },
+        error: (error) => {
+          this.message = "Resending confirmation failed. Please try again later.";
+    this.resendInProgress.set(false)
+
+        },
+      });
   }
 
 }

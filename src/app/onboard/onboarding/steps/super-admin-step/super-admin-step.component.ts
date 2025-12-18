@@ -89,6 +89,7 @@ onCaptchaResolved(token: string | null) {
     this.authForm.patchValue({ recaptcha: token });
   }
   submit(){
+     this.onboardingService.superAdmin.set(this.authForm.value as any);
     this.isLoading = true
      const headers = new HttpHeaders({
     'X-Tenant-ID': this.domain?.toLowerCase() || ''
