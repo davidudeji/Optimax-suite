@@ -10,7 +10,10 @@
 :root {
   --primary: #1e69b9;
 }
-
+/* Dark Green: #2C341B
+    • Mid Green: #688A65
+    • Light Green: #F5FAF8
+    • White: #FFFFFF */
 html {
   scroll-behavior: smooth;
 }
@@ -45,6 +48,7 @@ div {
   font-weight: 400; /* Normal weight for body text */
 }
 
-input[type="text"], textarea {
-  text-transform: capitalize;
+input[type="text"],
+textarea {
+  /* text-transform: capitalize; */
 }
