@@ -1,7 +1,7 @@
 import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { Validators, FormBuilder, ValidatorFn, AbstractControl, ValidationErrors } from '@angular/forms';
 import { OnboardingService } from '../../onboarding.service';
-import { countriesData } from '../../../core/country-data';
+import { countriesData } from '../../../core/countries-data';
 import { Country } from '../../../domain/country-data.model';
 
 @Component({
@@ -13,7 +13,7 @@ export class BusinessInfoStepComponent  {
   @Output() completed = new EventEmitter<void>();
  defaultImage = 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTr3jhpAFYpzxx39DRuXIYxNPXc0zI5F6IiMQ&s';
 
-  countries: Country[] = countriesData;
+  countries: any = countriesData;
   states: any[] = [];
   cities: any[] = [];
   
