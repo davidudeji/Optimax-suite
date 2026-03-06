@@ -53,11 +53,11 @@ h1 {
   font-weight: 700;
 }
 
-p {
-  font-size: 1.5rem; /* Increased font size for better readability */
-  color: #4a4a4a; /* Set a color for the paragraph */
-  margin-bottom: 2rem; /* Added margin for spacing below the paragraph */
-}
+/* p {
+  font-size: 1.5rem; 
+  color: #4a4a4a;
+  margin-bottom: 2rem;
+} */
 
 .features {
   margin: 2rem 0;

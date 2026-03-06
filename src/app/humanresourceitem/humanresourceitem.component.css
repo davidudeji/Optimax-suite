@@ -28,11 +28,11 @@ h1 {
   margin-top: 20px;
 }
 
-p {
-  font-size: 1.5rem; /* Increased font size for better readability */
-  color: #23275a; /* Set a color for the paragraph */
-  margin-bottom: 2rem; /* Added margin for spacing below the paragraph */
-}
+/* p {
+  font-size: 1.5rem; 
+  color: #23275a;
+  margin-bottom: 2rem; 
+} */
 
 .features {
   margin: 2rem 0;
