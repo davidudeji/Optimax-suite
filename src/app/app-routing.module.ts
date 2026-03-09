@@ -5,6 +5,7 @@ import { RouterModule, Routes } from '@angular/router';
 import { OnboardingComponent } from './pages/onboard/onboarding/onboarding.component';
 import { AppComponent } from './app.component';
 import { HomeComponent } from './pages/home.component';
+import { PricingComponent } from './pages/pricing/pricing.component';
 // import { OnboardingComponent } from './onboard copy/onboarding/onboarding.component';
 // import { ErpPriceComponent } from './erp-price/erp-price.component';
 // import { ChoosePlanStep1Component } from './choose-plan-step1/choose-plan-step1.component';
@@ -56,7 +57,7 @@ const routes: Routes = [
   // { path: 'faq', component: ResourcesComponent },
   // { path: 'blog', component: BlogComponent },
   { path: 'get-started', component: OnboardingComponent },
-
+  { path: 'pricing', component: PricingComponent },
 ];
 
 @NgModule({
