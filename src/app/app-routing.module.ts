@@ -1,11 +1,12 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
-// import { NavigationComponent } from './navigation/navigation.component';
+import { NavigationComponent } from './navigation/navigation.component';
 // import { HomeComponent } from './home/home.component';
 import { OnboardingComponent } from './pages/onboard/onboarding/onboarding.component';
 import { AppComponent } from './app.component';
 import { HomeComponent } from './pages/home.component';
 import { PricingComponent } from './pages/pricing/pricing.component';
+import { CommonModule } from '@angular/common';
 // import { OnboardingComponent } from './onboard copy/onboarding/onboarding.component';
 // import { ErpPriceComponent } from './erp-price/erp-price.component';
 // import { ChoosePlanStep1Component } from './choose-plan-step1/choose-plan-step1.component';
@@ -31,7 +32,7 @@ import { PricingComponent } from './pages/pricing/pricing.component';
 
 const routes: Routes = [
   { path: '', component: HomeComponent },
-  // { path: 'navigation/:navigation', component: NavigationComponent },
+  { path: 'navigation/:navigation', component: NavigationComponent },
   // { path: 'resources', component: ResourcesComponent },
   // { path: '', redirectTo: '/dashboard', pathMatch: 'full' },
   // { path: 'signup', component: SignupComponent },
@@ -65,7 +66,9 @@ const routes: Routes = [
     RouterModule.forRoot(routes, {
       scrollPositionRestoration: 'enabled',
       anchorScrolling: 'enabled',
+      
     }),
+    CommonModule
   ],
   exports: [RouterModule],
 })
