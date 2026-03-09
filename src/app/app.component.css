@@ -17,3 +17,11 @@ body {
     cursor: pointer;
   }
    */
+::selection {
+  background-color: #ffcc00; /* New highlight color */
+  color: #000000; /* New text color */
+}
+::-moz-selection {
+  background-color: #ffcc00; /* Firefox support */
+  color: #000000;
+}
