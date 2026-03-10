@@ -1,6 +1,6 @@
 import { CUSTOM_ELEMENTS_SCHEMA, NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
-
+import { CommonModule } from '@angular/common';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 // import { HomeComponent } from './home/home.component';
@@ -91,9 +91,10 @@ import { SuperAdminStepComponent } from './pages/onboard/onboarding/steps/super-
 import { DomainStepComponent } from './pages/onboard/onboarding/steps/domain-step/domain-step.component';
 import { BusinessInfoStepComponent } from './pages/onboard/onboarding/steps/business-info-step/business-info-step.component';
 import { HomeComponent } from './pages/home.component';
+import { PricingComponent } from './pages/pricing/pricing.component';
 
+import { NavigationComponent } from './navigation/navigation.component';
 // import { BusinessInfoStepComponent } from './onboard/onboarding/steps/business-info-step/business-info-step.component';
-// import { NavigationComponent } from './navigation/navigation.component';
 // import { HeroComponent } from './hero/hero.component';
 // import { FooterComponent } from './footer/footer.component';
 
@@ -101,14 +102,15 @@ import { HomeComponent } from './pages/home.component';
   declarations: [
     AppComponent,
     // HomeComponent,
-    // NavigationComponent
+    NavigationComponent,
     HeroComponent,
     FeaturesComponent,
     OnboardingComponent,
     SuperAdminStepComponent,
     DomainStepComponent,
     BusinessInfoStepComponent,
-    HomeComponent
+    HomeComponent,
+    PricingComponent,
     // FooterComponent
     
   ],
@@ -124,7 +126,8 @@ import { HomeComponent } from './pages/home.component';
     NgSelectModule,
     HttpClientModule,
     RecaptchaModule,
-    RecaptchaV3Module
+    RecaptchaV3Module,
+    CommonModule
   ],
   providers: [{ provide: RECAPTCHA_V3_SITE_KEY, useValue: "6LdoOAosAAAAAJ0HNQztpmK1jIS1NLdZtxjY2V8x" }],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
