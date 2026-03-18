@@ -6,6 +6,8 @@ import { OnboardingComponent } from './pages/onboard/onboarding/onboarding.compo
 import { AppComponent } from './app.component';
 import { HomeComponent } from './pages/home.component';
 import { PricingComponent } from './pages/pricing/pricing.component';
+import { PospageComponent } from './pages/pospage/pospage.component';
+import { HrpageComponent } from './pages/hrpage/hrpage.component';
 import { CommonModule } from '@angular/common';
 // import { OnboardingComponent } from './onboard copy/onboarding/onboarding.component';
 // import { ErpPriceComponent } from './erp-price/erp-price.component';
@@ -59,6 +61,8 @@ const routes: Routes = [
   // { path: 'blog', component: BlogComponent },
   { path: 'get-started', component: OnboardingComponent },
   { path: 'pricing', component: PricingComponent },
+  { path: 'pos', component: PospageComponent },
+  {path: 'hr', component: HrpageComponent}
 ];
 
 @NgModule({
