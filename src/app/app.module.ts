@@ -82,7 +82,7 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 // import { DomainStepComponent } from './onboard/onboarding/steps/domain-step/domain-step.component';
 // import { SuperAdminStepComponent } from './onboard/onboarding/steps/super-admin-step/super-admin-step.component';
 import { RecaptchaModule } from 'ng-recaptcha';
-import { RECAPTCHA_V3_SITE_KEY, RecaptchaV3Module } from "ng-recaptcha";
+import { RECAPTCHA_V3_SITE_KEY, RecaptchaV3Module } from 'ng-recaptcha';
 import { HeroComponent } from './pages/home/hero/hero.component';
 import { FeaturesComponent } from './pages/home/features/features.component';
 import { RouterModule } from '@angular/router';
@@ -94,6 +94,8 @@ import { HomeComponent } from './pages/home.component';
 import { PricingComponent } from './pages/pricing/pricing.component';
 
 import { NavigationComponent } from './navigation/navigation.component';
+import { PospageComponent } from './pages/pospage/pospage.component';
+import { HrpageComponent } from './pages/hrpage/hrpage.component';
 // import { BusinessInfoStepComponent } from './onboard/onboarding/steps/business-info-step/business-info-step.component';
 // import { HeroComponent } from './hero/hero.component';
 // import { FooterComponent } from './footer/footer.component';
@@ -101,7 +103,7 @@ import { NavigationComponent } from './navigation/navigation.component';
 @NgModule({
   declarations: [
     AppComponent,
-    // HomeComponent,
+    HomeComponent,
     NavigationComponent,
     HeroComponent,
     FeaturesComponent,
@@ -109,10 +111,11 @@ import { NavigationComponent } from './navigation/navigation.component';
     SuperAdminStepComponent,
     DomainStepComponent,
     BusinessInfoStepComponent,
-    HomeComponent,
+    // HomeComponent,
     PricingComponent,
+    PospageComponent,
+    HrpageComponent,
     // FooterComponent
-    
   ],
   imports: [
     BrowserModule,
@@ -127,9 +130,14 @@ import { NavigationComponent } from './navigation/navigation.component';
     HttpClientModule,
     RecaptchaModule,
     RecaptchaV3Module,
-    CommonModule
+    CommonModule,
   ],
-  providers: [{ provide: RECAPTCHA_V3_SITE_KEY, useValue: "6LdoOAosAAAAAJ0HNQztpmK1jIS1NLdZtxjY2V8x" }],
+  providers: [
+    {
+      provide: RECAPTCHA_V3_SITE_KEY,
+      useValue: '6LdoOAosAAAAAJ0HNQztpmK1jIS1NLdZtxjY2V8x',
+    },
+  ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   bootstrap: [AppComponent],
 })

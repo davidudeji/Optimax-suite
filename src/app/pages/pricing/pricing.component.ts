@@ -9,53 +9,35 @@ export class PricingComponent {
   activeTab: 'pos' | 'hr' | 'accounting' = 'pos';
   isYearly = false;
 
-  switchTab(tab: 'pos' | 'hr' | 'accounting') {
-    this.activeTab = tab;
+  // ── Base monthly prices — ONLY edit these ──────────────────────────────────
+  private readonly BASE = {
+    pos:        { bronze: 15000,  silver: 25000,  gold: 45000,  platinum: 80000  },
+    hr:         { bronze: 15000,  silver: 25000,  gold: 35000,  platinum: 60000  },
+    accounting: { bronze: 10000,  silver: 20000,  gold: 35000,  platinum: 60000  },
+  };
+
+  private readonly YEARLY_DISCOUNT = 0.10; // 10% off when billed annually
+
+  switchTab(tab: 'pos' | 'hr' | 'accounting') { this.activeTab = tab; }
+  toggleBilling() { this.isYearly = !this.isYearly; }
+
+  // ── Derived helpers ────────────────────────────────────────────────────────
+
+  /** Effective display price per month */
+  price(product: keyof typeof this.BASE, tier: 'bronze' | 'silver' | 'gold' | 'platinum'): string {
+    const base = this.BASE[product][tier];
+    const effective = this.isYearly ? Math.round(base * (1 - this.YEARLY_DISCOUNT)) : base;
+    return effective.toLocaleString('en-NG');
   }
 
-  toggleBilling() {
-    this.isYearly = !this.isYearly;
-  }
-
-  // POS prices
-  get posStarterPrice(): string {
-    return this.isYearly ? '13,750' : '15,000';
-  }
-  get posStarterNote(): string {
-    return this.isYearly ? 'Billed as ₦165,000 / year' : 'Or ₦165,000 billed annually';
-  }
-  get posGrowthPrice(): string {
-    return this.isYearly ? '22,917' : '25,000';
-  }
-  get posGrowthNote(): string {
-    return this.isYearly ? 'Billed as ₦275,000 / year' : 'Or ₦275,000 billed annually';
-  }
-
-  // HR prices
-  get hrBeginnerPrice(): string {
-    return this.isYearly ? '22,500' : '25,000';
-  }
-  get hrBeginnerNote(): string {
-    return this.isYearly ? 'Billed as ₦270,000 / year' : 'Or ₦300,000 billed annually';
-  }
-  get hrExpertPrice(): string {
-    return this.isYearly ? '27,000' : '30,000';
-  }
-  get hrExpertNote(): string {
-    return this.isYearly ? 'Billed as ₦324,000 / year' : 'Or ₦360,000 billed annually';
-  }
-
-  // Accounting prices
-  get accountingGrowthPrice(): string {
-    return this.isYearly ? '9,167' : '10,000';
-  }
-  get accountingGrowthNote(): string {
-    return this.isYearly ? 'Billed as ₦110,000 / year' : 'Or ₦110,000 billed annually';
-  }
-  get accountingVipPrice(): string {
-    return this.isYearly ? '22,500' : '25,000';
-  }
-  get accountingVipNote(): string {
-    return this.isYearly ? 'Billed as ₦270,000 / year' : 'Or ₦300,000 billed annually';
+  /** Billing note below the price */
+  note(product: keyof typeof this.BASE, tier: 'bronze' | 'silver' | 'gold' | 'platinum'): string {
+    const base = this.BASE[product][tier];
+    const annualFull  = (base * 12).toLocaleString('en-NG');
+    const annualSaved = Math.round(base * 12 * (1 - this.YEARLY_DISCOUNT)).toLocaleString('en-NG');
+    const savedAmt    = Math.round(base * 12 * this.YEARLY_DISCOUNT).toLocaleString('en-NG');
+    return this.isYearly
+      ? `Billed as ₦${annualSaved} / year — save ₦${savedAmt}`
+      : `Or ₦${annualFull} billed annually`;
   }
 }
