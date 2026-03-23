@@ -1,15 +1,14 @@
 <!-- HERO SECTION -->
-<!-- bg-[#272725] -->
 <section
   class="bg-customBlue px-8 md:px-20 py-16 flex flex-col md:flex-row items-center justify-between gap-10 min-h-[calc(100vh-72px)]"
 >
-  <!-- Left: Copy -->
+  <!-- Left: Copy (unchanged from original) -->
   <div class="flex-1 max-w-lg">
     <h1 class="text-white font-semibold text-5xl leading-tight mb-5">
-      <span class="">Everything</span> your business needs. <br /><span
-        class="text-white/60 font-light text-4xl"
+      <span>Everything</span> your business needs. <br />
+      <span class="text-white/60 font-light text-4xl"
         >Finally in one place.</span
-      ><br />
+      >
     </h1>
     <p class="text-[#c1c1c1] text-sm leading-relaxed mb-8 max-w-sm">
       Run finance, inventory, operations, reporting, and automation from one
@@ -17,7 +16,7 @@
     </p>
     <div class="flex items-center gap-4">
       <a
-      target="_blank"
+        target="_blank"
         href="https://docs.google.com/forms/d/e/1FAIpQLSep22HKqDrdDigPIj3TwqBwmMw72mNopDUlIYOAwH_HWd3ElA/viewform?usp=publish-editor"
         class="border-2 border-white text-white hover:text-black font-semibold text-sm px-6 py-3 rounded-md hover:bg-white transition-colors"
       >
@@ -32,27 +31,86 @@
     </div>
   </div>
 
-  <!-- Right: YouTube Embed -->
-  <div class="flex-1 max-w-2xl w-full">
-    <div class="rounded-2xl overflow-hidden shadow-2xl aspect-video w-full">
-      <iframe
-        class="w-full h-full"
-        src="https://drive.google.com/file/d/1oKTRKw3zyWOIKZ2sytkvbHy4Wa6tmELw/preview"
-        title="Optimize Your Business with OptimaX"
-        frameborder="0"
-        allow="
-          accelerometer;
-          autoplay;
-          clipboard-write;
-          encrypted-media;
-          gyroscope;
-          picture-in-picture;
-          web-share;
-        "
-        referrerpolicy="strict-origin-when-cross-origin"
-        allowfullscreen
+  <!-- Right: Vertical video carousel -->
+  <div class="flex-1 max-w-2xl w-full flex items-center gap-4">
+    <!-- Carousel stage -->
+    <div
+      class="relative flex-1"
+      style="aspect-ratio: 16/9"
+      (mousedown)="onDragStart($event)"
+      (touchstart)="onDragStart($event)"
+      (wheel)="onWheel($event)"
+    >
+      <div
+        *ngFor="let video of videos; let i = index"
+        class="video-card"
+        style="aspect-ratio: 16/9"
+        [ngClass]="getCardState(i)"
+        (click)="activeIndex !== i && (activeIndex < i ? next() : prev())"
       >
-      </iframe>
+        <iframe
+  [src]="video.src"
+  width="640"
+  height="480"
+></iframe>
+      </div>
+    </div>
+
+    <!-- Arrow controls -->
+    <div class="flex flex-col gap-3">
+      <button
+        class="carousel-btn"
+        [disabled]="activeIndex === 0"
+        (click)="prev()"
+        aria-label="Previous"
+      >
+        <svg
+          class="w-4 h-4"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.5"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M5 15l7-7 7 7"
+          />
+        </svg>
+      </button>
+
+      <!-- Dot indicators -->
+      <div class="flex flex-col items-center gap-2 py-1">
+        <span
+          *ngFor="let video of videos; let i = index"
+          class="rounded-full transition-all duration-300 cursor-pointer"
+          [ngClass]="
+            i === activeIndex ? 'w-1.5 h-4 bg-white' : 'w-1.5 h-1.5 bg-white/25'
+          "
+          (click)="activeIndex = i"
+        ></span>
+      </div>
+
+      <button
+        class="carousel-btn"
+        [disabled]="activeIndex === videos.length - 1"
+        (click)="next()"
+        aria-label="Next"
+      >
+        <svg
+          class="w-4 h-4"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.5"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M19 9l-7 7-7-7"
+          />
+        </svg>
+      </button>
     </div>
   </div>
 </section>
