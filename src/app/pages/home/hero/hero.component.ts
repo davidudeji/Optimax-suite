@@ -1,5 +1,4 @@
 import { Component, OnInit, OnDestroy, HostListener } from '@angular/core';
-import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 
 @Component({
   selector: 'app-hero',
@@ -7,47 +6,26 @@ import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
   styleUrl: './hero.component.css',
 })
 export class HeroComponent implements OnInit, OnDestroy {
-  // videos = [
-  //   {
-  //     src: 'https://drive.google.com/file/d/1oKTRKw3zyWOIKZ2sytkvbHy4Wa6tmELw/preview',
-  //     label: 'Point of Sale',
-  //   },
-  //   {
-  //     src: 'https://drive.google.com/file/d/1oKTRKw3zyWOIKZ2sytkvbHy4Wa6tmELw/preview',
-  //     label: 'HR & Payroll',
-  //   },
-  //   {
-  //     src: 'https://drive.google.com/file/d/1oKTRKw3zyWOIKZ2sytkvbHy4Wa6tmELw/preview',
-  //     label: 'Accounting',
-  //   },
-  // ];
-  videos: { src: SafeResourceUrl; label: string }[] = [];
+  images: { src: string; alt: string }[] = [];
 
   activeIndex = 1; // start with middle card focused
   isDragging = false;
   private dragStartY = 0;
   private dragThreshold = 40;
-  constructor(private sanitizer: DomSanitizer) {}
 
   ngOnInit() {
-    this.videos = [
+    this.images = [
       {
-        src: this.sanitizer.bypassSecurityTrustResourceUrl(
-          'https://www.youtube.com/embed/_7CsHZxtZb0',
-        ),
-        label: 'Video 1',
+        src: 'assets/images/1.jpeg',
+        alt: 'Point of Sale',
       },
       {
-        src: this.sanitizer.bypassSecurityTrustResourceUrl(
-          'https://drive.google.com/file/d/1oKTRKw3zyWOIKZ2sytkvbHy4Wa6tmELw/preview',
-        ),
-        label: 'Video 2',
+        src: 'assets/images/4.jpeg',
+        alt: 'HR & Payroll',
       },
       {
-        src: this.sanitizer.bypassSecurityTrustResourceUrl(
-          'https://www.youtube.com/embed/DpyCo34XqZY',
-        ),
-        label: 'Video 3',
+        src: 'assets/images/8.jpeg',
+        alt: 'Accounting',
       },
     ];
   }
@@ -58,7 +36,7 @@ export class HeroComponent implements OnInit, OnDestroy {
   }
 
   next() {
-    if (this.activeIndex < this.videos.length - 1) this.activeIndex++;
+    if (this.activeIndex < this.images.length - 1) this.activeIndex++;
   }
 
   onDragStart(e: MouseEvent | TouchEvent) {
