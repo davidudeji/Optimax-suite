@@ -15,15 +15,15 @@
       intelligent system designed to keep your business moving.
     </p>
     <div class="flex items-center gap-4">
-      <a
-        target="_blank"
+      
+      <a  target="_blank"
         href="https://docs.google.com/forms/d/e/1FAIpQLSep22HKqDrdDigPIj3TwqBwmMw72mNopDUlIYOAwH_HWd3ElA/viewform?usp=publish-editor"
         class="border-2 border-white text-white hover:text-black font-semibold text-sm px-6 py-3 rounded-md hover:bg-white transition-colors"
       >
         Contact Sales
       </a>
-      <a
-        href="/get-started"
+      
+       <a href="/get-started"
         class="text-white font-semibold text-sm px-6 py-3 rounded-md hover:bg-[#2e6276]/80 transition-colors"
       >
         Get Started
@@ -31,7 +31,7 @@
     </div>
   </div>
 
-  <!-- Right: Vertical video carousel -->
+  <!-- Right: Vertical image carousel -->
   <div class="flex-1 max-w-2xl w-full flex items-center gap-4">
     <!-- Carousel stage -->
     <div
@@ -42,28 +42,25 @@
       (wheel)="onWheel($event)"
     >
       <div
-        *ngFor="let video of videos; let i = index"
+        *ngFor="let image of images; let i = index"
         class="video-card"
         style="aspect-ratio: 16/9"
         [ngClass]="getCardState(i)"
         (click)="activeIndex !== i && (activeIndex < i ? next() : prev())"
       >
-        <iframe
-  [src]="video.src"
-  width="640"
-  height="480"
-></iframe>
+        <img
+          [src]="image.src"
+          [alt]="image.alt"
+          width="640"
+          height="480"
+          class="w-full h-full object-cover"
+        />
       </div>
     </div>
 
     <!-- Arrow controls -->
     <div class="flex flex-col gap-3">
-      <button
-        class="carousel-btn"
-        [disabled]="activeIndex === 0"
-        (click)="prev()"
-        aria-label="Previous"
-      >
+      <button class="carousel-btn" (click)="prev()" aria-label="Previous">
         <svg
           class="w-4 h-4"
           fill="none"
@@ -82,21 +79,16 @@
       <!-- Dot indicators -->
       <div class="flex flex-col items-center gap-2 py-1">
         <span
-          *ngFor="let video of videos; let i = index"
+          *ngFor="let image of images; let i = index"
           class="rounded-full transition-all duration-300 cursor-pointer"
           [ngClass]="
             i === activeIndex ? 'w-1.5 h-4 bg-white' : 'w-1.5 h-1.5 bg-white/25'
           "
-          (click)="activeIndex = i"
+          (click)="goTo(i)"
         ></span>
       </div>
 
-      <button
-        class="carousel-btn"
-        [disabled]="activeIndex === videos.length - 1"
-        (click)="next()"
-        aria-label="Next"
-      >
+      <button class="carousel-btn" (click)="next()" aria-label="Next">
         <svg
           class="w-4 h-4"
           fill="none"

@@ -1,5 +1,4 @@
 import { Component, OnInit, OnDestroy, HostListener } from '@angular/core';
-import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 
 @Component({
   selector: 'app-hero',
@@ -7,58 +6,63 @@ import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
   styleUrl: './hero.component.css',
 })
 export class HeroComponent implements OnInit, OnDestroy {
-  // videos = [
-  //   {
-  //     src: 'https://drive.google.com/file/d/1oKTRKw3zyWOIKZ2sytkvbHy4Wa6tmELw/preview',
-  //     label: 'Point of Sale',
-  //   },
-  //   {
-  //     src: 'https://drive.google.com/file/d/1oKTRKw3zyWOIKZ2sytkvbHy4Wa6tmELw/preview',
-  //     label: 'HR & Payroll',
-  //   },
-  //   {
-  //     src: 'https://drive.google.com/file/d/1oKTRKw3zyWOIKZ2sytkvbHy4Wa6tmELw/preview',
-  //     label: 'Accounting',
-  //   },
-  // ];
-  videos: { src: SafeResourceUrl; label: string }[] = [];
+  images: { src: string; alt: string }[] = [];
 
   activeIndex = 1; // start with middle card focused
   isDragging = false;
   private dragStartY = 0;
   private dragThreshold = 40;
-  constructor(private sanitizer: DomSanitizer) {}
+
+  private autoplayInterval: ReturnType<typeof setInterval> | null = null;
+  private autoplayDelay = 4000; // ms between auto-switches
 
   ngOnInit() {
-    this.videos = [
-      {
-        src: this.sanitizer.bypassSecurityTrustResourceUrl(
-          'https://www.youtube.com/embed/_7CsHZxtZb0',
-        ),
-        label: 'Video 1',
-      },
-      {
-        src: this.sanitizer.bypassSecurityTrustResourceUrl(
-          'https://drive.google.com/file/d/1oKTRKw3zyWOIKZ2sytkvbHy4Wa6tmELw/preview',
-        ),
-        label: 'Video 2',
-      },
-      {
-        src: this.sanitizer.bypassSecurityTrustResourceUrl(
-          'https://www.youtube.com/embed/DpyCo34XqZY',
-        ),
-        label: 'Video 3',
-      },
+    this.images = [
+      { src: 'assets/images/1.jpeg', alt: 'Point of Sale' },
+      { src: 'assets/images/2.jpeg', alt: 'HR & Payroll' },
+      { src: 'assets/images/3.jpeg', alt: 'Accounting' },
+      { src: 'assets/images/4.jpeg', alt: 'Accounting' },
+      { src: 'assets/images/3.jpeg', alt: 'Accounting' },
+      { src: 'assets/images/8.jpeg', alt: 'Accounting' },
     ];
+
+    this.startAutoplay();
   }
-  ngOnDestroy() {}
+
+  ngOnDestroy() {
+    this.stopAutoplay();
+  }
+
+  startAutoplay() {
+    this.stopAutoplay(); // avoid duplicate timers
+    this.autoplayInterval = setInterval(() => {
+      this.autoNext();
+    }, this.autoplayDelay);
+  }
+
+  stopAutoplay() {
+    if (this.autoplayInterval) {
+      clearInterval(this.autoplayInterval);
+      this.autoplayInterval = null;
+    }
+  }
+
+  // Loops back to the start instead of stopping at the last image
+  autoNext() {
+    this.activeIndex =
+      this.activeIndex < this.images.length - 1 ? this.activeIndex + 1 : 0;
+  }
 
   prev() {
-    if (this.activeIndex > 0) this.activeIndex--;
+    this.activeIndex =
+      this.activeIndex > 0 ? this.activeIndex - 1 : this.images.length - 1;
+    this.startAutoplay();
   }
 
   next() {
-    if (this.activeIndex < this.videos.length - 1) this.activeIndex++;
+    this.activeIndex =
+      this.activeIndex < this.images.length - 1 ? this.activeIndex + 1 : 0;
+    this.startAutoplay();
   }
 
   onDragStart(e: MouseEvent | TouchEvent) {
@@ -85,11 +89,16 @@ export class HeroComponent implements OnInit, OnDestroy {
     this.isDragging = false;
   }
 
-  // Wheel scroll on the carousel
   onWheel(e: WheelEvent) {
     e.preventDefault();
     if (e.deltaY > 0) this.next();
     else this.prev();
+    // next()/prev() already reset autoplay
+  }
+
+  goTo(i: number) {
+    this.activeIndex = i;
+    this.startAutoplay();
   }
 
   getCardState(i: number): 'active' | 'above' | 'below' {
