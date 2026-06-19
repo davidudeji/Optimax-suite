@@ -180,6 +180,78 @@
           >Resend Confirmation</button>
         </p>
 
+        <!-- ── Self-Host Deploy Section ─────────────────────────── -->
+        <div class="mt-10 w-full max-w-xl">
+          <button
+            (click)="showSelfHost.set(!showSelfHost())"
+            class="w-full flex items-center justify-between px-5 py-4 rounded-xl border border-gray-200 bg-white hover:border-customBlue hover:shadow-sm transition-all"
+          >
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-lg bg-customBlue/10 flex items-center justify-center">
+                <svg class="w-5 h-5 text-customBlue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+              </div>
+              <div class="text-left">
+                <p class="text-sm font-semibold text-gray-800">Deploy Your Own Instance</p>
+                <p class="text-xs text-gray-500">Host OptimaX on your own server</p>
+              </div>
+            </div>
+            <svg class="w-4 h-4 text-gray-400 transition-transform duration-200"
+              [class.rotate-90]="showSelfHost()"
+              fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+            </svg>
+          </button>
+
+          <div *ngIf="showSelfHost()" class="mt-3 p-5 rounded-xl border border-gray-100 bg-gray-50 text-left">
+
+            <div class="mb-4">
+              <p class="text-xs font-medium text-gray-500 uppercase tracking-wide mb-1">Your Tenant ID</p>
+              <code class="text-sm font-mono bg-white border border-gray-200 rounded-lg px-3 py-2 block text-customBlue">
+                {{ tenantId() || '...' }}
+              </code>
+            </div>
+
+            <div class="mb-4">
+              <label class="text-xs font-medium text-gray-500 uppercase tracking-wide block mb-1">
+                Server Domain or IP <span class="normal-case text-gray-400">(optional)</span>
+              </label>
+              <input
+                type="text"
+                placeholder="e.g. erp.yourcompany.com or 192.168.1.100"
+                [value]="serverUrl()"
+                (input)="serverUrl.set($any($event.target).value)"
+                class="w-full text-sm border border-gray-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-customBlue/30"
+              />
+            </div>
+
+            <div class="mb-4">
+              <p class="text-xs font-medium text-gray-500 uppercase tracking-wide mb-2">Install Command</p>
+              <div class="relative">
+                <pre class="text-xs bg-gray-900 text-green-400 rounded-lg p-4 overflow-x-auto whitespace-pre-wrap break-all leading-relaxed">{{ installCommand() }}</pre>
+                <button
+                  (click)="copyCommand()"
+                  class="absolute top-2 right-2 px-2 py-1 rounded text-xs font-medium transition-all"
+                  [ngClass]="copied() ? 'bg-green-500 text-white' : 'bg-white/10 text-white hover:bg-white/20'"
+                >
+                  {{ copied() ? '✓ Copied' : 'Copy' }}
+                </button>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-2 text-xs text-gray-500 bg-amber-50 border border-amber-100 rounded-lg p-3">
+              <svg class="w-4 h-4 text-amber-500 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+              <span>Replace <strong>YOUR_API_TOKEN</strong> with the deploy token from your OptimaX account settings. Requires Linux or macOS with Podman installed.</span>
+            </div>
+          </div>
+        </div>
+        <!-- ─────────────────────────────────────────────────────── -->
+
       </div>
     </div>
 

@@ -23,6 +23,29 @@ export class OnboardingComponent implements OnInit, OnDestroy {
   isSucessful = this.ob.success.asReadonly();
   resendInProgress = signal(false);
 
+  // ── Self-host deploy section ───────────────────────────────
+  tenantId = computed(() => (this.ob.domain() as any)?.domain || '');
+  serverUrl = signal('');
+  copied = signal(false);
+  showSelfHost = signal(false);
+
+  installCommand = computed(() => {
+    const tid = this.tenantId();
+    const srv = this.serverUrl().trim();
+    const domainFlag = srv ? ` \\\n  --domain=${srv}` : '';
+    return `bash <(curl -fsSL https://install.optimaxsuites.com/install.sh) \\
+  --tenant-id=${tid || 'YOUR_TENANT_ID'} \\
+  --token=YOUR_API_TOKEN${domainFlag}`;
+  });
+
+  copyCommand() {
+    navigator.clipboard.writeText(this.installCommand()).then(() => {
+      this.copied.set(true);
+      setTimeout(() => this.copied.set(false), 2500);
+    });
+  }
+  // ─────────────────────────────────────────────────────────
+
   // ── Carousel ──────────────────────────────────────────────
   slides = [
     {
@@ -77,7 +100,7 @@ export class OnboardingComponent implements OnInit, OnDestroy {
   goToSlide(index: number) {
     this.activeSlide = index;
     this.stopCarousel();
-    this.startCarousel(); // reset timer so it doesn't jump immediately
+    this.startCarousel();
   }
 
   hasUnsavedChanges() {
