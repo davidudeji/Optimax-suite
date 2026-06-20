@@ -1,4 +1,4 @@
-import { Component, EventEmitter, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormGroup, FormBuilder, Validators } from '@angular/forms';
 import { debounceTime, switchMap, of, distinctUntilChanged } from 'rxjs';
 import { OnboardingService } from '../../onboarding.service';
@@ -9,6 +9,7 @@ import { OnboardingService } from '../../onboarding.service';
   styleUrl: './domain-step.component.scss'
 })
 export class DomainStepComponent implements OnInit {
+  @Input() plan: 'saas' | 'dedicated' | 'self-hosted' = 'saas';
   @Output() completed = new EventEmitter<void>();
   @Output() back = new EventEmitter<void>();
 
@@ -83,36 +84,51 @@ this.loading = true;
   // }
 
   ngOnInit() {
+    if (this.plan === 'self-hosted') {
+      // Self-hosted: accept any domain/IP format, field is optional
+      this.domainForm.get('domain')?.setValidators([
+        Validators.pattern('^[a-zA-Z0-9][a-zA-Z0-9.\\-]*$|^\\d{1,3}\\.\\d{1,3}\\.\\d{1,3}\\.\\d{1,3}$')
+      ]);
+      this.domainForm.get('domain')?.updateValueAndValidity();
+      this.domainAvailable = true;
+      this.loading = false;
+      return;
+    }
+
     this.loading = true;
+    const domainValue = this.domainForm.get('domain')?.value;
 
-  const domainValue = this.domainForm.get('domain')?.value;
+    if (!domainValue) {
+      this.loading = false;
+      return;
+    }
 
-  if (!domainValue) {
-    this.loading = false 
-    return
-  }
-
-  if (this.domainForm.get('domain')?.valid) {
-    this.onboardingService.checkAvailability(domainValue)
-      .subscribe(res => {
+    if (this.domainForm.get('domain')?.valid) {
+      this.onboardingService.checkAvailability(domainValue).subscribe(res => {
         this.loading = false;
         this.domainAvailable = res;
       });
-
+    }
   }
-}
 
-  onChange(e: any){
-    console.log(e.target.value)
-      this.onboardingService.domain.set(e.target.value as any);
+  onChange(e: any) {
+    this.onboardingService.domain.set(e.target.value as any);
+  }
+
+  skip() {
+    this.completed.emit();
   }
 
   submit() {
-  
-    if (this.domainForm.valid && this.domainAvailable) {;
-    this.onboardingService.domain.set(this.domainForm.value.domain as any);
-    this.completed.emit();
-  } else return
+    if (this.plan === 'self-hosted') {
+      this.onboardingService.domain.set(this.domainForm.value.domain as any);
+      this.completed.emit();
+      return;
+    }
+    if (this.domainForm.valid && this.domainAvailable) {
+      this.onboardingService.domain.set(this.domainForm.value.domain as any);
+      this.completed.emit();
+    }
   }
 
   goBack(){

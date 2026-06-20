@@ -9,11 +9,18 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
   styleUrl: './onboarding.component.scss'
 })
 export class OnboardingComponent implements OnInit, OnDestroy {
-  steps = [
-    { name: 'Business Registration', label: 'Register your business details' },
-    { name: 'Domain Selection', label: 'Choose your domain name' },
-    { name: 'Super Admin Setup', label: 'Create your admin account' }
-  ];
+  steps = computed(() => {
+    const plan = this.incomingPlan();
+    return [
+      { name: 'Business Registration', label: 'Register your business details' },
+      plan === 'self-hosted'
+        ? { name: 'Server Details', label: 'Your install target domain' }
+        : plan === 'dedicated'
+        ? { name: 'Instance Setup', label: 'Choose your instance identifier' }
+        : { name: 'Domain Selection', label: 'Choose your domain name' },
+      { name: 'Super Admin Setup', label: 'Create your admin account' }
+    ];
+  });
   step = signal(1);
   submitting = signal(false);
   Math = Math;
@@ -62,20 +69,28 @@ export class OnboardingComponent implements OnInit, OnDestroy {
   // ── Carousel ──────────────────────────────────────────────
   slides = [
     {
+      tag: 'Get Started',
       title: 'Create an account',
-      body: 'Register your account today and kickstart your business operations with the best enterprise-grade technology in the market.'
+      body: 'Register your business today and kickstart operations with enterprise-grade technology built for growing teams.',
+      image: 'https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=900&q=80&fit=crop'
     },
     {
+      tag: 'Operations',
       title: 'Streamline your operations',
-      body: 'Manage HR, payroll, and inventory from one centralised platform built for growing businesses.'
+      body: 'Manage HR, payroll, and inventory from one centralised platform — no spreadsheets, no silos.',
+      image: 'https://images.unsplash.com/photo-1553413077-190dd305871c?w=900&q=80&fit=crop'
     },
     {
+      tag: 'Analytics',
       title: 'Real-time business insights',
-      body: 'Make smarter decisions with live dashboards, analytics, and performance reports at your fingertips.'
+      body: 'Make smarter decisions with live dashboards, analytics, and performance reports at your fingertips.',
+      image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=900&q=80&fit=crop'
     },
     {
-      title: 'Built for every industry',
-      body: 'From retail and healthcare to manufacturing — OptimaX adapts to the way your business works.'
+      tag: 'Every Industry',
+      title: 'Built for your industry',
+      body: 'From retail and healthcare to manufacturing — OptimaX adapts to the way your business works.',
+      image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=900&q=80&fit=crop'
     }
   ];
 
