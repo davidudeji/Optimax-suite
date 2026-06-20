@@ -6,7 +6,7 @@ import { Component, OnInit, OnDestroy, HostListener } from '@angular/core';
   styleUrl: './hero.component.css',
 })
 export class HeroComponent implements OnInit, OnDestroy {
-  images: { src: string; alt: string }[] = [];
+  images: { src: string; alt: string; label: string; caption: string }[] = [];
 
   activeIndex = 1; // start with middle card focused
   isDragging = false;
@@ -18,12 +18,42 @@ export class HeroComponent implements OnInit, OnDestroy {
 
   ngOnInit() {
     this.images = [
-      { src: 'assets/images/1.jpeg', alt: 'Point of Sale' },
-      { src: 'assets/images/2.jpeg', alt: 'HR & Payroll' },
-      { src: 'assets/images/3.jpeg', alt: 'Accounting' },
-      { src: 'assets/images/4.jpeg', alt: 'Accounting' },
-      { src: 'assets/images/3.jpeg', alt: 'Accounting' },
-      { src: 'assets/images/8.jpeg', alt: 'Accounting' },
+      {
+        src: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1280&q=80',
+        alt: 'Point of Sale',
+        label: 'OptimaX POS',
+        caption: 'Sell faster at every counter',
+      },
+      {
+        src: 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=1280&q=80',
+        alt: 'Accounting & Finance',
+        label: 'Accounting',
+        caption: 'Full financial clarity, always',
+      },
+      {
+        src: 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=1280&q=80',
+        alt: 'HR & Payroll',
+        label: 'HR & Payroll',
+        caption: 'Manage your people with ease',
+      },
+      {
+        src: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1280&q=80',
+        alt: 'Analytics & Reporting',
+        label: 'Analytics',
+        caption: 'Decisions backed by real data',
+      },
+      {
+        src: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=1280&q=80',
+        alt: 'Inventory & Procurement',
+        label: 'Procurement',
+        caption: 'Zero supply chain surprises',
+      },
+      {
+        src: 'https://images.unsplash.com/photo-1552664730-d307ca884978?w=1280&q=80',
+        alt: 'CRM & Sales',
+        label: 'CRM',
+        caption: 'Build lasting customer relationships',
+      },
     ];
 
     this.startAutoplay();
