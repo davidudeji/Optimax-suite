@@ -5,4 +5,6 @@ import { Component } from '@angular/core';
   standalone: false,
   templateUrl: './home-cta.component.html',
 })
-export class HomeCTAComponent {}
+export class HomeCTAComponent {
+  currentYear = new Date().getFullYear();
+}

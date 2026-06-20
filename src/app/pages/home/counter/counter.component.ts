@@ -20,10 +20,10 @@ export class CounterComponent implements OnInit {
     this.observer = new IntersectionObserver((entries) => {
       if (entries[0].isIntersecting && !this.animated) {
         this.animated = true;
-        this.animateCount('clients', 1200, 2000);
-        this.animateCount('users', 48000, 2500);
+        this.animateCount('clients', 100, 2000);
+        this.animateCount('users', 512, 1800);
         this.animateCount('modules', 12, 1500);
-        this.animateCount('countries', 18, 1800);
+        this.animateCount('countries', 4, 1200);
       }
     }, { threshold: 0.3 });
     this.observer.observe(this.el.nativeElement);
