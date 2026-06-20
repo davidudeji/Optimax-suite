@@ -142,10 +142,26 @@
           </svg>
         </div>
 
-        <h1 class="text-3xl font-semibold text-gray-800 mb-3">Registration Successful!</h1>
+        <h1 class="text-3xl font-semibold text-gray-800 mb-3">
+          <ng-container [ngSwitch]="incomingPlan()">
+            <span *ngSwitchCase="'self-hosted'">You're Almost Live!</span>
+            <span *ngSwitchCase="'dedicated'">Your Dedicated Instance is Being Provisioned</span>
+            <span *ngSwitchDefault>Registration Successful!</span>
+          </ng-container>
+        </h1>
 
         <p class="text-gray-600 text-base max-w-md mb-6">
-          We've sent a confirmation link to your email address. Please check your inbox (and spam folder) to verify your account before continuing.
+          <ng-container [ngSwitch]="incomingPlan()">
+            <span *ngSwitchCase="'self-hosted'">
+              We've sent a confirmation link to your email. After verifying, check your email for your <strong>deploy token</strong> — you'll use it to run the one-line installer on your server.
+            </span>
+            <span *ngSwitchCase="'dedicated'">
+              We've sent a confirmation link to your email. Once verified, our team will automatically provision your dedicated OptimaX instance — you'll receive credentials within minutes.
+            </span>
+            <span *ngSwitchDefault>
+              We've sent a confirmation link to your email address. Please check your inbox (and spam folder) to verify your account before continuing.
+            </span>
+          </ng-container>
         </p>
 
         <img
@@ -180,8 +196,28 @@
           >Resend Confirmation</button>
         </p>
 
+        <!-- ── Dedicated Cloud next-steps ──────────────────────── -->
+        <div *ngIf="incomingPlan() === 'dedicated'" class="mt-10 w-full max-w-xl p-5 rounded-xl border border-blue-100 bg-blue-50 text-left">
+          <div class="flex items-start gap-3">
+            <svg class="w-6 h-6 text-customBlue mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/>
+            </svg>
+            <div>
+              <p class="text-sm font-semibold text-gray-800 mb-1">What happens next?</p>
+              <ol class="text-xs text-gray-600 space-y-1 list-decimal list-inside">
+                <li>Verify your email address using the link we sent.</li>
+                <li>Our system provisions your dedicated VPS automatically.</li>
+                <li>You'll receive a second email with your instance URL and login credentials.</li>
+                <li>Your dedicated instance will be live within 5–10 minutes.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+        <!-- ─────────────────────────────────────────────────────── -->
+
         <!-- ── Self-Host Deploy Section ─────────────────────────── -->
-        <div class="mt-10 w-full max-w-xl">
+        <div *ngIf="incomingPlan() !== 'dedicated'" class="mt-10 w-full max-w-xl">
           <button
             (click)="showSelfHost.set(!showSelfHost())"
             class="w-full flex items-center justify-between px-5 py-4 rounded-xl border border-gray-200 bg-white hover:border-customBlue hover:shadow-sm transition-all"
@@ -194,8 +230,12 @@
                 </svg>
               </div>
               <div class="text-left">
-                <p class="text-sm font-semibold text-gray-800">Deploy Your Own Instance</p>
-                <p class="text-xs text-gray-500">Host OptimaX on your own server</p>
+                <p class="text-sm font-semibold text-gray-800">
+                  {{ incomingPlan() === 'self-hosted' ? 'Your Self-Hosted Installer' : 'Deploy Your Own Instance' }}
+                </p>
+                <p class="text-xs text-gray-500">
+                  {{ incomingPlan() === 'self-hosted' ? 'Run this command on your Linux server' : 'Host OptimaX on your own server' }}
+                </p>
               </div>
             </div>
             <svg class="w-4 h-4 text-gray-400 transition-transform duration-200"
@@ -206,6 +246,10 @@
           </button>
 
           <div *ngIf="showSelfHost()" class="mt-3 p-5 rounded-xl border border-gray-100 bg-gray-50 text-left">
+
+            <div *ngIf="incomingPlan() === 'self-hosted'" class="mb-4 p-3 rounded-lg bg-blue-50 border border-blue-100 text-xs text-blue-800">
+              Your deploy token (<strong>OPTMX-XXXXX</strong>) will arrive in a separate email once payment is confirmed. Paste it into the command below.
+            </div>
 
             <div class="mb-4">
               <p class="text-xs font-medium text-gray-500 uppercase tracking-wide mb-1">Your Tenant ID</p>
@@ -246,7 +290,12 @@
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                   d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
               </svg>
-              <span>Replace <strong>YOUR_API_TOKEN</strong> with the deploy token from your OptimaX account settings. Requires Linux or macOS with Podman installed.</span>
+              <span *ngIf="incomingPlan() === 'self-hosted'">
+                Replace <strong>OPTMX-XXXXX</strong> with the deploy token from your email. Requires Linux with Docker or Podman installed.
+              </span>
+              <span *ngIf="incomingPlan() !== 'self-hosted'">
+                Replace <strong>YOUR_API_TOKEN</strong> with the deploy token from your OptimaX account settings. Requires Linux or macOS with Docker installed.
+              </span>
             </div>
           </div>
         </div>

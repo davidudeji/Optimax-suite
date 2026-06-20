@@ -1,4 +1,5 @@
 import { Component, computed, effect, signal, OnInit, OnDestroy } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
 import { OnboardingService } from './onboarding.service';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 
@@ -23,17 +24,29 @@ export class OnboardingComponent implements OnInit, OnDestroy {
   isSucessful = this.ob.success.asReadonly();
   resendInProgress = signal(false);
 
+  // ── Plan detection from query param ──────────────────────
+  incomingPlan = signal<'self-hosted' | 'dedicated' | 'saas'>('saas');
+  // ─────────────────────────────────────────────────────────
+
   // ── Self-host deploy section ───────────────────────────────
   tenantId = computed(() => (this.ob.domain() as any)?.domain || '');
   serverUrl = signal('');
   copied = signal(false);
   showSelfHost = signal(false);
+  deployToken = signal('');  // filled after self-hosted payment confirmed
 
   installCommand = computed(() => {
-    const tid = this.tenantId();
+    const tok = this.deployToken().trim();
     const srv = this.serverUrl().trim();
     const domainFlag = srv ? ` \\\n  --domain=${srv}` : '';
-    return `bash <(curl -fsSL https://install.optimaxsuites.com/install.sh) \\
+    if (tok) {
+      return `curl -fsSL https://install.optimaxsuites.com/install.sh \\
+  | bash -s -- \\
+  --deploy-token=${tok}${domainFlag}`;
+    }
+    const tid = this.tenantId();
+    return `curl -fsSL https://install.optimaxsuites.com/install.sh \\
+  | bash -s -- \\
   --tenant-id=${tid || 'YOUR_TENANT_ID'} \\
   --token=YOUR_API_TOKEN${domainFlag}`;
   });
@@ -70,7 +83,7 @@ export class OnboardingComponent implements OnInit, OnDestroy {
   private carouselTimer: any;
   // ─────────────────────────────────────────────────────────
 
-  constructor(public ob: OnboardingService, private http: HttpClient) {
+  constructor(public ob: OnboardingService, private http: HttpClient, private route: ActivatedRoute) {
     effect(() => {
       console.log('Admin changed:', this.admin());
       console.log('Domain changed:', this.domain());
@@ -79,6 +92,15 @@ export class OnboardingComponent implements OnInit, OnDestroy {
 
   ngOnInit() {
     this.startCarousel();
+    this.route.queryParams.subscribe(params => {
+      const plan = params['plan'];
+      if (plan === 'self-hosted' || plan === 'dedicated') {
+        this.incomingPlan.set(plan);
+      }
+      if (plan === 'self-hosted') {
+        this.showSelfHost.set(true);
+      }
+    });
   }
 
   ngOnDestroy() {
