@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { ForumService, ForumCategory, ForumThread } from '../../services/forum.service';
-import { ForumAuthService } from '../../services/forum-auth.service';
+import { ForumAuthService, ForumUser } from '../../services/forum-auth.service';
 
 @Component({
   selector: 'app-forum-home',
@@ -12,10 +12,12 @@ export class ForumHomeComponent implements OnInit {
   categories: ForumCategory[] = [];
   recentThreads: ForumThread[] = [];
   loading = true;
+  showAuthModal = false;
+  authModalMode: 'login' | 'signup' = 'login';
 
   constructor(
+    public forumAuthService: ForumAuthService,
     private forumService: ForumService,
-    private forumAuthService: ForumAuthService,
     private router: Router
   ) {}
 
@@ -51,10 +53,29 @@ export class ForumHomeComponent implements OnInit {
 
   goToNewThread(): void {
     if (!this.forumAuthService.isLoggedIn()) {
-      this.router.navigate(['/community/new']);
-    } else {
-      this.router.navigate(['/community/new']);
+      this.authModalMode = 'signup';
+      this.showAuthModal = true;
+      return;
     }
+    this.router.navigate(['/community/new']);
+  }
+
+  openLogin(): void {
+    this.authModalMode = 'login';
+    this.showAuthModal = true;
+  }
+
+  openSignup(): void {
+    this.authModalMode = 'signup';
+    this.showAuthModal = true;
+  }
+
+  logout(): void {
+    this.forumAuthService.logout();
+  }
+
+  onAuthSuccess(user: ForumUser): void {
+    this.showAuthModal = false;
   }
 
   formatRelativeTime(dateStr: string): string {

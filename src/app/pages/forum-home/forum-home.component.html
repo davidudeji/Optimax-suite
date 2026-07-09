@@ -12,15 +12,42 @@
       <p class="text-white/70 text-lg leading-relaxed mb-8">
         Ask questions, share ideas, report bugs, shape the future of OptimaX ERP
       </p>
-      <button
-        (click)="goToNewThread()"
-        class="inline-flex items-center gap-2 px-7 py-3.5 bg-[#2EB270] text-white font-semibold rounded-xl hover:bg-[#27a065] transition-colors text-sm shadow-lg"
-      >
-        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
-        </svg>
-        Start a Discussion
-      </button>
+
+      <!-- Logged-in state -->
+      <div *ngIf="forumAuthService.isLoggedIn()" class="flex flex-col sm:flex-row items-center justify-center gap-3">
+        <div class="flex items-center gap-3 bg-white/10 rounded-xl px-4 py-2.5">
+          <div class="w-8 h-8 rounded-full bg-[#2EB270] flex items-center justify-center text-white text-sm font-bold">
+            {{ forumAuthService.getUser()?.name?.charAt(0)?.toUpperCase() || '?' }}
+          </div>
+          <span class="text-white text-sm font-semibold">{{ forumAuthService.getUser()?.name }}</span>
+          <button (click)="logout()" class="text-white/50 hover:text-white text-xs ml-2 transition-colors">Sign out</button>
+        </div>
+        <button
+          (click)="goToNewThread()"
+          class="inline-flex items-center gap-2 px-7 py-3 bg-[#2EB270] text-white font-semibold rounded-xl hover:bg-[#27a065] transition-colors text-sm shadow-lg"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+          </svg>
+          Start a Discussion
+        </button>
+      </div>
+
+      <!-- Logged-out state -->
+      <div *ngIf="!forumAuthService.isLoggedIn()" class="flex flex-col sm:flex-row items-center justify-center gap-3">
+        <button
+          (click)="openSignup()"
+          class="inline-flex items-center gap-2 px-7 py-3.5 bg-[#2EB270] text-white font-semibold rounded-xl hover:bg-[#27a065] transition-colors text-sm shadow-lg"
+        >
+          Join the Community
+        </button>
+        <button
+          (click)="openLogin()"
+          class="inline-flex items-center gap-2 px-7 py-3.5 bg-white/10 hover:bg-white/20 text-white font-semibold rounded-xl transition-colors text-sm border border-white/20"
+        >
+          Sign In
+        </button>
+      </div>
     </div>
   </div>
 
@@ -161,3 +188,11 @@
     </div>
   </div>
 </div>
+
+<!-- Auth Modal -->
+<app-forum-auth-modal
+  *ngIf="showAuthModal"
+  [mode]="authModalMode"
+  (close)="showAuthModal=false"
+  (authSuccess)="onAuthSuccess($event)"
+></app-forum-auth-modal>
