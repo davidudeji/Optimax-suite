@@ -45,16 +45,16 @@
         <p class="text-xs text-gray-400 font-medium mt-1">Total Posts</p>
       </div>
       <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-5 text-center">
-        <p class="text-3xl font-extrabold text-[#2EB270]">{{ userPosts }}</p>
-        <p class="text-xs text-gray-400 font-medium mt-1">Published by You</p>
+        <p class="text-3xl font-extrabold text-[#2EB270]">{{ publishedPosts }}</p>
+        <p class="text-xs text-gray-400 font-medium mt-1">Published</p>
       </div>
       <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-5 text-center">
         <p class="text-3xl font-extrabold text-[#7c3aed]">{{ filteredPosts.length }}</p>
         <p class="text-xs text-gray-400 font-medium mt-1">Showing</p>
       </div>
       <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-5 text-center">
-        <p class="text-3xl font-extrabold text-[#f97316]">{{ totalPosts - userPosts }}</p>
-        <p class="text-xs text-gray-400 font-medium mt-1">Seed Posts</p>
+        <p class="text-3xl font-extrabold text-[#f97316]">{{ totalPosts - publishedPosts }}</p>
+        <p class="text-xs text-gray-400 font-medium mt-1">Default Posts</p>
       </div>
     </div>
 
@@ -112,7 +112,7 @@
         <div class="min-w-0">
           <div class="flex items-center gap-2 flex-wrap">
             <p class="text-sm font-semibold text-[#272725] truncate">{{ post.title }}</p>
-            <span *ngIf="isInitial(post.id)" class="text-[10px] px-2 py-0.5 bg-gray-100 text-gray-400 rounded-full font-semibold">Seed</span>
+            <span *ngIf="isDefault(post.id)" class="text-[10px] px-2 py-0.5 bg-gray-100 text-gray-400 rounded-full font-semibold">Default</span>
           </div>
           <p class="text-xs text-gray-400 mt-0.5">{{ post.author }} &bull; {{ post.readTime }}</p>
         </div>
@@ -129,6 +129,15 @@
         <!-- Actions -->
         <div class="flex items-center gap-2">
           <button
+            (click)="copyLink(post.slug)"
+            title="Copy shareable link"
+            class="w-8 h-8 rounded-lg border border-gray-200 flex items-center justify-center text-gray-400 hover:text-[#2e6276] hover:border-[#2e6276] transition-colors"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+          </button>
+          <button
             (click)="viewPost(post.slug)"
             title="View post"
             class="w-8 h-8 rounded-lg border border-gray-200 flex items-center justify-center text-gray-500 hover:text-[#2e6276] hover:border-[#2e6276] transition-colors"
@@ -138,10 +147,12 @@
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
             </svg>
           </button>
+          <!-- Delete: only visible to ROLE_ADMIN, disabled for default posts -->
           <button
+            *ngIf="auth.isAdmin()"
             (click)="requestDelete(post.id)"
-            [disabled]="isInitial(post.id)"
-            [title]="isInitial(post.id) ? 'Seed posts cannot be deleted' : 'Delete post'"
+            [disabled]="isDefault(post.id) || deleting"
+            [title]="isDefault(post.id) ? 'Default posts cannot be deleted' : 'Delete post'"
             class="w-8 h-8 rounded-lg border border-gray-200 flex items-center justify-center text-gray-400 hover:text-red-500 hover:border-red-300 transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
           >
             <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">

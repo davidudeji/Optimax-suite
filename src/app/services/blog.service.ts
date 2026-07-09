@@ -1,4 +1,6 @@
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
+import { BehaviorSubject, Observable, catchError, of, tap } from 'rxjs';
 
 export interface BlogPost {
   id: string;
@@ -18,6 +20,8 @@ export interface BlogPost {
 }
 
 const STORAGE_KEY = 'optimax_blog_posts';
+const API = 'https://be.optimaxsuites.com/x/api/v2';
+const TENANT = 'optimax';
 
 const INITIAL_POSTS: BlogPost[] = [
   {
@@ -271,70 +275,93 @@ const INITIAL_POSTS: BlogPost[] = [
 
 @Injectable({ providedIn: 'root' })
 export class BlogService {
-  private posts: BlogPost[] = [];
+  private subject = new BehaviorSubject<BlogPost[]>([...INITIAL_POSTS]);
+  readonly posts$ = this.subject.asObservable();
 
-  constructor() {
-    this.loadPosts();
+  constructor(private http: HttpClient) {
+    this.fetchFromApi();
   }
 
-  private loadPosts(): void {
-    const stored = localStorage.getItem(STORAGE_KEY);
-    if (stored) {
-      try {
-        const created: BlogPost[] = JSON.parse(stored);
-        this.posts = [...INITIAL_POSTS, ...created];
-      } catch {
-        this.posts = [...INITIAL_POSTS];
-      }
-    } else {
-      this.posts = [...INITIAL_POSTS];
-    }
+  // Try the ERP blog API; fall back to localStorage if not available yet
+  private fetchFromApi(): void {
+    this.http
+      .get<BlogPost[]>(`${API}/blog/posts`, { headers: { 'X-Tenant-ID': TENANT } })
+      .pipe(
+        catchError(() => {
+          this.subject.next([...INITIAL_POSTS, ...this.getLocal()]);
+          return of(null);
+        })
+      )
+      .subscribe((remote) => {
+        if (remote !== null) {
+          this.subject.next([...INITIAL_POSTS, ...remote]);
+        }
+      });
   }
 
-  getAllPosts(): BlogPost[] {
-    return this.posts;
+  private getLocal(): BlogPost[] {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }
+    catch { return []; }
   }
+
+  private authHeaders(token: string): HttpHeaders {
+    return new HttpHeaders({ 'X-Tenant-ID': TENANT, Authorization: `Bearer ${token}` });
+  }
+
+  getAllPosts(): BlogPost[] { return this.subject.value; }
 
   getPostsByCategory(category: string): BlogPost[] {
-    if (category === 'All') return this.posts;
-    return this.posts.filter(p => p.category === category);
+    return category === 'All'
+      ? this.subject.value
+      : this.subject.value.filter((p) => p.category === category);
   }
 
   getPostBySlug(slug: string): BlogPost | undefined {
-    return this.posts.find(p => p.slug === slug);
+    return this.subject.value.find((p) => p.slug === slug);
   }
 
-  createPost(post: Omit<BlogPost, 'id'>): BlogPost {
-    const newPost: BlogPost = { ...post, id: Date.now().toString() };
-    const stored = localStorage.getItem(STORAGE_KEY);
-    const created: BlogPost[] = stored ? JSON.parse(stored) : [];
-    created.unshift(newPost);
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(created));
-    this.posts = [newPost, ...this.posts];
-    return newPost;
+  createPost(post: Omit<BlogPost, 'id'>, token: string): Observable<BlogPost> {
+    const draft: BlogPost = { ...post, id: Date.now().toString() };
+
+    return this.http
+      .post<BlogPost>(`${API}/blog/posts`, draft, { headers: this.authHeaders(token) })
+      .pipe(
+        tap((saved) => this.subject.next([saved, ...this.subject.value])),
+        catchError(() => {
+          // API not ready yet — persist locally so the post still appears
+          const local = this.getLocal();
+          local.unshift(draft);
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(local));
+          this.subject.next([draft, ...this.subject.value]);
+          return of(draft);
+        })
+      );
   }
 
-  deletePost(id: string): void {
-    const isInitial = INITIAL_POSTS.some(p => p.id === id);
-    if (isInitial) return; // cannot delete seed posts
+  deletePost(id: string, token: string): Observable<void> {
+    if (this.isInitialPost(id)) return of(undefined);
 
-    const stored = localStorage.getItem(STORAGE_KEY);
-    if (stored) {
-      const created: BlogPost[] = JSON.parse(stored).filter((p: BlogPost) => p.id !== id);
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(created));
-    }
-    this.posts = this.posts.filter(p => p.id !== id);
+    const drop = () =>
+      this.subject.next(this.subject.value.filter((p) => p.id !== id));
+
+    return this.http
+      .delete<void>(`${API}/blog/posts/${id}`, { headers: this.authHeaders(token) })
+      .pipe(
+        tap(() => drop()),
+        catchError(() => {
+          const local = this.getLocal().filter((p) => p.id !== id);
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(local));
+          drop();
+          return of(undefined);
+        })
+      );
   }
 
   isInitialPost(id: string): boolean {
-    return INITIAL_POSTS.some(p => p.id === id);
+    return INITIAL_POSTS.some((p) => p.id === id);
   }
 
   slugify(title: string): string {
-    return title
-      .toLowerCase()
-      .replace(/[^a-z0-9\s-]/g, '')
-      .trim()
-      .replace(/\s+/g, '-');
+    return title.toLowerCase().replace(/[^a-z0-9\s-]/g, '').trim().replace(/\s+/g, '-');
   }
 }

@@ -199,7 +199,8 @@ export class BlogCreateComponent implements OnInit, AfterViewInit {
     const slug = this.blogService.slugify(this.title);
     const fallbackImage = 'https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?w=800&q=80';
 
-    const post = this.blogService.createPost({
+    const token = this.auth.getCurrentUser()?.token || '';
+    this.blogService.createPost({
       slug,
       title: this.title.trim(),
       excerpt: this.excerpt.trim(),
@@ -213,11 +214,11 @@ export class BlogCreateComponent implements OnInit, AfterViewInit {
       readTime: this.readTime.trim() || this.estimateReadTime(this.content),
       image: this.imageUrl.trim() || fallbackImage,
       imageAlt: this.imageAlt.trim() || this.title,
+    }, token).subscribe((post) => {
+      this.submitting = false;
+      this.submitted = true;
+      this.newSlug = post.slug;
     });
-
-    this.submitting = false;
-    this.submitted = true;
-    this.newSlug = post.slug;
   }
 
   private estimateReadTime(html: string): string {
