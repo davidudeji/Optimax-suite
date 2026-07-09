@@ -1,8 +1,17 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { BlogPost, BlogService } from '../../services/blog.service';
 import { BlogAuthService, AuthUser } from '../../services/blog-auth.service';
+import { ForumService, ForumCategory } from '../../services/forum.service';
+
+const ADMIN_API = 'https://be.optimaxsuites.com/x/api/v2/ai';
+
+const PRESET_COLORS = [
+  '#2e6276', '#2EB270', '#7c3aed', '#ef4444',
+  '#f97316', '#0ea5e9', '#d97706', '#db2777',
+];
 
 @Component({
   selector: 'app-blog-admin',
@@ -19,12 +28,27 @@ export class BlogAdminComponent implements OnInit, OnDestroy {
   filterCategory = 'All';
   categories = ['All', 'ERP', 'Finance', 'HR & Payroll', 'Technology', 'Procurement', 'CRM'];
 
+  // Tabs
+  activeTab: 'posts' | 'categories' = 'posts';
+
+  // Forum category management
+  forumCategories: ForumCategory[] = [];
+  loadingCategories = false;
+  savingCategory = false;
+  deletingCategoryId: number | null = null;
+  categoryError = '';
+  showNewCatForm = false;
+  newCat = { name: '', description: '', slug: '', color: '#2e6276', icon: 'chat-bubble', sortOrder: 10 };
+  presetColors = PRESET_COLORS;
+
   private sub?: Subscription;
 
   constructor(
     private blogService: BlogService,
     public auth: BlogAuthService,
-    private router: Router
+    private router: Router,
+    private http: HttpClient,
+    private forumService: ForumService
   ) {}
 
   ngOnInit(): void {
@@ -53,12 +77,18 @@ export class BlogAdminComponent implements OnInit, OnDestroy {
   cancelDelete(): void { this.confirmDeleteId = null; }
 
   confirmDelete(): void {
-    if (!this.confirmDeleteId || !this.auth.isAdmin()) return;
+    if (!this.confirmDeleteId) return;
     this.deleting = true;
     const token = this.user?.token || '';
-    this.blogService.deletePost(this.confirmDeleteId, token).subscribe(() => {
-      this.deleting = false;
-      this.confirmDeleteId = null;
+    this.blogService.deletePost(this.confirmDeleteId, token).subscribe({
+      next: () => {
+        this.deleting = false;
+        this.confirmDeleteId = null;
+      },
+      error: () => {
+        this.deleting = false;
+        this.confirmDeleteId = null;
+      },
     });
   }
 
@@ -77,5 +107,75 @@ export class BlogAdminComponent implements OnInit, OnDestroy {
       Technology: '#2EB270', Procurement: '#f97316', CRM: '#2EB270',
     };
     return map[category] || '#9ca3af';
+  }
+
+  // ── Tab switching ──────────────────────────────────────────────────
+
+  switchTab(tab: 'posts' | 'categories'): void {
+    this.activeTab = tab;
+    if (tab === 'categories' && this.forumCategories.length === 0) {
+      this.loadForumCategories();
+    }
+  }
+
+  // ── Forum category management ──────────────────────────────────────
+
+  loadForumCategories(): void {
+    this.loadingCategories = true;
+    this.forumService.getCategories().subscribe({
+      next: (cats) => {
+        this.forumCategories = cats;
+        this.loadingCategories = false;
+      },
+      error: () => { this.loadingCategories = false; },
+    });
+  }
+
+  autoSlug(): void {
+    this.newCat.slug = this.newCat.name
+      .toLowerCase()
+      .trim()
+      .replace(/[^a-z0-9\s-]/g, '')
+      .replace(/\s+/g, '-')
+      .replace(/-+/g, '-');
+  }
+
+  createForumCategory(): void {
+    this.categoryError = '';
+    if (!this.newCat.name.trim()) { this.categoryError = 'Name is required.'; return; }
+    if (!this.newCat.slug.trim()) { this.autoSlug(); }
+    this.savingCategory = true;
+    const headers = new HttpHeaders({
+      'X-Tenant-ID': 'optimax',
+      Authorization: `Bearer ${this.user?.token || ''}`,
+    });
+    this.http.post<ForumCategory>(`${ADMIN_API}/community/admin/categories`, this.newCat, { headers }).subscribe({
+      next: (cat) => {
+        this.forumCategories = [...this.forumCategories, cat];
+        this.newCat = { name: '', description: '', slug: '', color: '#2e6276', icon: 'chat-bubble', sortOrder: 10 };
+        this.showNewCatForm = false;
+        this.savingCategory = false;
+      },
+      error: (err) => {
+        this.categoryError = err.error?.message || 'Failed to create category.';
+        this.savingCategory = false;
+      },
+    });
+  }
+
+  deleteForumCategory(id: number): void {
+    if (!confirm('Delete this category? Threads inside it will remain but lose their category.')) return;
+    this.deletingCategoryId = id;
+    const headers = new HttpHeaders({
+      'X-Tenant-ID': 'optimax',
+      Authorization: `Bearer ${this.user?.token || ''}`,
+    });
+    this.http.delete<void>(`${ADMIN_API}/community/admin/categories/${id}`, { headers }).subscribe({
+      next: () => {
+        this.forumCategories = this.forumCategories.filter((c) => c.id !== id);
+        this.deletingCategoryId = null;
+      },
+      error: () => { this.deletingCategoryId = null; },
+    });
   }
 }
