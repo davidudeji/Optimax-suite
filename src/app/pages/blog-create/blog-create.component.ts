@@ -40,6 +40,7 @@ export class BlogCreateComponent implements OnInit, AfterViewInit {
   submitting = false;
   submitted = false;
   newSlug = '';
+  previewMode = false;
 
   constructor(
     private auth: BlogAuthService,
@@ -156,6 +157,36 @@ export class BlogCreateComponent implements OnInit, AfterViewInit {
       };
       reader.readAsDataURL(file);
     });
+  }
+
+  // ── Preview ───────────────────────────────────────────────────────────────
+
+  togglePreview(): void {
+    this.syncContent();
+    this.previewMode = !this.previewMode;
+    if (!this.previewMode) {
+      // Restore editor innerHTML after returning to edit mode
+      setTimeout(() => {
+        if (this.editorEl) this.editorEl.nativeElement.innerHTML = this.content;
+      });
+    }
+  }
+
+  get previewImage(): string {
+    const fallback = 'https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?w=800&q=80';
+    return this.imagePreview || this.imageUrl || fallback;
+  }
+
+  get previewDate(): string {
+    return new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+  }
+
+  get previewReadTime(): string {
+    return this.readTime.trim() || this.estimateReadTime(this.content);
+  }
+
+  get previewCategoryColor(): string {
+    return CATEGORY_COLORS[this.category] || '#2e6276';
   }
 
   // ── Submit ────────────────────────────────────────────────────────────────
