@@ -15,6 +15,7 @@ import { BlogpageComponent } from './pages/blogpage/blogpage.component';
 import { BlogPostComponent } from './pages/blog-post/blog-post.component';
 import { BlogLoginComponent } from './pages/blog-login/blog-login.component';
 import { BlogCreateComponent } from './pages/blog-create/blog-create.component';
+import { BlogAdminComponent } from './pages/blog-admin/blog-admin.component';
 import { ContactpageComponent } from './pages/contactpage/contactpage.component';
 import { IndustrypageComponent } from './pages/industrypage/industrypage.component';
 import { BlogAuthGuard } from './guards/blog-auth.guard';
@@ -35,6 +36,7 @@ const routes: Routes = [
   // General pages
   { path: 'blog', component: BlogpageComponent },
   { path: 'blog/admin/login', component: BlogLoginComponent },
+  { path: 'blog/admin', component: BlogAdminComponent, canActivate: [BlogAuthGuard] },
   { path: 'blog/admin/new', component: BlogCreateComponent, canActivate: [BlogAuthGuard] },
   { path: 'blog/:slug', component: BlogPostComponent },
   { path: 'contact', component: ContactpageComponent },

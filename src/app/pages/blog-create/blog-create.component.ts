@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild, ElementRef, AfterViewInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { BlogAuthService, AuthUser } from '../../services/blog-auth.service';
 import { BlogService } from '../../services/blog.service';
@@ -17,7 +17,10 @@ const CATEGORY_COLORS: Record<string, string> = {
   standalone: false,
   templateUrl: './blog-create.component.html',
 })
-export class BlogCreateComponent implements OnInit {
+export class BlogCreateComponent implements OnInit, AfterViewInit {
+  @ViewChild('editorContent') editorEl!: ElementRef<HTMLDivElement>;
+  @ViewChild('coverFileInput') coverFileInput!: ElementRef<HTMLInputElement>;
+
   user: AuthUser | null = null;
 
   title = '';
@@ -25,11 +28,14 @@ export class BlogCreateComponent implements OnInit {
   content = '';
   category = 'ERP';
   author = '';
-  image = '';
+  imageUrl = '';
+  imagePreview = '';
   imageAlt = '';
   readTime = '';
+  imageError = '';
 
   categories = ['ERP', 'Finance', 'HR & Payroll', 'Technology', 'Procurement', 'CRM'];
+  activeFormats: Record<string, boolean> = {};
 
   submitting = false;
   submitted = false;
@@ -46,20 +52,122 @@ export class BlogCreateComponent implements OnInit {
     if (this.user) this.author = this.user.fullname || this.user.username;
   }
 
+  ngAfterViewInit(): void {
+    document.addEventListener('selectionchange', () => this.refreshFormats());
+  }
+
   get authorInitial(): string {
     return this.author ? this.author.charAt(0).toUpperCase() : '?';
   }
 
-  logout(): void {
-    this.auth.logout();
-    this.router.navigate(['/blog']);
+  // ── Rich text editor ──────────────────────────────────────────────────────
+
+  format(command: string, value?: string): void {
+    this.editorEl.nativeElement.focus();
+    document.execCommand(command, false, value ?? undefined);
+    this.syncContent();
+    this.refreshFormats();
   }
 
+  insertHeading(tag: 'H2' | 'H3'): void {
+    this.editorEl.nativeElement.focus();
+    document.execCommand('formatBlock', false, tag);
+    this.syncContent();
+    this.refreshFormats();
+  }
+
+  insertLink(): void {
+    const url = prompt('Enter URL:');
+    if (url) this.format('createLink', url);
+  }
+
+  insertImage(): void {
+    const url = prompt('Enter image URL:');
+    if (url) this.format('insertImage', url);
+  }
+
+  syncContent(): void {
+    this.content = this.editorEl.nativeElement.innerHTML;
+  }
+
+  refreshFormats(): void {
+    this.activeFormats = {
+      bold: document.queryCommandState('bold'),
+      italic: document.queryCommandState('italic'),
+      underline: document.queryCommandState('underline'),
+      insertUnorderedList: document.queryCommandState('insertUnorderedList'),
+      insertOrderedList: document.queryCommandState('insertOrderedList'),
+    };
+  }
+
+  onEditorPaste(event: ClipboardEvent): void {
+    event.preventDefault();
+    const text = event.clipboardData?.getData('text/plain') || '';
+    document.execCommand('insertText', false, text);
+    this.syncContent();
+  }
+
+  // ── Cover image ───────────────────────────────────────────────────────────
+
+  triggerFilePicker(): void {
+    this.coverFileInput.nativeElement.click();
+  }
+
+  onFileSelected(event: Event): void {
+    const file = (event.target as HTMLInputElement).files?.[0];
+    if (!file) return;
+    this.imageError = '';
+
+    if (!file.type.startsWith('image/')) {
+      this.imageError = 'Please select an image file.';
+      return;
+    }
+    if (file.size > 5 * 1024 * 1024) {
+      this.imageError = 'Image must be under 5 MB.';
+      return;
+    }
+
+    this.compressImage(file, 1200, 0.82).then((dataUrl) => {
+      this.imagePreview = dataUrl;
+      this.imageUrl = dataUrl;
+    });
+  }
+
+  clearImage(): void {
+    this.imagePreview = '';
+    this.imageUrl = '';
+    this.coverFileInput.nativeElement.value = '';
+  }
+
+  private compressImage(file: File, maxWidth: number, quality: number): Promise<string> {
+    return new Promise((resolve) => {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const ratio = Math.min(maxWidth / img.width, 1);
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.round(img.width * ratio);
+          canvas.height = Math.round(img.height * ratio);
+          canvas.getContext('2d')!.drawImage(img, 0, 0, canvas.width, canvas.height);
+          resolve(canvas.toDataURL('image/jpeg', quality));
+        };
+        img.src = e.target?.result as string;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  // ── Submit ────────────────────────────────────────────────────────────────
+
   submit(): void {
+    this.syncContent();
     if (!this.title.trim() || !this.excerpt.trim() || !this.content.trim()) return;
 
     this.submitting = true;
     const slug = this.blogService.slugify(this.title);
+    const fallbackImage = 'https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?w=800&q=80';
+
     const post = this.blogService.createPost({
       slug,
       title: this.title.trim(),
@@ -72,7 +180,7 @@ export class BlogCreateComponent implements OnInit {
       authorColor: CATEGORY_COLORS[this.category] || '#2e6276',
       date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
       readTime: this.readTime.trim() || this.estimateReadTime(this.content),
-      image: this.image.trim() || 'https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?w=800&q=80',
+      image: this.imageUrl.trim() || fallbackImage,
       imageAlt: this.imageAlt.trim() || this.title,
     });
 
@@ -81,14 +189,22 @@ export class BlogCreateComponent implements OnInit {
     this.newSlug = post.slug;
   }
 
-  private estimateReadTime(text: string): string {
-    const words = text.replace(/<[^>]+>/g, '').split(/\s+/).length;
-    const minutes = Math.max(1, Math.round(words / 200));
-    return `${minutes} min read`;
+  private estimateReadTime(html: string): string {
+    const words = html.replace(/<[^>]+>/g, '').split(/\s+/).filter(Boolean).length;
+    return `${Math.max(1, Math.round(words / 200))} min read`;
   }
 
   viewPost(): void {
     this.router.navigate(['/blog', this.newSlug]);
+  }
+
+  goAdmin(): void {
+    this.router.navigate(['/blog/admin']);
+  }
+
+  logout(): void {
+    this.auth.logout();
+    this.router.navigate(['/blog']);
   }
 
   writeAnother(): void {
@@ -96,10 +212,14 @@ export class BlogCreateComponent implements OnInit {
     this.excerpt = '';
     this.content = '';
     this.category = 'ERP';
-    this.image = '';
+    this.imageUrl = '';
+    this.imagePreview = '';
     this.imageAlt = '';
     this.readTime = '';
     this.submitted = false;
     this.newSlug = '';
+    setTimeout(() => {
+      if (this.editorEl) this.editorEl.nativeElement.innerHTML = '';
+    });
   }
 }

@@ -605,7 +605,7 @@ video {
   transition-duration: 150ms;
 }
 
-/* Blog post rich-text content */
+/* Blog rich-text content — used on both post view and the editor */
 .prose-blog p { margin-bottom: 1.25rem; }
 .prose-blog h2 { font-size: 1.375rem; font-weight: 700; color: #272725; margin-top: 2rem; margin-bottom: 0.75rem; line-height: 1.35; }
 .prose-blog h3 { font-size: 1.1rem; font-weight: 700; color: #272725; margin-top: 1.5rem; margin-bottom: 0.5rem; }
@@ -616,3 +616,11 @@ video {
 .prose-blog a { color: #2e6276; text-decoration: underline; }
 .prose-blog a:hover { color: #245060; }
 .prose-blog blockquote { border-left: 4px solid #2e6276; padding-left: 1rem; margin: 1.5rem 0; color: #4b5563; font-style: italic; }
+.prose-blog img { max-width: 100%; border-radius: 0.75rem; margin: 1.25rem 0; }
+
+/* Editor placeholder */
+[contenteditable][data-placeholder]:empty::before {
+  content: attr(data-placeholder);
+  color: #d1d5db;
+  pointer-events: none;
+}

@@ -314,6 +314,22 @@ export class BlogService {
     return newPost;
   }
 
+  deletePost(id: string): void {
+    const isInitial = INITIAL_POSTS.some(p => p.id === id);
+    if (isInitial) return; // cannot delete seed posts
+
+    const stored = localStorage.getItem(STORAGE_KEY);
+    if (stored) {
+      const created: BlogPost[] = JSON.parse(stored).filter((p: BlogPost) => p.id !== id);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(created));
+    }
+    this.posts = this.posts.filter(p => p.id !== id);
+  }
+
+  isInitialPost(id: string): boolean {
+    return INITIAL_POSTS.some(p => p.id === id);
+  }
+
   slugify(title: string): string {
     return title
       .toLowerCase()
