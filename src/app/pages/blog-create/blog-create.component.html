@@ -1,0 +1,170 @@
+<app-navigation></app-navigation>
+
+<div class="min-h-screen bg-[#fafafa] pt-28 pb-20 px-6">
+  <div class="max-w-3xl mx-auto">
+
+    <!-- Top bar -->
+    <div class="flex items-center justify-between mb-8">
+      <div>
+        <h1 class="text-2xl font-extrabold text-[#272725]">New Blog Post</h1>
+        <p class="text-sm text-gray-400 mt-0.5">Logged in as <span class="font-semibold text-[#2e6276]">{{ user?.fullname || user?.username }}</span></p>
+      </div>
+      <div class="flex items-center gap-3">
+        <a routerLink="/blog" class="text-sm text-gray-500 hover:text-[#2e6276] transition-colors">View Blog</a>
+        <button
+          (click)="logout()"
+          class="text-sm px-4 py-2 border border-gray-200 rounded-xl text-gray-600 hover:bg-gray-50 transition-colors"
+        >Sign Out</button>
+      </div>
+    </div>
+
+    <!-- Success state -->
+    <div *ngIf="submitted" class="bg-white rounded-2xl shadow-sm border border-gray-100 p-10 text-center">
+      <div class="w-16 h-16 rounded-full bg-[#2EB270]/10 flex items-center justify-center mx-auto mb-5">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 text-[#2EB270]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+        </svg>
+      </div>
+      <h2 class="text-xl font-bold text-[#272725] mb-2">Post Published!</h2>
+      <p class="text-gray-500 text-sm mb-8">Your article is now live on the blog.</p>
+      <div class="flex items-center justify-center gap-3">
+        <button
+          (click)="viewPost()"
+          class="px-6 py-2.5 bg-[#2e6276] text-white text-sm font-semibold rounded-xl hover:bg-[#245060] transition-colors"
+        >View Post →</button>
+        <button
+          (click)="writeAnother()"
+          class="px-6 py-2.5 border border-gray-200 text-sm font-semibold rounded-xl text-gray-600 hover:bg-gray-50 transition-colors"
+        >Write Another</button>
+      </div>
+    </div>
+
+    <!-- Form -->
+    <form *ngIf="!submitted" (ngSubmit)="submit()" #postForm="ngForm">
+      <div class="space-y-5">
+
+        <!-- Title -->
+        <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-6">
+          <label class="block text-sm font-bold text-[#272725] mb-2">Title <span class="text-red-400">*</span></label>
+          <input
+            type="text"
+            [(ngModel)]="title"
+            name="title"
+            required
+            placeholder="e.g. 5 Ways to Reduce Payroll Errors in 2025"
+            class="w-full px-4 py-3 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#2e6276]/30 focus:border-[#2e6276] transition font-semibold text-[#272725]"
+          />
+        </div>
+
+        <!-- Excerpt -->
+        <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-6">
+          <label class="block text-sm font-bold text-[#272725] mb-2">
+            Excerpt <span class="text-red-400">*</span>
+            <span class="text-gray-400 font-normal ml-1">— short summary shown on the blog list</span>
+          </label>
+          <textarea
+            [(ngModel)]="excerpt"
+            name="excerpt"
+            required
+            rows="3"
+            placeholder="A concise 1–2 sentence summary of what the post covers..."
+            class="w-full px-4 py-3 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#2e6276]/30 focus:border-[#2e6276] transition resize-none"
+          ></textarea>
+        </div>
+
+        <!-- Content -->
+        <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-6">
+          <label class="block text-sm font-bold text-[#272725] mb-2">
+            Full Content <span class="text-red-400">*</span>
+            <span class="text-gray-400 font-normal ml-1">— HTML is supported (use &lt;h2&gt;, &lt;p&gt;, &lt;ul&gt;, &lt;strong&gt;, etc.)</span>
+          </label>
+          <textarea
+            [(ngModel)]="content"
+            name="content"
+            required
+            rows="20"
+            placeholder="<p>Start writing your article here...</p>&#10;&#10;<h2>Section Heading</h2>&#10;<p>Body text...</p>"
+            class="w-full px-4 py-3 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#2e6276]/30 focus:border-[#2e6276] transition resize-y font-mono"
+          ></textarea>
+        </div>
+
+        <!-- Category + Author row -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-6">
+            <label class="block text-sm font-bold text-[#272725] mb-2">Category <span class="text-red-400">*</span></label>
+            <select
+              [(ngModel)]="category"
+              name="category"
+              class="w-full px-4 py-3 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#2e6276]/30 focus:border-[#2e6276] transition bg-white"
+            >
+              <option *ngFor="let cat of categories" [value]="cat">{{ cat }}</option>
+            </select>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-6">
+            <label class="block text-sm font-bold text-[#272725] mb-2">Author Name</label>
+            <input
+              type="text"
+              [(ngModel)]="author"
+              name="author"
+              placeholder="e.g. Adaeze Nwachukwu"
+              class="w-full px-4 py-3 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#2e6276]/30 focus:border-[#2e6276] transition"
+            />
+          </div>
+        </div>
+
+        <!-- Image + Read Time row -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-6">
+            <label class="block text-sm font-bold text-[#272725] mb-2">
+              Cover Image URL
+              <span class="text-gray-400 font-normal ml-1">— optional</span>
+            </label>
+            <input
+              type="url"
+              [(ngModel)]="image"
+              name="image"
+              placeholder="https://images.unsplash.com/..."
+              class="w-full px-4 py-3 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#2e6276]/30 focus:border-[#2e6276] transition"
+            />
+            <p class="text-xs text-gray-400 mt-1.5">Leave blank for a default image.</p>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-6">
+            <label class="block text-sm font-bold text-[#272725] mb-2">
+              Read Time
+              <span class="text-gray-400 font-normal ml-1">— auto-calculated if blank</span>
+            </label>
+            <input
+              type="text"
+              [(ngModel)]="readTime"
+              name="readTime"
+              placeholder="e.g. 5 min read"
+              class="w-full px-4 py-3 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#2e6276]/30 focus:border-[#2e6276] transition"
+            />
+          </div>
+        </div>
+
+        <!-- Submit -->
+        <div class="flex items-center justify-end gap-3 pt-2">
+          <a routerLink="/blog" class="px-6 py-3 text-sm font-semibold text-gray-600 hover:text-[#272725] transition-colors">
+            Cancel
+          </a>
+          <button
+            type="submit"
+            [disabled]="submitting || !title || !excerpt || !content"
+            class="px-8 py-3 bg-[#2e6276] hover:bg-[#245060] text-white text-sm font-semibold rounded-xl transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
+          >
+            <svg *ngIf="submitting" class="w-4 h-4 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+            </svg>
+            {{ submitting ? 'Publishing...' : 'Publish Post' }}
+          </button>
+        </div>
+
+      </div>
+    </form>
+
+  </div>
+</div>

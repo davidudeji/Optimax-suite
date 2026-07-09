@@ -42,8 +42,11 @@ import { ProcurementpageComponent } from './pages/procurementpage/procurementpag
 import { ExpensepageComponent } from './pages/expensepage/expensepage.component';
 import { CrmpageComponent } from './pages/crmpage/crmpage.component';
 
-// New general pages
+// General pages
 import { BlogpageComponent } from './pages/blogpage/blogpage.component';
+import { BlogPostComponent } from './pages/blog-post/blog-post.component';
+import { BlogLoginComponent } from './pages/blog-login/blog-login.component';
+import { BlogCreateComponent } from './pages/blog-create/blog-create.component';
 import { ContactpageComponent } from './pages/contactpage/contactpage.component';
 import { IndustrypageComponent } from './pages/industrypage/industrypage.component';
 
@@ -79,6 +82,9 @@ import { IndustrypageComponent } from './pages/industrypage/industrypage.compone
 
     // General pages
     BlogpageComponent,
+    BlogPostComponent,
+    BlogLoginComponent,
+    BlogCreateComponent,
     ContactpageComponent,
     IndustrypageComponent,
   ],
