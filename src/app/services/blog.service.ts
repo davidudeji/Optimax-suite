@@ -276,26 +276,32 @@ const INITIAL_POSTS: BlogPost[] = [
 @Injectable({ providedIn: 'root' })
 export class BlogService {
   private subject = new BehaviorSubject<BlogPost[]>([...INITIAL_POSTS]);
+  private readySubject = new BehaviorSubject<boolean>(false);
+
   readonly posts$ = this.subject.asObservable();
+  /** Emits true once the first API attempt (success or failure) has completed */
+  readonly ready$ = this.readySubject.asObservable();
 
   constructor(private http: HttpClient) {
     this.fetchFromApi();
   }
 
-  // Try the ERP blog API; fall back to localStorage if not available yet
   private fetchFromApi(): void {
     this.http
       .get<BlogPost[]>(`${API}/blog/posts`, { headers: { 'X-Tenant-ID': TENANT } })
-      .pipe(
-        catchError(() => {
-          this.subject.next([...INITIAL_POSTS, ...this.getLocal()]);
-          return of(null);
-        })
-      )
+      .pipe(catchError(() => of(null)))
       .subscribe((remote) => {
-        if (remote !== null) {
-          this.subject.next([...INITIAL_POSTS, ...remote]);
+        const local = this.getLocal();
+        if (remote === null) {
+          // API not available yet — use localStorage only
+          this.subject.next([...INITIAL_POSTS, ...local]);
+        } else {
+          // API returned data — merge: API posts + any local-only posts not yet in API
+          const remoteIds = new Set(remote.map((p) => p.id));
+          const localOnly = local.filter((p) => !remoteIds.has(p.id));
+          this.subject.next([...INITIAL_POSTS, ...remote, ...localOnly]);
         }
+        this.readySubject.next(true);
       });
   }
 
