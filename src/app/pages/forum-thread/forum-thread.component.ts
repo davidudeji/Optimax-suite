@@ -17,6 +17,9 @@ export class ForumThreadComponent implements OnInit, OnDestroy {
   togglingLike = false;
   showAuthModal = false;
   authModalMode: 'login' | 'signup' = 'login';
+  replyingTo: ForumComment | null = null;
+  replyContent = '';
+  submittingReply = false;
 
   private subs: Subscription[] = [];
 
@@ -108,6 +111,46 @@ export class ForumThreadComponent implements OnInit, OnDestroy {
       },
       error: () => {
         this.submittingComment = false;
+      },
+    });
+  }
+
+  startReply(comment: ForumComment): void {
+    if (!this.forumAuthService.isLoggedIn()) {
+      this.authModalMode = 'login';
+      this.showAuthModal = true;
+      return;
+    }
+    this.replyingTo = comment;
+    this.replyContent = '';
+  }
+
+  cancelReply(): void {
+    this.replyingTo = null;
+    this.replyContent = '';
+  }
+
+  submitReply(): void {
+    if (!this.replyingTo || !this.detail) return;
+    if (this.submittingReply || !this.replyContent.trim()) return;
+    this.submittingReply = true;
+    const parentId = this.replyingTo.id;
+    this.forumService.addThreadComment(this.detail.thread.id, this.replyContent.trim(), parentId).subscribe({
+      next: (reply) => {
+        if (this.detail) {
+          this.detail = {
+            ...this.detail,
+            comments: this.detail.comments.map((c) =>
+              c.id === parentId ? { ...c, replies: [...(c.replies || []), reply] } : c
+            ),
+          };
+        }
+        this.replyingTo = null;
+        this.replyContent = '';
+        this.submittingReply = false;
+      },
+      error: () => {
+        this.submittingReply = false;
       },
     });
   }

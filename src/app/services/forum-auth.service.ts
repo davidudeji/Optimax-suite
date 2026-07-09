@@ -8,6 +8,7 @@ export interface ForumUser {
   name: string;
   avatarUrl?: string;
   token?: string;
+  isVerified?: boolean;
 }
 
 const API = 'https://be.optimaxsuites.com/x/api/v2/ai';
@@ -25,8 +26,23 @@ export class ForumAuthService {
 
   signup(email: string, name: string, password: string): Observable<ForumUser> {
     return this.http
-      .post<ForumUser>(`${API}/community/auth/signup`, { email, name, password }, { headers: this.publicHeaders() })
+      .post<ForumUser>(`${API}/community/auth/signup`, { email, name, password, captchaToken: '' }, { headers: this.publicHeaders() })
       .pipe(tap((user) => this.saveUser(user)));
+  }
+
+  verifyEmail(token: string): Observable<ForumUser> {
+    return this.http
+      .get<ForumUser>(`${API}/community/auth/verify`, {
+        params: { token },
+        headers: this.publicHeaders(),
+      })
+      .pipe(tap((user) => this.saveUser(user)));
+  }
+
+  resendVerification(email: string): Observable<void> {
+    return this.http.post<void>(`${API}/community/auth/resend-verification`, { email }, {
+      headers: this.publicHeaders(),
+    });
   }
 
   googleAuth(credential: string): Observable<ForumUser> {

@@ -5,6 +5,7 @@ import { BlogPost, BlogService } from '../../services/blog.service';
 import { ForumService, BlogEngagement, BlogComment } from '../../services/forum.service';
 import { ForumAuthService, ForumUser } from '../../services/forum-auth.service';
 
+
 @Component({
   selector: 'app-blog-post',
   standalone: false,
@@ -25,6 +26,9 @@ export class BlogPostComponent implements OnInit, OnDestroy {
   togglingLike = false;
   showAuthModal = false;
   authModalMode: 'login' | 'signup' = 'login';
+  replyingTo: BlogComment | null = null;
+  replyContent = '';
+  submittingReply = false;
 
   private subs: Subscription[] = [];
 
@@ -144,6 +148,41 @@ export class BlogPostComponent implements OnInit, OnDestroy {
       },
       error: () => {
         this.submittingComment = false;
+      },
+    });
+  }
+
+  startReply(comment: BlogComment): void {
+    if (!this.forumAuthService.isLoggedIn()) {
+      this.authModalMode = 'login';
+      this.showAuthModal = true;
+      return;
+    }
+    this.replyingTo = comment;
+    this.replyContent = '';
+  }
+
+  cancelReply(): void {
+    this.replyingTo = null;
+    this.replyContent = '';
+  }
+
+  submitReply(): void {
+    if (!this.replyingTo || !this.post) return;
+    if (this.submittingReply || !this.replyContent.trim()) return;
+    this.submittingReply = true;
+    const parentId = this.replyingTo.id;
+    this.forumService.addBlogComment(this.post.id, this.replyContent.trim(), parentId).subscribe({
+      next: (reply) => {
+        this.comments = this.comments.map((c) =>
+          c.id === parentId ? { ...c, replies: [...(c.replies || []), reply] } : c
+        );
+        this.replyingTo = null;
+        this.replyContent = '';
+        this.submittingReply = false;
+      },
+      error: () => {
+        this.submittingReply = false;
       },
     });
   }

@@ -23,6 +23,7 @@ import { ForumHomeComponent } from './pages/forum-home/forum-home.component';
 import { ForumCategoryComponent } from './pages/forum-category/forum-category.component';
 import { ForumThreadComponent } from './pages/forum-thread/forum-thread.component';
 import { ForumNewThreadComponent } from './pages/forum-new-thread/forum-new-thread.component';
+import { ForumVerifyComponent } from './pages/forum-verify/forum-verify.component';
 
 const routes: Routes = [
   { path: '', component: HomeComponent },
@@ -48,6 +49,7 @@ const routes: Routes = [
 
   // Forum / Community
   { path: 'community', component: ForumHomeComponent },
+  { path: 'community/verify', component: ForumVerifyComponent },
   { path: 'community/new', component: ForumNewThreadComponent },
   { path: 'community/category/:slug', component: ForumCategoryComponent },
   { path: 'community/thread/:slug', component: ForumThreadComponent },

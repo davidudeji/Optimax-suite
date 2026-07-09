@@ -19,16 +19,40 @@
       </svg>
     </button>
 
+    <!-- Email verification sent panel -->
+    <div *ngIf="signupDone" class="text-center py-4">
+      <div class="w-16 h-16 bg-[#2e6276]/10 rounded-full flex items-center justify-center mx-auto mb-4">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 text-[#2e6276]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+        </svg>
+      </div>
+      <h2 class="text-xl font-extrabold text-[#272725] mb-2">Check your email</h2>
+      <p class="text-sm text-gray-500 mb-1">We sent a verification link to</p>
+      <p class="text-sm font-semibold text-[#2e6276] mb-5">{{ email }}</p>
+      <p class="text-xs text-gray-400 mb-6">Click the link in the email to verify your account. You can still use the community while you wait.</p>
+      <div class="flex flex-col gap-3">
+        <button
+          (click)="close.emit()"
+          class="w-full py-2.5 bg-[#2e6276] text-white text-sm font-semibold rounded-xl hover:bg-[#245060] transition-colors"
+        >Continue to Community</button>
+        <button
+          (click)="resendVerification()"
+          [disabled]="resendLoading || resendSent"
+          class="text-sm text-gray-400 hover:text-[#2e6276] transition-colors disabled:opacity-50"
+        >{{ resendSent ? 'Email resent!' : (resendLoading ? 'Sending…' : 'Resend verification email') }}</button>
+      </div>
+    </div>
+
     <!-- Title -->
-    <h2 class="text-2xl font-extrabold text-[#272725] mb-1">
+    <h2 *ngIf="!signupDone" class="text-2xl font-extrabold text-[#272725] mb-1">
       {{ mode === 'login' ? 'Welcome back' : 'Join the community' }}
     </h2>
-    <p class="text-sm text-gray-400 mb-6">
+    <p *ngIf="!signupDone" class="text-sm text-gray-400 mb-6">
       {{ mode === 'login' ? 'Sign in to like posts and join the conversation.' : 'Create a free account to participate in discussions.' }}
     </p>
 
     <!-- Google Sign-In -->
-    <div class="mb-5">
+    <div *ngIf="!signupDone" class="mb-5">
       <div
         id="g_id_onload"
         data-client_id="YOUR_GOOGLE_CLIENT_ID"
@@ -48,19 +72,19 @@
     </div>
 
     <!-- Divider -->
-    <div class="flex items-center gap-3 mb-5">
+    <div *ngIf="!signupDone" class="flex items-center gap-3 mb-5">
       <div class="flex-1 h-px bg-gray-200"></div>
       <span class="text-xs text-gray-400 font-medium">or</span>
       <div class="flex-1 h-px bg-gray-200"></div>
     </div>
 
     <!-- Error message -->
-    <div *ngIf="error" class="mb-4 px-4 py-3 bg-red-50 border border-red-200 rounded-xl text-sm text-red-600">
+    <div *ngIf="!signupDone && error" class="mb-4 px-4 py-3 bg-red-50 border border-red-200 rounded-xl text-sm text-red-600">
       {{ error }}
     </div>
 
     <!-- Form -->
-    <form (ngSubmit)="submit()" #authForm="ngForm">
+    <form *ngIf="!signupDone" (ngSubmit)="submit()" #authForm="ngForm">
 
       <!-- Email -->
       <div class="mb-4">
@@ -131,7 +155,7 @@
     </form>
 
     <!-- Mode toggle -->
-    <p class="text-center text-sm text-gray-400 mt-5">
+    <p *ngIf="!signupDone" class="text-center text-sm text-gray-400 mt-5">
       <span *ngIf="mode === 'login'">
         Don't have an account?
         <button (click)="switchMode()" class="text-[#2e6276] font-semibold hover:underline ml-1">Sign up</button>

@@ -42,6 +42,8 @@ export interface ForumComment {
   authorAvatarUrl?: string;
   authorId: number;
   isSolution: boolean;
+  parentCommentId?: number;
+  replies?: ForumComment[];
   createdAt: string;
 }
 
@@ -62,6 +64,8 @@ export interface BlogComment {
   authorName: string;
   authorAvatarUrl?: string;
   authorId: number;
+  parentCommentId?: number;
+  replies?: BlogComment[];
   createdAt: string;
 }
 
@@ -107,10 +111,10 @@ export class ForumService {
     );
   }
 
-  addThreadComment(threadId: number, content: string): Observable<ForumComment> {
+  addThreadComment(threadId: number, content: string, parentCommentId?: number): Observable<ForumComment> {
     return this.http.post<ForumComment>(
       `${API}/community/threads/${threadId}/comments`,
-      { content },
+      { content, parentCommentId: parentCommentId ?? null, captchaToken: '' },
       { headers: this.forumAuthService.forumHeaders() }
     );
   }
@@ -166,10 +170,10 @@ export class ForumService {
     return this.http.get<BlogComment[]>(`${API}/blog/posts/${postId}/comments`, { headers });
   }
 
-  addBlogComment(postId: string, content: string): Observable<BlogComment> {
+  addBlogComment(postId: string, content: string, parentCommentId?: number): Observable<BlogComment> {
     return this.http.post<BlogComment>(
       `${API}/blog/posts/${postId}/comments`,
-      { content },
+      { content, parentCommentId: parentCommentId ?? null, captchaToken: '' },
       { headers: this.forumAuthService.forumHeaders() }
     );
   }

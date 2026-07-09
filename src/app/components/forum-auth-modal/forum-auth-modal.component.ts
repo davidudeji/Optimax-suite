@@ -17,6 +17,9 @@ export class ForumAuthModalComponent implements OnInit {
   showPassword = false;
   loading = false;
   error = '';
+  signupDone = false;
+  resendLoading = false;
+  resendSent = false;
 
   constructor(private forumAuthService: ForumAuthService) {}
 
@@ -37,20 +40,43 @@ export class ForumAuthModalComponent implements OnInit {
   submit(): void {
     this.error = '';
     this.loading = true;
-    const obs =
-      this.mode === 'login'
-        ? this.forumAuthService.login(this.email, this.password)
-        : this.forumAuthService.signup(this.email, this.name, this.password);
-    obs.subscribe({
-      next: (user) => {
-        this.loading = false;
-        this.authSuccess.emit(user);
+    if (this.mode === 'login') {
+      this.forumAuthService.login(this.email, this.password).subscribe({
+        next: (user) => {
+          this.loading = false;
+          this.authSuccess.emit(user);
+        },
+        error: (err) => {
+          this.loading = false;
+          this.error = err.error?.message || 'Invalid email or password';
+        },
+      });
+    } else {
+      this.forumAuthService.signup(this.email, this.name, this.password).subscribe({
+        next: (user) => {
+          this.loading = false;
+          this.signupDone = true;
+          this.authSuccess.emit(user);
+        },
+        error: (err) => {
+          this.loading = false;
+          this.error = err.error?.message || 'Could not create account';
+        },
+      });
+    }
+  }
+
+  resendVerification(): void {
+    if (this.resendLoading || this.resendSent) return;
+    this.resendLoading = true;
+    this.forumAuthService.resendVerification(this.email).subscribe({
+      next: () => {
+        this.resendLoading = false;
+        this.resendSent = true;
       },
-      error: (err) => {
-        this.loading = false;
-        this.error =
-          err.error?.message ||
-          (this.mode === 'login' ? 'Invalid email or password' : 'Could not create account');
+      error: () => {
+        this.resendLoading = false;
+        this.resendSent = true;
       },
     });
   }
@@ -73,6 +99,7 @@ export class ForumAuthModalComponent implements OnInit {
   switchMode(): void {
     this.mode = this.mode === 'login' ? 'signup' : 'login';
     this.error = '';
+    this.signupDone = false;
   }
 
   togglePassword(): void {
