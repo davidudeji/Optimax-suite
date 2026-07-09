@@ -20,7 +20,7 @@ export interface BlogPost {
 }
 
 const STORAGE_KEY = 'optimax_blog_posts';
-const API = 'https://be.optimaxsuites.com/x/api/v2';
+const API = 'https://be.optimaxsuites.com/x/api/v2/ai';
 const TENANT = 'optimax';
 
 const INITIAL_POSTS: BlogPost[] = [

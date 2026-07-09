@@ -10,7 +10,7 @@ export interface ForumUser {
   token?: string;
 }
 
-const API = 'https://be.optimaxsuites.com/x/api/v2';
+const API = 'https://be.optimaxsuites.com/x/api/v2/ai';
 const STORAGE_KEY = 'optimax_forum_user';
 
 @Injectable({ providedIn: 'root' })

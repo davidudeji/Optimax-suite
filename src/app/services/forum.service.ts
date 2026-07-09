@@ -65,7 +65,7 @@ export interface BlogComment {
   createdAt: string;
 }
 
-const API = 'https://be.optimaxsuites.com/x/api/v2';
+const API = 'https://be.optimaxsuites.com/x/api/v2/ai';
 
 @Injectable({ providedIn: 'root' })
 export class ForumService {
