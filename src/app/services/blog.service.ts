@@ -293,13 +293,13 @@ export class BlogService {
       .subscribe((remote) => {
         const local = this.getLocal();
         if (remote === null) {
-          // API not available yet — use localStorage only
+          // API not available — show hardcoded placeholders + local drafts
           this.subject.next([...INITIAL_POSTS, ...local]);
         } else {
-          // API returned data — merge: API posts + any local-only posts not yet in API
+          // API returned data — show only real posts (drop hardcoded placeholders)
           const remoteIds = new Set(remote.map((p) => p.id));
           const localOnly = local.filter((p) => !remoteIds.has(p.id));
-          this.subject.next([...INITIAL_POSTS, ...remote, ...localOnly]);
+          this.subject.next([...remote, ...localOnly]);
         }
         this.readySubject.next(true);
       });
@@ -345,7 +345,6 @@ export class BlogService {
   }
 
   deletePost(id: string, token: string): Observable<void> {
-    if (this.isInitialPost(id)) return of(undefined);
 
     const drop = () =>
       this.subject.next(this.subject.value.filter((p) => p.id !== id));

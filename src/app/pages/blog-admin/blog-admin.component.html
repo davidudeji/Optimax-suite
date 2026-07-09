@@ -55,8 +55,8 @@
         <p class="text-xs text-gray-400 font-medium mt-1">Showing</p>
       </div>
       <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-5 text-center">
-        <p class="text-3xl font-extrabold text-[#f97316]">{{ totalPosts - publishedPosts }}</p>
-        <p class="text-xs text-gray-400 font-medium mt-1">Default Posts</p>
+        <p class="text-3xl font-extrabold text-[#f97316]">{{ categories.length }}</p>
+        <p class="text-xs text-gray-400 font-medium mt-1">Blog Categories</p>
       </div>
     </div>
 
@@ -126,7 +126,6 @@
           <div class="min-w-0">
             <div class="flex items-center gap-2 flex-wrap">
               <p class="text-sm font-semibold text-[#272725] truncate">{{ post.title }}</p>
-              <span *ngIf="isDefault(post.id)" class="text-[10px] px-2 py-0.5 bg-gray-100 text-gray-400 rounded-full font-semibold">Default</span>
             </div>
             <p class="text-xs text-gray-400 mt-0.5">{{ post.author }} &bull; {{ post.readTime }}</p>
           </div>
@@ -165,8 +164,8 @@
             <button
               *ngIf="auth.isAuthenticated()"
               (click)="requestDelete(post.id)"
-              [disabled]="isDefault(post.id) || deleting"
-              [title]="isDefault(post.id) ? 'Default posts cannot be deleted' : 'Delete post'"
+              [disabled]="deleting"
+              title="Delete post"
               class="w-8 h-8 rounded-lg border border-gray-200 flex items-center justify-center text-gray-400 hover:text-red-500 hover:border-red-300 transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
             >
               <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
