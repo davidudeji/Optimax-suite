@@ -2,6 +2,8 @@ import { Component, OnDestroy, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Subscription, combineLatest } from 'rxjs';
 import { BlogPost, BlogService } from '../../services/blog.service';
+import { ForumService, BlogEngagement, BlogComment } from '../../services/forum.service';
+import { ForumAuthService, ForumUser } from '../../services/forum-auth.service';
 
 @Component({
   selector: 'app-blog-post',
@@ -11,28 +13,40 @@ import { BlogPost, BlogService } from '../../services/blog.service';
 export class BlogPostComponent implements OnInit, OnDestroy {
   post: BlogPost | undefined;
   relatedPosts: BlogPost[] = [];
-  loading = true;   // true until the service has finished its first fetch
+  loading = true;
   notFound = false;
   linkCopied = false;
+
+  // Engagement
+  engagement: BlogEngagement | null = null;
+  comments: BlogComment[] = [];
+  newComment = '';
+  submittingComment = false;
+  togglingLike = false;
+  showAuthModal = false;
+  authModalMode: 'login' | 'signup' = 'login';
 
   private subs: Subscription[] = [];
 
   constructor(
     private route: ActivatedRoute,
     private router: Router,
-    private blogService: BlogService
+    private blogService: BlogService,
+    private forumService: ForumService,
+    public forumAuthService: ForumAuthService
   ) {}
 
   ngOnInit(): void {
     const routeSub = this.route.paramMap.subscribe((params) => {
       const slug = params.get('slug') || '';
 
-      // Reset state on slug change
       this.loading = true;
       this.notFound = false;
       this.post = undefined;
+      this.engagement = null;
+      this.comments = [];
+      this.newComment = '';
 
-      // Wait for BOTH the posts list AND the ready signal before deciding 404
       const dataSub = combineLatest([
         this.blogService.posts$,
         this.blogService.ready$,
@@ -45,12 +59,11 @@ export class BlogPostComponent implements OnInit, OnDestroy {
           this.relatedPosts = posts
             .filter((p) => p.category === this.post!.category && p.slug !== slug)
             .slice(0, 3);
+          this.loadEngagement(this.post.id);
         } else if (ready) {
-          // Fetch is complete and post still not found — it genuinely doesn't exist
           this.loading = false;
           this.notFound = true;
         }
-        // If !ready && !post: still loading, keep spinner
       });
 
       this.subs.push(dataSub);
@@ -58,14 +71,103 @@ export class BlogPostComponent implements OnInit, OnDestroy {
     this.subs.push(routeSub);
   }
 
-  ngOnDestroy(): void { this.subs.forEach((s) => s.unsubscribe()); }
+  ngOnDestroy(): void {
+    this.subs.forEach((s) => s.unsubscribe());
+  }
 
-  goBack(): void { this.router.navigate(['/blog']); }
+  goBack(): void {
+    this.router.navigate(['/blog']);
+  }
 
   copyLink(): void {
     navigator.clipboard.writeText(window.location.href).then(() => {
       this.linkCopied = true;
       setTimeout(() => (this.linkCopied = false), 2500);
     });
+  }
+
+  loadEngagement(postId: string): void {
+    this.forumService.getBlogEngagement(postId).subscribe({
+      next: (eng) => (this.engagement = eng),
+      error: () => {},
+    });
+    this.forumService.getBlogComments(postId).subscribe({
+      next: (comments) => (this.comments = comments),
+      error: () => {},
+    });
+  }
+
+  toggleLike(): void {
+    if (!this.forumAuthService.isLoggedIn()) {
+      this.authModalMode = 'login';
+      this.showAuthModal = true;
+      return;
+    }
+    if (this.togglingLike || !this.post) return;
+    this.togglingLike = true;
+    this.forumService.toggleBlogLike(this.post.id).subscribe({
+      next: (result) => {
+        if (this.engagement) {
+          this.engagement = {
+            ...this.engagement,
+            liked: result.liked,
+            likeCount: result.likeCount,
+          };
+        }
+        this.togglingLike = false;
+      },
+      error: () => {
+        this.togglingLike = false;
+      },
+    });
+  }
+
+  submitComment(): void {
+    if (!this.forumAuthService.isLoggedIn()) {
+      this.authModalMode = 'login';
+      this.showAuthModal = true;
+      return;
+    }
+    if (this.submittingComment || !this.newComment.trim() || !this.post) return;
+    this.submittingComment = true;
+    this.forumService.addBlogComment(this.post.id, this.newComment.trim()).subscribe({
+      next: (comment) => {
+        this.comments = [...this.comments, comment];
+        if (this.engagement) {
+          this.engagement = {
+            ...this.engagement,
+            commentCount: this.engagement.commentCount + 1,
+          };
+        }
+        this.newComment = '';
+        this.submittingComment = false;
+      },
+      error: () => {
+        this.submittingComment = false;
+      },
+    });
+  }
+
+  deleteComment(commentId: number): void {
+    if (!this.post) return;
+    this.forumService.deleteBlogComment(this.post.id, commentId).subscribe({
+      next: () => {
+        this.comments = this.comments.filter((c) => c.id !== commentId);
+        if (this.engagement) {
+          this.engagement = {
+            ...this.engagement,
+            commentCount: Math.max(0, this.engagement.commentCount - 1),
+          };
+        }
+      },
+      error: () => {},
+    });
+  }
+
+  onAuthSuccess(user: ForumUser): void {
+    this.showAuthModal = false;
+    if (this.post) {
+      this.loadEngagement(this.post.id);
+    }
   }
 }

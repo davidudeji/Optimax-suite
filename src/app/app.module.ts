@@ -51,6 +51,13 @@ import { BlogAdminComponent } from './pages/blog-admin/blog-admin.component';
 import { ContactpageComponent } from './pages/contactpage/contactpage.component';
 import { IndustrypageComponent } from './pages/industrypage/industrypage.component';
 
+// Forum
+import { ForumAuthModalComponent } from './components/forum-auth-modal/forum-auth-modal.component';
+import { ForumHomeComponent } from './pages/forum-home/forum-home.component';
+import { ForumCategoryComponent } from './pages/forum-category/forum-category.component';
+import { ForumThreadComponent } from './pages/forum-thread/forum-thread.component';
+import { ForumNewThreadComponent } from './pages/forum-new-thread/forum-new-thread.component';
+
 @NgModule({
   declarations: [
     AppComponent,
@@ -89,6 +96,13 @@ import { IndustrypageComponent } from './pages/industrypage/industrypage.compone
     BlogAdminComponent,
     ContactpageComponent,
     IndustrypageComponent,
+
+    // Forum
+    ForumAuthModalComponent,
+    ForumHomeComponent,
+    ForumCategoryComponent,
+    ForumThreadComponent,
+    ForumNewThreadComponent,
   ],
   imports: [
     BrowserModule,

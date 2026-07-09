@@ -19,6 +19,10 @@ import { BlogAdminComponent } from './pages/blog-admin/blog-admin.component';
 import { ContactpageComponent } from './pages/contactpage/contactpage.component';
 import { IndustrypageComponent } from './pages/industrypage/industrypage.component';
 import { BlogAuthGuard } from './guards/blog-auth.guard';
+import { ForumHomeComponent } from './pages/forum-home/forum-home.component';
+import { ForumCategoryComponent } from './pages/forum-category/forum-category.component';
+import { ForumThreadComponent } from './pages/forum-thread/forum-thread.component';
+import { ForumNewThreadComponent } from './pages/forum-new-thread/forum-new-thread.component';
 
 const routes: Routes = [
   { path: '', component: HomeComponent },
@@ -41,6 +45,12 @@ const routes: Routes = [
   { path: 'blog/:slug', component: BlogPostComponent },
   { path: 'contact', component: ContactpageComponent },
   { path: 'industries/:slug', component: IndustrypageComponent },
+
+  // Forum / Community
+  { path: 'community', component: ForumHomeComponent },
+  { path: 'community/new', component: ForumNewThreadComponent },
+  { path: 'community/category/:slug', component: ForumCategoryComponent },
+  { path: 'community/thread/:slug', component: ForumThreadComponent },
 
   // Catch-all redirect
   { path: '**', redirectTo: '' },
