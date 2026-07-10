@@ -5,6 +5,7 @@ import { Subscription } from 'rxjs';
 import { BlogPost, BlogService } from '../../services/blog.service';
 import { BlogAuthService, AuthUser } from '../../services/blog-auth.service';
 import { ForumService, ForumCategory } from '../../services/forum.service';
+import { ForumAuthService, ForumUser } from '../../services/forum-auth.service';
 
 const ADMIN_API = 'https://be.optimaxsuites.com/x/api/v2/ai';
 
@@ -40,12 +41,15 @@ export class BlogAdminComponent implements OnInit, OnDestroy {
   showNewCatForm = false;
   newCat = { name: '', description: '', slug: '', color: '#2e6276', icon: 'chat-bubble', sortOrder: 10 };
   presetColors = PRESET_COLORS;
+  showForumAuthModal = false;
+  forumAuthMode: 'login' | 'signup' = 'login';
 
   private sub?: Subscription;
 
   constructor(
     private blogService: BlogService,
     public auth: BlogAuthService,
+    public forumAuth: ForumAuthService,
     private router: Router,
     private http: HttpClient,
     private forumService: ForumService
@@ -140,16 +144,24 @@ export class BlogAdminComponent implements OnInit, OnDestroy {
       .replace(/-+/g, '-');
   }
 
+  private forumHeaders(): HttpHeaders {
+    return new HttpHeaders({
+      'X-Tenant-ID': 'optimax',
+      'X-Forum-Token': this.forumAuth.getToken() || '',
+    });
+  }
+
   createForumCategory(): void {
+    if (!this.forumAuth.isLoggedIn()) {
+      this.forumAuthMode = 'login';
+      this.showForumAuthModal = true;
+      return;
+    }
     this.categoryError = '';
     if (!this.newCat.name.trim()) { this.categoryError = 'Name is required.'; return; }
     if (!this.newCat.slug.trim()) { this.autoSlug(); }
     this.savingCategory = true;
-    const headers = new HttpHeaders({
-      'X-Tenant-ID': 'optimax',
-      Authorization: `Bearer ${this.user?.token || ''}`,
-    });
-    this.http.post<ForumCategory>(`${ADMIN_API}/community/admin/categories`, this.newCat, { headers }).subscribe({
+    this.http.post<ForumCategory>(`${ADMIN_API}/community/admin/categories`, this.newCat, { headers: this.forumHeaders() }).subscribe({
       next: (cat) => {
         this.forumCategories = [...this.forumCategories, cat];
         this.newCat = { name: '', description: '', slug: '', color: '#2e6276', icon: 'chat-bubble', sortOrder: 10 };
@@ -164,18 +176,23 @@ export class BlogAdminComponent implements OnInit, OnDestroy {
   }
 
   deleteForumCategory(id: number): void {
+    if (!this.forumAuth.isLoggedIn()) {
+      this.forumAuthMode = 'login';
+      this.showForumAuthModal = true;
+      return;
+    }
     if (!confirm('Delete this category? Threads inside it will remain but lose their category.')) return;
     this.deletingCategoryId = id;
-    const headers = new HttpHeaders({
-      'X-Tenant-ID': 'optimax',
-      Authorization: `Bearer ${this.user?.token || ''}`,
-    });
-    this.http.delete<void>(`${ADMIN_API}/community/admin/categories/${id}`, { headers }).subscribe({
+    this.http.delete<void>(`${ADMIN_API}/community/admin/categories/${id}`, { headers: this.forumHeaders() }).subscribe({
       next: () => {
         this.forumCategories = this.forumCategories.filter((c) => c.id !== id);
         this.deletingCategoryId = null;
       },
       error: () => { this.deletingCategoryId = null; },
     });
+  }
+
+  onForumAuthSuccess(user: ForumUser): void {
+    this.showForumAuthModal = false;
   }
 }
