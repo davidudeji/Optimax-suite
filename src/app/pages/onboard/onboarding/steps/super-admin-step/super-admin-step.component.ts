@@ -15,7 +15,7 @@ export class SuperAdminStepComponent {
   errorMessage = '';
   isLoading = false;
   showPassword = false;
-  captchaVerified = false;
+
   message = '';
 
   passwordValidation = {
@@ -40,7 +40,7 @@ export class SuperAdminStepComponent {
           confirmPassword: ['', [Validators.required]],
 
           password: [null, [Validators.required, this.strongPasswordValidator]],
-          recaptcha: ['', Validators.required],
+
         },
         { validators: this.passwordMatchValidator });
 
@@ -84,10 +84,6 @@ strongPasswordValidator(control: any) {
   return valid ? null : { weakPassword: true };
 }
 
-onCaptchaResolved(token: string | null) {
-    this.captchaVerified = !!token;
-    this.authForm.patchValue({ recaptcha: token });
-  }
   submit(){
      this.onboardingService.superAdmin.set(this.authForm.value as any);
     this.isLoading = true
