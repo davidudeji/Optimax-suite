@@ -2,6 +2,7 @@ import { Component, OnDestroy, OnInit } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { BlogPost, BlogService } from '../../services/blog.service';
 import { BlogAuthService } from '../../services/blog-auth.service';
+import { ForumService } from '../../services/forum.service';
 
 const PAGE_SIZE = 6;
 
@@ -14,6 +15,11 @@ export class BlogpageComponent implements OnInit, OnDestroy {
   allPosts: BlogPost[] = [];
   filteredPosts: BlogPost[] = [];
   displayedPosts: BlogPost[] = [];
+  engagementMap: { [id: string]: { likeCount: number; commentCount: number } } = {};
+
+  engagement(postId: string): { likeCount: number; commentCount: number } {
+    return this.engagementMap[postId] ?? { likeCount: 0, commentCount: 0 };
+  }
 
   activeCategory = 'All';
   categories = ['All', 'ERP', 'Finance', 'HR & Payroll', 'Technology'];
@@ -21,7 +27,11 @@ export class BlogpageComponent implements OnInit, OnDestroy {
 
   private sub?: Subscription;
 
-  constructor(public auth: BlogAuthService, private blogService: BlogService) {}
+  constructor(
+    public auth: BlogAuthService,
+    private blogService: BlogService,
+    private forumService: ForumService
+  ) {}
 
   ngOnInit(): void {
     this.sub = this.blogService.posts$.subscribe((posts) => {
@@ -39,11 +49,24 @@ export class BlogpageComponent implements OnInit, OnDestroy {
       ? this.allPosts
       : this.allPosts.filter((p) => p.category === category);
     this.displayedPosts = this.filteredPosts.slice(0, PAGE_SIZE);
+    this.fetchEngagement(this.displayedPosts);
   }
 
   loadMore(): void {
     this.page++;
-    this.displayedPosts = this.filteredPosts.slice(0, this.page * PAGE_SIZE);
+    const next = this.filteredPosts.slice(0, this.page * PAGE_SIZE);
+    const newPosts = next.filter(p => !this.engagementMap[p.id]);
+    this.displayedPosts = next;
+    this.fetchEngagement(newPosts);
+  }
+
+  private fetchEngagement(posts: BlogPost[]): void {
+    posts.forEach(post => {
+      this.forumService.getBlogEngagement(post.id).subscribe({
+        next: (eng) => { this.engagementMap[post.id] = eng; },
+        error: () => { this.engagementMap[post.id] = { likeCount: 0, commentCount: 0 }; }
+      });
+    });
   }
 
   get hasMore(): boolean {
