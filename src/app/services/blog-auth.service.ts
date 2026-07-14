@@ -1,6 +1,6 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { Observable, catchError, map, of } from 'rxjs';
+import { Observable, catchError, map, of, switchMap } from 'rxjs';
 
 export interface LoginCredentials {
   username: string;
@@ -27,7 +27,7 @@ export class BlogAuthService {
     if (stored) {
       try {
         const parsed: AuthUser = JSON.parse(stored);
-        // If fullname was never properly set (fell back to username), force re-login
+        // Clear stale sessions where fullname was never resolved (fell back to username)
         if (parsed.fullname && parsed.fullname !== parsed.username) {
           this.currentUser = parsed;
         } else {
@@ -60,18 +60,25 @@ export class BlogAuthService {
         withCredentials: true,
       })
       .pipe(
-        map((res) => {
-          console.log('[BlogAuth] signin response:', res);
-          const user: AuthUser = {
-            username: res.username || credentials.username,
-            fullname: res.upi?.fullname || res.upi?.fullName || res.upi?.name || res.fullname || res.fullName || res.name || res.username || credentials.username,
-            email: res.email || '',
-            token: res.accessToken || res.token || '',
-            roles: Array.isArray(res.roles) ? res.roles : [],
-          };
-          this.currentUser = user;
-          sessionStorage.setItem(STORAGE_KEY, JSON.stringify(user));
-          return { success: true };
+        switchMap((res) => {
+          const token = res.accessToken || res.token || '';
+          const username = res.username || credentials.username;
+
+          // Fetch UPI to get the real fullname
+          return this.fetchFullname(username, token).pipe(
+            map((fullname) => {
+              const user: AuthUser = {
+                username,
+                fullname,
+                email: res.email || '',
+                token,
+                roles: Array.isArray(res.roles) ? res.roles : [],
+              };
+              this.currentUser = user;
+              sessionStorage.setItem(STORAGE_KEY, JSON.stringify(user));
+              return { success: true };
+            })
+          );
         }),
         catchError((err) => {
           const status = err?.status;
@@ -81,6 +88,18 @@ export class BlogAuthService {
           else if (err?.error?.message) msg = err.error.message;
           return of({ success: false, error: msg });
         })
+      );
+  }
+
+  private fetchFullname(username: string, token: string): Observable<string> {
+    return this.http
+      .get<any>(`${BASE_URL}/x/api/v2/us/ur/findUserPrimaryInformationByUsernameOrEmailOrPhoneNumber`, {
+        params: { option: username },
+        headers: new HttpHeaders({ 'X-Tenant-ID': 'optimax', Authorization: `Bearer ${token}` }),
+      })
+      .pipe(
+        map((upi) => upi?.fullname || username),
+        catchError(() => of(username))
       );
   }
 
