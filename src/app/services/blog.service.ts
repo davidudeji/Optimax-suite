@@ -13,6 +13,7 @@ export interface BlogPost {
   author: string;
   authorInitial: string;
   authorColor: string;
+  authorImage?: string;
   date: string;
   readTime: string;
   image: string;

@@ -75,7 +75,8 @@
           </p>
           <div class="flex items-center justify-between text-xs text-gray-400 border-t border-gray-50 pt-4">
             <div class="flex items-center gap-2">
-              <div
+              <img *ngIf="post.authorImage" [src]="post.authorImage" alt="{{ post.author }}" class="w-7 h-7 rounded-full object-cover flex-shrink-0" />
+              <div *ngIf="!post.authorImage"
                 class="w-7 h-7 rounded-full flex items-center justify-center text-white font-bold text-xs"
                 [style.background-color]="post.authorColor"
               >{{ post.authorInitial }}</div>

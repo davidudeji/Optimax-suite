@@ -86,7 +86,8 @@
 
         <!-- Meta -->
         <div class="flex items-center gap-3 mb-8 pb-8 border-b border-gray-200">
-          <div
+          <img *ngIf="authorImage" [src]="authorImage" alt="Author" class="w-10 h-10 rounded-full object-cover flex-shrink-0" />
+          <div *ngIf="!authorImage"
             class="w-10 h-10 rounded-full flex items-center justify-center text-white font-bold text-sm flex-shrink-0"
             [style.background-color]="previewCategoryColor"
           >{{ authorInitial }}</div>
@@ -335,7 +336,8 @@
           <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-5">
             <label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Author</label>
             <div class="flex items-center gap-2">
-              <div class="w-7 h-7 rounded-full bg-[#2e6276] flex items-center justify-center text-white text-xs font-bold flex-shrink-0">{{ authorInitial }}</div>
+              <img *ngIf="authorImage" [src]="authorImage" alt="Author" class="w-7 h-7 rounded-full object-cover flex-shrink-0" />
+              <div *ngIf="!authorImage" class="w-7 h-7 rounded-full bg-[#2e6276] flex items-center justify-center text-white text-xs font-bold flex-shrink-0">{{ authorInitial }}</div>
               <span class="text-sm font-semibold text-[#272725] truncate">{{ author }}</span>
             </div>
           </div>

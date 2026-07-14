@@ -28,6 +28,7 @@ export class BlogCreateComponent implements OnInit, AfterViewInit {
   content = '';
   category = 'ERP';
   author = '';
+  authorImage = '';
   imageUrl = '';
   imagePreview = '';
   imageAlt = '';
@@ -50,7 +51,10 @@ export class BlogCreateComponent implements OnInit, AfterViewInit {
 
   ngOnInit(): void {
     this.user = this.auth.getCurrentUser();
-    if (this.user) this.author = this.user.fullname;
+    if (this.user) {
+      this.author = this.user.fullname;
+      this.authorImage = this.user.profileImage || '';
+    }
   }
 
   ngAfterViewInit(): void {
@@ -210,6 +214,7 @@ export class BlogCreateComponent implements OnInit, AfterViewInit {
       author: this.author.trim() || 'OptimaX Team',
       authorInitial: this.authorInitial,
       authorColor: CATEGORY_COLORS[this.category] || '#2e6276',
+      authorImage: this.authorImage || undefined,
       date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
       readTime: this.readTime.trim() || this.estimateReadTime(this.content),
       image: this.imageUrl.trim() || fallbackImage,

@@ -13,6 +13,7 @@ export interface AuthUser {
   email: string;
   token: string;
   roles: string[];
+  profileImage?: string;
 }
 
 const STORAGE_KEY = 'optimax_blog_auth';
@@ -66,11 +67,12 @@ export class BlogAuthService {
           const email = res.email || '';
           const userId = res.id;
 
-          return this.fetchFullname(userId, username, token).pipe(
-            map((fullname) => {
+          return this.fetchProfile(userId, username, token).pipe(
+            map((profile) => {
               const user: AuthUser = {
                 username,
-                fullname,
+                fullname: profile.fullname,
+                profileImage: profile.profileImage,
                 email,
                 token,
                 roles: Array.isArray(res.roles) ? res.roles : [],
@@ -92,35 +94,34 @@ export class BlogAuthService {
       );
   }
 
-  private fetchFullname(userId: number, username: string, token: string): Observable<string> {
+  private fetchProfile(userId: number, username: string, token: string): Observable<{ fullname: string; profileImage?: string }> {
     const headers = new HttpHeaders({ 'X-Tenant-ID': 'optimax', Authorization: `Bearer ${token}` });
 
-    // 1. Try UPI by userId (has fullname field)
+    // 1. Try UPI by userId (has fullname + profileImage)
     return this.http
       .get<any>(`${BASE_URL}/x/api/v2/us/ur/get/user/primary/info/${userId}`, { headers })
       .pipe(
         map((res) => {
           const upi = res?.value ?? res;
-          return upi?.fullname || null;
+          return upi?.fullname ? { fullname: upi.fullname, profileImage: upi.profileImage || undefined } : null;
         }),
         catchError(() => of(null)),
-        switchMap((fullname) => {
-          if (fullname) return of(fullname);
+        switchMap((profile) => {
+          if (profile) return of(profile);
 
-          // 2. Fall back to UserInformation (has firstname + lastname)
+          // 2. Fall back to UserInformation (firstname + lastname + profileImage)
           return this.http
             .get<any>(`${BASE_URL}/x/api/v2/us/ur/get/user/info/${userId}`, { headers })
             .pipe(
               map((res) => {
                 const info = res?.value ?? res;
-                const first = info?.firstname || '';
-                const last = info?.lastname || '';
-                return (first + ' ' + last).trim() || null;
+                const name = ((info?.firstname || '') + ' ' + (info?.lastname || '')).trim();
+                return name ? { fullname: name, profileImage: info?.profileImage || undefined } : null;
               }),
               catchError(() => of(null))
             );
         }),
-        map((fullname) => fullname || username)
+        map((profile) => profile ?? { fullname: username })
       );
   }
 

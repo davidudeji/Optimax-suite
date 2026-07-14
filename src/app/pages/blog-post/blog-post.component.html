@@ -52,7 +52,8 @@
 
     <!-- Meta -->
     <div class="flex items-center gap-3 mb-8 pb-8 border-b border-gray-200">
-      <div
+      <img *ngIf="post.authorImage" [src]="post.authorImage" alt="{{ post.author }}" class="w-10 h-10 rounded-full object-cover flex-shrink-0" />
+      <div *ngIf="!post.authorImage"
         class="w-10 h-10 rounded-full flex items-center justify-center text-white font-bold text-sm flex-shrink-0"
         [style.background-color]="post.authorColor"
       >{{ post.authorInitial }}</div>
