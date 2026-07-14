@@ -345,17 +345,6 @@ export class BlogService {
       );
   }
 
-  updatePost(id: string, changes: Partial<BlogPost>, token: string): Observable<BlogPost> {
-    return this.http
-      .put<BlogPost>(`${API}/blog/posts/${id}`, changes, { headers: this.authHeaders(token) })
-      .pipe(
-        tap((updated) => {
-          const posts = this.subject.value.map((p) => p.id === updated.id ? { ...p, ...updated } : p);
-          this.subject.next(posts);
-        })
-      );
-  }
-
   deletePost(id: string, token: string): Observable<void> {
 
     const drop = () =>

@@ -103,7 +103,8 @@ export class BlogAuthService {
       .pipe(
         map((res) => {
           const upi = res?.value ?? res;
-          return upi?.fullname ? { fullname: upi.fullname, profileImage: upi.profileImage || undefined } : null;
+          const image = upi?.profilePic?.url || upi?.profileImage || undefined;
+          return upi?.fullname ? { fullname: upi.fullname, profileImage: image } : null;
         }),
         catchError(() => of(null)),
         switchMap((profile) => {
@@ -116,7 +117,8 @@ export class BlogAuthService {
               map((res) => {
                 const info = res?.value ?? res;
                 const name = ((info?.firstname || '') + ' ' + (info?.lastname || '')).trim();
-                return name ? { fullname: name, profileImage: info?.profileImage || undefined } : null;
+                const image = info?.profilePic?.url || info?.profileImage || undefined;
+                return name ? { fullname: name, profileImage: image } : null;
               }),
               catchError(() => of(null))
             );
