@@ -63,10 +63,10 @@ export class BlogAuthService {
         switchMap((res) => {
           const token = res.accessToken || res.token || '';
           const username = res.username || credentials.username;
-          const email = res.email || credentials.username;
+          const email = res.email || '';
+          const userId = res.id;
 
-          // Try email first (more reliably stored in UPI), fall back to username
-          return this.fetchFullname(email, token).pipe(
+          return this.fetchFullname(userId, username, token).pipe(
             map((fullname) => {
               const user: AuthUser = {
                 username,
@@ -92,15 +92,35 @@ export class BlogAuthService {
       );
   }
 
-  private fetchFullname(username: string, token: string): Observable<string> {
+  private fetchFullname(userId: number, username: string, token: string): Observable<string> {
+    const headers = new HttpHeaders({ 'X-Tenant-ID': 'optimax', Authorization: `Bearer ${token}` });
+
+    // 1. Try UPI by userId (has fullname field)
     return this.http
-      .get<any>(`${BASE_URL}/x/api/v2/us/ur/findUserPrimaryInformationByUsernameOrEmailOrPhoneNumber`, {
-        params: { option: username },
-        headers: new HttpHeaders({ 'X-Tenant-ID': 'optimax', Authorization: `Bearer ${token}` }),
-      })
+      .get<any>(`${BASE_URL}/x/api/v2/us/ur/get/user/primary/info/${userId}`, { headers })
       .pipe(
-        map((upi) => upi?.fullname || username),
-        catchError(() => of(username))
+        map((res) => {
+          const upi = res?.value ?? res;
+          return upi?.fullname || null;
+        }),
+        catchError(() => of(null)),
+        switchMap((fullname) => {
+          if (fullname) return of(fullname);
+
+          // 2. Fall back to UserInformation (has firstname + lastname)
+          return this.http
+            .get<any>(`${BASE_URL}/x/api/v2/us/ur/get/user/info/${userId}`, { headers })
+            .pipe(
+              map((res) => {
+                const info = res?.value ?? res;
+                const first = info?.firstname || '';
+                const last = info?.lastname || '';
+                return (first + ' ' + last).trim() || null;
+              }),
+              catchError(() => of(null))
+            );
+        }),
+        map((fullname) => fullname || username)
       );
   }
 
