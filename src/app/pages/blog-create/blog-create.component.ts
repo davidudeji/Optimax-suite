@@ -50,7 +50,7 @@ export class BlogCreateComponent implements OnInit, AfterViewInit {
 
   ngOnInit(): void {
     this.user = this.auth.getCurrentUser();
-    if (this.user) this.author = this.user.fullname || this.user.username;
+    if (this.user) this.author = this.user.fullname;
   }
 
   ngAfterViewInit(): void {
