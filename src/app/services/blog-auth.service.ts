@@ -63,14 +63,15 @@ export class BlogAuthService {
         switchMap((res) => {
           const token = res.accessToken || res.token || '';
           const username = res.username || credentials.username;
+          const email = res.email || credentials.username;
 
-          // Fetch UPI to get the real fullname
-          return this.fetchFullname(username, token).pipe(
+          // Try email first (more reliably stored in UPI), fall back to username
+          return this.fetchFullname(email, token).pipe(
             map((fullname) => {
               const user: AuthUser = {
                 username,
                 fullname,
-                email: res.email || '',
+                email,
                 token,
                 roles: Array.isArray(res.roles) ? res.roles : [],
               };
