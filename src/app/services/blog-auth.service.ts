@@ -61,9 +61,10 @@ export class BlogAuthService {
       })
       .pipe(
         map((res) => {
+          console.log('[BlogAuth] signin response:', res);
           const user: AuthUser = {
             username: res.username || credentials.username,
-            fullname: res.upi?.fullname || res.fullname || res.username || credentials.username,
+            fullname: res.upi?.fullname || res.upi?.fullName || res.upi?.name || res.fullname || res.fullName || res.name || res.username || credentials.username,
             email: res.email || '',
             token: res.accessToken || res.token || '',
             roles: Array.isArray(res.roles) ? res.roles : [],
