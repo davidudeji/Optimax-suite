@@ -25,8 +25,15 @@ export class BlogAuthService {
   constructor(private http: HttpClient) {
     const stored = sessionStorage.getItem(STORAGE_KEY);
     if (stored) {
-      try { this.currentUser = JSON.parse(stored); }
-      catch { this.currentUser = null; }
+      try {
+        const parsed: AuthUser = JSON.parse(stored);
+        // If fullname was never properly set (fell back to username), force re-login
+        if (parsed.fullname && parsed.fullname !== parsed.username) {
+          this.currentUser = parsed;
+        } else {
+          sessionStorage.removeItem(STORAGE_KEY);
+        }
+      } catch { this.currentUser = null; }
     }
   }
 
