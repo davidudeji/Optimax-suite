@@ -56,7 +56,7 @@ export class BlogAuthService {
         map((res) => {
           const user: AuthUser = {
             username: res.username || credentials.username,
-            fullname: res.fullname || res.username || credentials.username,
+            fullname: res.upi?.fullname || res.fullname || res.username || credentials.username,
             email: res.email || '',
             token: res.accessToken || res.token || '',
             roles: Array.isArray(res.roles) ? res.roles : [],
