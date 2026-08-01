@@ -104,6 +104,56 @@
           >
             Read More <span class="text-base">&rarr;</span>
           </a>
+
+          <!-- Social share icons -->
+          <div class="flex items-center gap-3 mt-4 pt-4 border-t border-gray-50">
+            <span class="text-xs text-gray-400 mr-1">Share:</span>
+
+            <button
+              type="button"
+              (click)="share.shareToTwitter(post)"
+              aria-label="Share on Twitter/X"
+              title="Share on Twitter/X"
+              class="w-8 h-8 flex items-center justify-center rounded-full bg-gray-50 text-gray-500 hover:bg-[#1DA1F2] hover:text-white transition-colors"
+            >
+              <i class="fa-brands fa-x-twitter text-sm"></i>
+            </button>
+
+            <button
+              type="button"
+              (click)="share.shareToLinkedIn(post)"
+              aria-label="Share on LinkedIn"
+              title="Share on LinkedIn"
+              class="w-8 h-8 flex items-center justify-center rounded-full bg-gray-50 text-gray-500 hover:bg-[#0A66C2] hover:text-white transition-colors"
+            >
+              <i class="fa-brands fa-linkedin-in text-sm"></i>
+            </button>
+
+            <button
+              type="button"
+              (click)="share.shareToFacebook(post)"
+              aria-label="Share on Facebook"
+              title="Share on Facebook"
+              class="w-8 h-8 flex items-center justify-center rounded-full bg-gray-50 text-gray-500 hover:bg-[#1877F2] hover:text-white transition-colors"
+            >
+              <i class="fa-brands fa-facebook-f text-sm"></i>
+            </button>
+
+            <button
+              type="button"
+              (click)="shareOnInstagram(post)"
+              aria-label="Share on Instagram"
+              title="Share on Instagram"
+              class="relative w-8 h-8 flex items-center justify-center rounded-full bg-gray-50 text-gray-500 hover:bg-gradient-to-tr hover:from-[#feda75] hover:via-[#d62976] hover:to-[#4f5bd5] hover:text-white transition-colors"
+            >
+              <i class="fa-brands fa-instagram text-sm"></i>
+            </button>
+
+            <span
+              *ngIf="shareToastPostId === post.id"
+              class="text-[11px] text-gray-400 ml-1 animate-pulse"
+            >{{ shareToastMessage }}</span>
+          </div>
         </div>
       </article>
     </div>
