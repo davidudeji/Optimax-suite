@@ -3,6 +3,7 @@ import { Subscription } from 'rxjs';
 import { BlogPost, BlogService } from '../../services/blog.service';
 import { BlogAuthService } from '../../services/blog-auth.service';
 import { ForumService } from '../../services/forum.service';
+import { SocialShareService } from '../../services/social-share.service';
 
 const PAGE_SIZE = 6;
 
@@ -27,10 +28,15 @@ export class BlogpageComponent implements OnInit, OnDestroy {
 
   private sub?: Subscription;
 
+  /** postId currently showing an "Image saved / Opening share..." toast, if any */
+  shareToastPostId: string | null = null;
+  shareToastMessage = '';
+
   constructor(
     public auth: BlogAuthService,
     private blogService: BlogService,
-    private forumService: ForumService
+    private forumService: ForumService,
+    public share: SocialShareService
   ) {}
 
   ngOnInit(): void {
@@ -71,5 +77,16 @@ export class BlogpageComponent implements OnInit, OnDestroy {
 
   get hasMore(): boolean {
     return this.displayedPosts.length < this.filteredPosts.length;
+  }
+
+  async shareOnInstagram(post: BlogPost): Promise<void> {
+    const result = await this.share.shareToInstagram(post);
+    this.shareToastMessage = result === 'shared'
+      ? 'Opening share sheet…'
+      : 'Caption copied — open Instagram and paste it in';
+    this.shareToastPostId = post.id;
+    setTimeout(() => {
+      if (this.shareToastPostId === post.id) this.shareToastPostId = null;
+    }, 4500);
   }
 }

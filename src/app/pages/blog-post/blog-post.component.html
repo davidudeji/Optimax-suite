@@ -91,11 +91,51 @@
           </svg>
           {{ linkCopied ? 'Link copied!' : 'Copy link' }}
         </button>
+
+        <!-- Social share icons -->
+        <button
+          type="button"
+          (click)="share.shareToTwitter(post)"
+          aria-label="Share on Twitter/X"
+          title="Share on Twitter/X"
+          class="w-10 h-10 flex items-center justify-center rounded-full bg-gray-50 border border-gray-200 text-gray-500 hover:bg-[#1DA1F2] hover:text-white hover:border-[#1DA1F2] transition-colors"
+        >
+          <i class="fa-brands fa-x-twitter"></i>
+        </button>
+        <button
+          type="button"
+          (click)="share.shareToLinkedIn(post)"
+          aria-label="Share on LinkedIn"
+          title="Share on LinkedIn"
+          class="w-10 h-10 flex items-center justify-center rounded-full bg-gray-50 border border-gray-200 text-gray-500 hover:bg-[#0A66C2] hover:text-white hover:border-[#0A66C2] transition-colors"
+        >
+          <i class="fa-brands fa-linkedin-in"></i>
+        </button>
+        <button
+          type="button"
+          (click)="share.shareToFacebook(post)"
+          aria-label="Share on Facebook"
+          title="Share on Facebook"
+          class="w-10 h-10 flex items-center justify-center rounded-full bg-gray-50 border border-gray-200 text-gray-500 hover:bg-[#1877F2] hover:text-white hover:border-[#1877F2] transition-colors"
+        >
+          <i class="fa-brands fa-facebook-f"></i>
+        </button>
+        <button
+          type="button"
+          (click)="shareOnInstagram()"
+          aria-label="Share on Instagram"
+          title="Share on Instagram"
+          class="w-10 h-10 flex items-center justify-center rounded-full bg-gray-50 border border-gray-200 text-gray-500 hover:bg-gradient-to-tr hover:from-[#feda75] hover:via-[#d62976] hover:to-[#4f5bd5] hover:text-white hover:border-transparent transition-colors"
+        >
+          <i class="fa-brands fa-instagram"></i>
+        </button>
+
         <a routerLink="/get-started" class="inline-flex items-center gap-2 px-5 py-2.5 bg-[#2e6276] text-white text-sm font-semibold rounded-xl hover:bg-[#245060] transition-colors">
           Try OptimaX Free →
         </a>
       </div>
     </div>
+    <p *ngIf="shareToastMessage" class="text-xs text-gray-400 mt-2 text-right animate-pulse">{{ shareToastMessage }}</p>
   </div>
 
   <!-- Related Posts -->

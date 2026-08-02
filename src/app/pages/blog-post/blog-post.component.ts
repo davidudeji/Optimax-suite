@@ -4,6 +4,7 @@ import { Subscription, combineLatest } from 'rxjs';
 import { BlogPost, BlogService } from '../../services/blog.service';
 import { ForumService, BlogEngagement, BlogComment } from '../../services/forum.service';
 import { ForumAuthService, ForumUser } from '../../services/forum-auth.service';
+import { SocialShareService } from '../../services/social-share.service';
 
 
 @Component({
@@ -29,6 +30,7 @@ export class BlogPostComponent implements OnInit, OnDestroy {
   replyingTo: BlogComment | null = null;
   replyContent = '';
   submittingReply = false;
+  shareToastMessage = '';
 
   private subs: Subscription[] = [];
 
@@ -37,7 +39,8 @@ export class BlogPostComponent implements OnInit, OnDestroy {
     private router: Router,
     private blogService: BlogService,
     private forumService: ForumService,
-    public forumAuthService: ForumAuthService
+    public forumAuthService: ForumAuthService,
+    public share: SocialShareService
   ) {}
 
   ngOnInit(): void {
@@ -88,6 +91,15 @@ export class BlogPostComponent implements OnInit, OnDestroy {
       this.linkCopied = true;
       setTimeout(() => (this.linkCopied = false), 2500);
     });
+  }
+
+  async shareOnInstagram(): Promise<void> {
+    if (!this.post) return;
+    const result = await this.share.shareToInstagram(this.post);
+    this.shareToastMessage = result === 'shared'
+      ? 'Opening share sheet…'
+      : 'Caption copied — open Instagram and paste it in';
+    setTimeout(() => (this.shareToastMessage = ''), 4500);
   }
 
   loadEngagement(postId: string): void {
