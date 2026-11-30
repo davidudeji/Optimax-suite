@@ -65,7 +65,7 @@ Responsive overflow was sampled at 320, 375, 768, 1280, and 1920px on nine repre
 
 - The global palette uses the supplied swatches: navy `#121358`, blue `#232F72`, sea `#2F578A`, and teal `#36ADA3`, with neutral surfaces and Rethink Sans.
 - The homepage uses the supplied city image as a darkened hero backdrop. The navigation overlays the hero at the top and remains navy when scrolled, with a white logo.
-- Shared controls now use the global typeface, pill-shaped buttons with a 52px minimum height, and consistent light input surfaces. Main-page sections alternate white and pale-blue surfaces while preserving explicitly styled heroes.
+- Shared controls now use the global typeface, pill-shaped buttons with a 52px minimum height, and consistent light input surfaces. Primary CTAs use blue/sea with white text; inverse hero CTAs use dark text on a light surface, with hover backgrounds and borders changing together to teal. Main-page sections alternate white and pale-blue surfaces while preserving explicitly styled heroes.
 - The shared navigation and global footer use the same navy background with high-contrast light text and logos.
 - Homepage, pricing, cloud, and module-detail pages include reduced-motion or responsive treatments in selected components.
 - The homepage has a distinctive dashboard-led hero and a working interactive ecosystem visualization. Keep these recognizable elements while aligning the surrounding visual language.
