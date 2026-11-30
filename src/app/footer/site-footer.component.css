@@ -4,8 +4,8 @@
 
 .site-footer {
   padding: 64px max(calc((100vw - 1232px) / 2), 24px) 0;
-  color: var(--brand-text);
-  background: var(--brand-surface);
+  color: var(--brand-white);
+  background: var(--brand-blue-deep);
   font-family: inherit;
 }
 
@@ -32,12 +32,13 @@
   width: 168px;
   height: 34px;
   object-fit: contain;
+  filter: brightness(0) invert(1);
 }
 
 .footer-brand p,
 .footer-column p {
   max-width: 240px;
-  color: var(--brand-muted);
+  color: rgba(255, 255, 255, .68);
   font-size: 13px;
   line-height: 1.7;
 }
@@ -47,7 +48,7 @@
 }
 
 .footer-contact {
-  color: var(--brand-action);
+  color: var(--brand-accent);
   font-size: 14px;
   font-weight: 800;
 }
@@ -60,14 +61,14 @@
 
 .footer-column h2 {
   margin: 2px 0 6px;
-  color: var(--brand-text);
+  color: var(--brand-white);
   font-size: 14px;
   font-weight: 800;
 }
 
 .footer-column a {
   width: fit-content;
-  color: var(--brand-text-strong);
+  color: rgba(255, 255, 255, .82);
   font-size: 14px;
   text-decoration: none;
   transition: color .2s ease;
@@ -81,7 +82,7 @@
 .footer-column a:hover,
 .footer-bottom a:hover,
 .footer-contact:hover {
-  color: var(--brand-blue-deep);
+  color: var(--brand-accent);
 }
 
 .footer-community-row {
@@ -89,7 +90,7 @@
   min-height: 74px;
   align-items: center;
   gap: 12px;
-  border-top: 1px solid var(--brand-border);
+  border-top: 1px solid rgba(255, 255, 255, .14);
 }
 
 .footer-social-link {
@@ -99,22 +100,22 @@
   place-items: center;
   border: 1px solid transparent;
   border-radius: 50%;
-  color: var(--brand-text-strong);
+  color: rgba(255, 255, 255, .78);
   transition: color .2s ease, background .2s ease, border-color .2s ease;
 }
 
 .footer-social-link:hover,
 .footer-social-link:focus-visible {
-  border-color: var(--brand-border-strong);
-  background: var(--brand-surface-hover);
-  color: var(--brand-action);
+  border-color: rgba(255, 255, 255, .3);
+  background: rgba(255, 255, 255, .1);
+  color: var(--brand-white);
 }
 
 .footer-social-link:focus-visible,
 .footer-column a:focus-visible,
 .footer-contact:focus-visible,
 .footer-bottom a:focus-visible {
-  outline: 3px solid var(--brand-focus);
+  outline: 3px solid var(--brand-accent);
   outline-offset: 3px;
 }
 
@@ -133,13 +134,13 @@
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  border-top: 1px solid var(--brand-border);
-  color: var(--brand-muted);
+  border-top: 1px solid rgba(255, 255, 255, .14);
+  color: rgba(255, 255, 255, .68);
   font-size: 12px;
 }
 
 .footer-bottom a {
-  color: var(--brand-text-strong);
+  color: rgba(255, 255, 255, .82);
   text-decoration: none;
 }
 

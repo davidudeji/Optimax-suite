@@ -4,22 +4,22 @@
 
 :host .site-navigation {
   min-height: var(--header-height);
-  color: var(--brand-text);
-  border-color: var(--brand-border-strong) !important;
-  background: var(--brand-surface-nav) !important;
+  color: var(--brand-white);
+  border-color: rgba(255, 255, 255, .14) !important;
+  background: var(--brand-blue-deep) !important;
   backdrop-filter: blur(18px);
-  box-shadow: 0 1px 0 rgba(11, 18, 32, .06);
+  box-shadow: 0 1px 0 rgba(11, 18, 32, .16);
 }
 
 :host .site-navigation.nav-scrolled {
-  background: var(--brand-surface-nav) !important;
-  box-shadow: 0 8px 26px rgba(11, 18, 32, .08);
+  background: var(--brand-blue-deep) !important;
+  box-shadow: 0 8px 26px rgba(11, 18, 32, .22);
 }
 
-:host-context(.home-page) .site-navigation:not(.nav-scrolled) {
-  color: #fff;
+:host .site-navigation:not(.nav-scrolled) {
+  color: var(--brand-white);
   border-color: transparent !important;
-  background: linear-gradient(180deg, rgba(11, 18, 32, .72), rgba(11, 18, 32, .12)) !important;
+  background: linear-gradient(180deg, rgba(11, 18, 32, .78), rgba(11, 18, 32, .3)) !important;
   backdrop-filter: blur(8px);
   box-shadow: none;
 }
@@ -40,9 +40,6 @@
   width: 168px;
   height: 34px;
   object-fit: contain;
-}
-
-:host-context(.home-page) .site-navigation:not(.nav-scrolled) a[aria-label="OptimaX home"] img {
   filter: brightness(0) invert(1);
 }
 
@@ -66,14 +63,14 @@
 
 :host .site-navigation .navbar-dropdown-wrapper > li > button,
 :host .site-navigation .navbar-dropdown-wrapper > li > a {
-  color: var(--brand-text-strong);
+  color: rgba(255, 255, 255, .92);
 }
 
 :host .site-navigation .navbar-dropdown-wrapper > li > button:hover,
 :host .site-navigation .navbar-dropdown-wrapper > li > a:hover,
 :host .site-navigation .navbar-dropdown-wrapper > li > button[aria-expanded="true"] {
-  color: var(--brand-blue-deep);
-  background: var(--brand-surface-hover);
+  color: var(--brand-white);
+  background: rgba(255, 255, 255, .1);
 }
 
 :host .site-navigation .navbar-dropdown-wrapper > li > button:focus-visible,
@@ -82,7 +79,7 @@
 :host .site-navigation .mobile-menu-wrapper:focus-visible,
 :host .site-navigation .mobile-menu-wrapper a:focus-visible,
 :host .site-navigation .mobile-menu-wrapper button:focus-visible {
-  outline: 3px solid var(--brand-focus);
+  outline: 3px solid var(--brand-accent);
   outline-offset: 3px;
 }
 
@@ -90,19 +87,19 @@
   min-height: 40px;
   justify-content: center;
   padding: 0 17px;
-  border: 1px solid var(--brand-action);
-  border-color: var(--brand-action) !important;
+  border: 1px solid var(--brand-surface);
+  border-color: var(--brand-surface) !important;
   border-radius: var(--radius-control);
-  color: #fff !important;
-  background-color: var(--brand-action) !important;
+  color: var(--brand-text) !important;
+  background-color: var(--brand-surface) !important;
   font-size: 14px;
   font-weight: 800;
   transition: background .2s ease, transform .2s ease;
 }
 
 :host .site-navigation .nav-demo-btn:hover {
-  color: #fff !important;
-  background-color: var(--brand-action-hover) !important;
+  color: var(--brand-text) !important;
+  background-color: var(--brand-accent) !important;
   transform: translateY(-1px);
 }
 
@@ -119,21 +116,21 @@
 }
 
 :host .site-navigation .mobile-menu-wrapper {
-  border-color: var(--brand-border-strong);
-  background: var(--brand-surface-nav);
-  color: var(--brand-text);
+  border-color: rgba(255, 255, 255, .22);
+  background: rgba(255, 255, 255, .06);
+  color: var(--brand-white);
 }
 
 :host .site-navigation .mobile-menu-wrapper a,
 :host .site-navigation .mobile-menu-wrapper button {
-  color: var(--brand-text-strong);
+  color: rgba(255, 255, 255, .88);
 }
 
 :host .site-navigation .mobile-menu-wrapper a:hover,
 :host .site-navigation .mobile-menu-wrapper button:hover,
 :host .site-navigation .mobile-menu-wrapper button[aria-expanded="true"] {
-  color: var(--brand-blue-deep);
-  background: var(--brand-surface-hover);
+  color: var(--brand-white);
+  background: rgba(255, 255, 255, .1);
 }
 
 :host .site-navigation .mobile-menu-wrapper a span {
@@ -143,12 +140,12 @@
 
 :host .site-navigation .mobile-menu-wrapper .nav-demo-btn,
 :host .site-navigation .mobile-menu-wrapper .nav-demo-btn:hover {
-  color: #fff;
-  background: var(--brand-action);
+  color: var(--brand-text) !important;
+  background: var(--brand-surface);
 }
 
 :host .site-navigation .mobile-menu-wrapper .nav-demo-btn:hover {
-  background: var(--brand-action-hover);
+  background: var(--brand-accent);
 }
 
 :host .site-navigation > .mobile-menu-wrapper {
@@ -157,7 +154,7 @@
 }
 
 :host .site-navigation > .mobile-menu-wrapper > div {
-  border-color: var(--brand-border-strong);
+  border-color: rgba(255, 255, 255, .14);
 }
 
 :host .site-navigation > .mobile-menu-wrapper.opacity-100 {
