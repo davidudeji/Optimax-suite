@@ -119,9 +119,9 @@ a {
 }
 
 .page-header .btn-secondary:hover {
-  border-color: #fff;
+  border-color: var(--brand-teal);
   color: #fff;
-  background: rgba(255,255,255,.1);
+  background: rgba(var(--brand-teal-rgb), .16);
 }
 
 .btn:hover {

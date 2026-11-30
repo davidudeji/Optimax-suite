@@ -126,8 +126,9 @@
 }
 
 .button-outline:hover {
-  border-color: rgba(255,255,255,.68);
-  background: rgba(255,255,255,.08);
+  border-color: var(--brand-teal);
+  background: rgba(var(--brand-teal-rgb), .16);
+  color: #fff;
 }
 
 .hero-visual {
@@ -1724,6 +1725,12 @@
 
 .footer-bottom a {
   color: rgba(255,255,255,.57);
+}
+
+@media (max-width: 1279px) {
+  .hero-section {
+    min-height: 0;
+  }
 }
 
 @media (max-width: 980px) {

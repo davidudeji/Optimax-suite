@@ -23,7 +23,7 @@
 }
 
 .product-hero {
-  padding: 112px 0 72px;
+  padding: 64px 0 48px;
   border-bottom: 1px solid var(--module-line);
   background: var(--brand-hero);
 }
@@ -31,7 +31,7 @@
 .module-breadcrumb {
   display: flex;
   gap: 9px;
-  margin-bottom: 48px;
+  margin-bottom: 32px;
   color: #7c898d;
   font-size: 12px;
 }
@@ -60,24 +60,24 @@
 .module-hero-copy h1 {
   max-width: 660px;
   margin: 0;
-  font-size: clamp(46px, 5.2vw, 76px);
+  font-size: clamp(42px, 3.8vw, 58px);
   line-height: .98;
   letter-spacing: -.055em;
 }
 
 .module-hero-intro {
   max-width: 590px;
-  margin: 26px 0 0;
+  margin: 20px 0 0;
   color: var(--module-muted);
-  font-size: 17px;
-  line-height: 1.75;
+  font-size: 16px;
+  line-height: 1.65;
 }
 
 .module-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-  margin-top: 34px;
+  margin-top: 24px;
 }
 
 .module-button {
@@ -91,7 +91,7 @@
   border-radius: 7px;
   font-size: 13px;
   font-weight: 800;
-  transition: background .2s ease, color .2s ease, transform .2s ease;
+  transition: background .2s ease, border-color .2s ease, color .2s ease, transform .2s ease;
 }
 
 .module-button:hover {
@@ -107,17 +107,26 @@
 }
 
 .module-button-primary {
-  color: #fff;
-  background: var(--module-blue);
+  border-color: var(--brand-surface);
+  color: var(--brand-text);
+  background: var(--brand-surface);
 }
 
 .module-button-primary:hover {
-  background: #234e5f;
+  border-color: var(--brand-accent);
+  color: var(--brand-text);
+  background: var(--brand-accent);
 }
 
 .module-button-secondary {
   color: var(--module-blue);
   background: #fff;
+}
+
+.module-button-secondary:hover {
+  border-color: var(--brand-teal);
+  color: var(--brand-blue);
+  background: rgba(var(--brand-teal-rgb), .12);
 }
 
 .module-hero-visual {
@@ -154,7 +163,14 @@
   letter-spacing: .12em;
 }
 
-.module-hero-visual img,
+.module-hero-visual img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 456px;
+  object-fit: contain;
+}
+
 .module-feature-visual img {
   display: block;
   width: 100%;

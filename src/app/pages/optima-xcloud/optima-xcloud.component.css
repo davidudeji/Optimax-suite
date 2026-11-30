@@ -159,12 +159,15 @@
 }
 
 .cloud-button-primary {
-  color: #fff;
-  background: var(--brand-blue);
+  border-color: var(--brand-surface);
+  color: var(--brand-text);
+  background: var(--brand-surface);
 }
 
 .cloud-button-primary:hover {
-  background: var(--brand-action-hover);
+  border-color: var(--brand-accent);
+  color: var(--brand-text);
+  background: var(--brand-accent);
 }
 
 .cloud-button-secondary {
@@ -174,8 +177,8 @@
 }
 
 .cloud-button-secondary:hover {
-  border-color: #fff;
-  background: rgba(255,255,255,.1);
+  border-color: var(--brand-teal);
+  background: rgba(var(--brand-teal-rgb), .16);
 }
 
 .cloud-tertiary-link {

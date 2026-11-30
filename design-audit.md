@@ -130,6 +130,8 @@ The site should be refined into the supplied enterprise design system without fl
 
 The first implementation pass applies shared design tokens for color, typography, spacing, and layout; aligns the shared navigation and footer; improves global action/focus contrast; and updates selected page templates to use real application routes for known destinations. It also removes duplicate global stylesheet entries, contains the pricing comparison table on narrow screens, stacks retail industry statistics on small screens, and provides a safe fallback for invalid community dates. Existing user-edited specification and module files were preserved.
 
+The marketing page heroes now share a 700px wide-desktop height through the `--site-hero-height` token. Their height remains content-driven below 1280px, and module-detail hero copy and imagery are scaled to fit the shared frame.
+
 ### Verification
 
 - **Production build:** Passed. Angular reports existing optional-chain warnings in blog/community templates.
