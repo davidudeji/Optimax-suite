@@ -206,26 +206,28 @@
             <b>OPTIMAX</b>
             <span>One platform.<br />Every function.</span>
           </div>
-          <a
-            *ngFor="let module of ecosystemModules"
-            class="ecosystem-module"
-            [ngClass]="'position-' + module.position"
-            [class.active]="activeEcosystemModule === module.title"
-            [href]="module.href"
-            [attr.aria-label]="'Explore ' + module.title + ': ' + module.description"
-            (mouseenter)="activeEcosystemModule = module.title"
-            (mouseleave)="activeEcosystemModule = ''"
-            (focus)="activeEcosystemModule = module.title"
-            (blur)="activeEcosystemModule = ''"
-          >
-            <span class="ecosystem-module-icon" aria-hidden="true">
-              <i class="fa-solid" [ngClass]="'fa-' + module.icon"></i>
-            </span>
-            <span class="ecosystem-module-copy">
-              <b>{{ module.title }}</b>
-              <small>{{ module.description }}</small>
-            </span>
-          </a>
+          <div class="ecosystem-orbit">
+            <a
+              *ngFor="let module of ecosystemModules"
+              class="ecosystem-module"
+              [ngClass]="'position-' + module.position"
+              [class.active]="activeEcosystemModule === module.title"
+              [href]="module.href"
+              [attr.aria-label]="'Explore ' + module.title + ': ' + module.description"
+              (mouseenter)="activeEcosystemModule = module.title"
+              (mouseleave)="activeEcosystemModule = ''"
+              (focus)="activeEcosystemModule = module.title"
+              (blur)="activeEcosystemModule = ''"
+            >
+              <span class="ecosystem-module-icon" aria-hidden="true">
+                <i class="fa-solid" [ngClass]="'fa-' + module.icon"></i>
+              </span>
+              <span class="ecosystem-module-copy">
+                <b>{{ module.title }}</b>
+                <small>{{ module.description }}</small>
+              </span>
+            </a>
+          </div>
         </div>
       </div>
     </section>

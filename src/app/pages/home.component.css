@@ -672,6 +672,19 @@
   background: radial-gradient(circle at center, #fbfdfe 0 25%, transparent 25.5%);
 }
 
+.ecosystem-orbit {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  transform-origin: center;
+  animation: ecosystem-orbit-clockwise 60s linear infinite;
+}
+
+.ecosystem-layout.has-active-module .ecosystem-orbit,
+.ecosystem-layout.has-active-module .ecosystem-module {
+  animation-play-state: paused;
+}
+
 .ecosystem-ring {
   position: absolute;
   border: 1px solid #dfe9eb;
@@ -742,7 +755,8 @@
   background: rgba(255,255,255,.96);
   box-shadow: 0 12px 32px rgba(11,27,51,.08);
   color: var(--ink);
-  transition: transform .28s ease, border-color .28s ease, box-shadow .28s ease;
+  animation: ecosystem-counter-rotate 60s linear infinite;
+  transition: translate .28s ease, scale .28s ease, border-color .28s ease, box-shadow .28s ease;
 }
 
 .ecosystem-module:hover,
@@ -751,7 +765,8 @@
   z-index: 6;
   border-color: #62b7a6;
   box-shadow: 0 18px 38px rgba(11,27,51,.14);
-  transform: translateY(-4px) scale(1.025);
+  translate: 0 -4px;
+  scale: 1.025;
 }
 
 .ecosystem-module-icon {
@@ -792,6 +807,26 @@
 .position-bottom-left { bottom: 17%; left: 2%; }
 .position-left { top: calc(50% - 46px); left: -5%; }
 .position-top-left { top: 17%; left: 2%; }
+
+@keyframes ecosystem-orbit-clockwise {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ecosystem-counter-rotate {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(-360deg);
+  }
+}
 
 .challenge-section {
   display: grid;
@@ -1723,7 +1758,7 @@
   }
 
   .ecosystem-center {
-    width: min(100%, 360px);
+    width: min(100%, 620px);
   }
 
   .challenge-section {
@@ -1822,6 +1857,12 @@
     background: none;
   }
 
+  .ecosystem-orbit {
+    position: static;
+    display: contents;
+    animation: none;
+  }
+
   .ecosystem-core {
     width: 150px;
     height: 150px;
@@ -1841,6 +1882,7 @@
     grid-template-columns: 38px 1fr;
     gap: 8px;
     padding: 11px;
+    animation: none;
   }
 
   .ecosystem-module-icon {
@@ -2005,6 +2047,12 @@
     animation-duration: .01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: .01ms !important;
+  }
+
+  .ecosystem-orbit,
+  .ecosystem-module {
+    animation: none !important;
+    transform: none !important;
   }
 
   .challenge-section--reveal .challenge-heading,
