@@ -94,7 +94,11 @@ p {
 
   .text-content h2 {
     font-size: 25px; /* Further adjust font size for extra small screens */
+<<<<<<< HEAD
     font-weight: 500;
+=======
+    font-family: 500;
+>>>>>>> origin/main
     text-align: center;
   }
 

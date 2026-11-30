@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import { AfterViewInit, Component, ElementRef, OnDestroy } from '@angular/core';
 
 interface ImpactMetric {
@@ -7,11 +8,15 @@ interface ImpactMetric {
   current: number;
   accessibleValue: string;
 }
+=======
+import { Component, OnInit, ElementRef } from '@angular/core';
+>>>>>>> origin/main
 
 @Component({
   selector: 'app-counter',
   standalone: false,
   templateUrl: './counter.component.html',
+<<<<<<< HEAD
   styleUrls: ['./counter.component.css'],
 })
 export class CounterComponent implements AfterViewInit, OnDestroy {
@@ -109,5 +114,43 @@ export class CounterComponent implements AfterViewInit, OnDestroy {
     this.metrics.forEach((metric) => {
       metric.current = metric.target;
     });
+=======
+})
+export class CounterComponent implements OnInit {
+  clients = 0;
+  users = 0;
+  modules = 0;
+  countries = 0;
+  private animated = false;
+
+  private observer!: IntersectionObserver;
+
+  constructor(private el: ElementRef) {}
+
+  ngOnInit() {
+    this.observer = new IntersectionObserver((entries) => {
+      if (entries[0].isIntersecting && !this.animated) {
+        this.animated = true;
+        this.animateCount('clients', 100, 2000);
+        this.animateCount('users', 512, 1800);
+        this.animateCount('modules', 12, 1500);
+        this.animateCount('countries', 4, 1200);
+      }
+    }, { threshold: 0.3 });
+    this.observer.observe(this.el.nativeElement);
+  }
+
+  animateCount(prop: 'clients' | 'users' | 'modules' | 'countries', target: number, duration: number) {
+    const start = Date.now();
+    const tick = () => {
+      const elapsed = Date.now() - start;
+      const progress = Math.min(elapsed / duration, 1);
+      const ease = 1 - Math.pow(1 - progress, 3);
+      (this as any)[prop] = Math.floor(target * ease);
+      if (progress < 1) requestAnimationFrame(tick);
+      else (this as any)[prop] = target;
+    };
+    requestAnimationFrame(tick);
+>>>>>>> origin/main
   }
 }

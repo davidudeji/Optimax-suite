@@ -4,7 +4,11 @@
   margin-bottom: 40px;
 }
 .hero {
+<<<<<<< HEAD
   background-color: var(--brand-blue);
+=======
+  background-color: #2e6276;
+>>>>>>> origin/main
   color: white;
   padding: 70px 30px;
   text-align: left;

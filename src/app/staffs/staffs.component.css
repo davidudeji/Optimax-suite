@@ -1,5 +1,9 @@
 body {
+<<<<<<< HEAD
   font-family: inherit;
+=======
+  font-family: "Inter", sans-serif;
+>>>>>>> origin/main
   background-color: rgba(245, 245, 245, 0.897);
 }
 .container h2 {

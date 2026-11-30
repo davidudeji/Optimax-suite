@@ -3,14 +3,22 @@
 <div *ngIf="industry">
 
   <!-- Hero -->
+<<<<<<< HEAD
   <section class="site-hero relative overflow-hidden bg-[#0b1b33] pt-28 pb-20 px-6 md:px-20">
+=======
+  <section class="relative overflow-hidden bg-[#1a3a47] pt-28 pb-20 px-6 md:px-20">
+>>>>>>> origin/main
     <!-- Background image overlay -->
     <div
       class="absolute inset-0 bg-cover bg-center opacity-20"
       [style.backgroundImage]="'url(' + industry.image + ')'"
     ></div>
     <!-- Gradient overlay -->
+<<<<<<< HEAD
     <div class="absolute inset-0 bg-gradient-to-r from-[#0b1b33] via-[#0b3549]/90 to-[#0f4350]/60"></div>
+=======
+    <div class="absolute inset-0 bg-gradient-to-r from-[#1a3a47] via-[#1a3a47]/90 to-[#1a3a47]/60"></div>
+>>>>>>> origin/main
 
     <div class="relative max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
       <div>
@@ -23,10 +31,17 @@
           {{ industry?.description }}
         </p>
         <div class="flex flex-wrap gap-4">
+<<<<<<< HEAD
           <a routerLink="/get-started" class="button button-primary px-7 py-3.5 font-bold rounded-xl text-sm">
             Get Started Free
           </a>
           <a routerLink="/contact" class="px-7 py-3.5 bg-white/10 hover:bg-white/20 border border-white/30 text-white font-semibold rounded-xl transition-colors text-sm">
+=======
+          <a href="/get-started" class="px-7 py-3.5 bg-[#2EB270] hover:bg-[#27a064] text-white font-bold rounded-xl transition-colors text-sm">
+            Get Started Free
+          </a>
+          <a href="/contact" class="px-7 py-3.5 bg-white/10 hover:bg-white/20 border border-white/30 text-white font-semibold rounded-xl transition-colors text-sm">
+>>>>>>> origin/main
             Book a Demo
           </a>
         </div>
@@ -42,6 +57,7 @@
   </section>
 
   <!-- Stats Row -->
+<<<<<<< HEAD
   <section class="bg-[#0f4350] py-10 px-6 md:px-20">
     <div class="max-w-4xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-0 divide-y divide-white/20 sm:divide-x sm:divide-y-0">
       <div class="text-center px-4 sm:px-6 py-3 sm:py-0">
@@ -54,6 +70,20 @@
       </div>
       <div class="text-center px-4 sm:px-6 py-3 sm:py-0">
         <div class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white mb-1">{{ industry?.stat3 }}</div>
+=======
+  <section class="bg-[#2e6276] py-10 px-6 md:px-20">
+    <div class="max-w-4xl mx-auto grid grid-cols-3 gap-0 divide-x divide-white/20">
+      <div class="text-center px-6">
+        <div class="text-3xl md:text-4xl font-extrabold text-white mb-1">{{ industry?.stat1 }}</div>
+        <div class="text-white/70 text-sm">{{ industry?.stat1label }}</div>
+      </div>
+      <div class="text-center px-6">
+        <div class="text-3xl md:text-4xl font-extrabold text-white mb-1">{{ industry?.stat2 }}</div>
+        <div class="text-white/70 text-sm">{{ industry?.stat2label }}</div>
+      </div>
+      <div class="text-center px-6">
+        <div class="text-3xl md:text-4xl font-extrabold text-white mb-1">{{ industry?.stat3 }}</div>
+>>>>>>> origin/main
         <div class="text-white/70 text-sm">{{ industry?.stat3label }}</div>
       </div>
     </div>
@@ -128,7 +158,11 @@
   </section>
 
   <!-- CTA Section -->
+<<<<<<< HEAD
   <section class="py-20 px-6 md:px-20" style="background:var(--brand-hero);">
+=======
+  <section class="bg-gradient-to-br from-[#2e6276] to-[#1a3a47] py-20 px-6 md:px-20">
+>>>>>>> origin/main
     <div class="max-w-3xl mx-auto text-center">
       <h2 class="text-3xl md:text-4xl font-extrabold text-white mb-4">
         Ready to transform your {{ industry?.name }} business?
@@ -137,10 +171,17 @@
         Join hundreds of {{ industry?.name }} businesses already using OptimaX to streamline operations and grow faster.
       </p>
       <div class="flex flex-wrap justify-center gap-4">
+<<<<<<< HEAD
         <a routerLink="/get-started" class="button button-primary px-8 py-4 font-bold rounded-xl text-base">
           Get Started Free
         </a>
         <a routerLink="/contact" class="px-8 py-4 bg-white/10 hover:bg-white/20 border border-white/30 text-white font-semibold rounded-xl transition-colors text-base">
+=======
+        <a href="/get-started" class="px-8 py-4 bg-[#2EB270] hover:bg-[#27a064] text-white font-bold rounded-xl transition-colors text-base">
+          Get Started Free
+        </a>
+        <a href="/contact" class="px-8 py-4 bg-white/10 hover:bg-white/20 border border-white/30 text-white font-semibold rounded-xl transition-colors text-base">
+>>>>>>> origin/main
           Talk to Sales
         </a>
       </div>
@@ -152,6 +193,7 @@
     <div class="max-w-6xl mx-auto">
       <h2 class="text-2xl font-bold text-[#272725] mb-8 text-center">Explore other industries</h2>
       <div class="flex flex-wrap justify-center gap-3">
+<<<<<<< HEAD
         <a routerLink="/industries/retail" class="px-5 py-2.5 bg-white border border-gray-200 rounded-xl text-sm font-semibold text-gray-600 hover:bg-[#2e6276] hover:text-white hover:border-[#2e6276] transition-all">Retail &amp; E-commerce</a>
         <a routerLink="/industries/manufacturing" class="px-5 py-2.5 bg-white border border-gray-200 rounded-xl text-sm font-semibold text-gray-600 hover:bg-[#2e6276] hover:text-white hover:border-[#2e6276] transition-all">Manufacturing</a>
         <a routerLink="/industries/healthcare" class="px-5 py-2.5 bg-white border border-gray-200 rounded-xl text-sm font-semibold text-gray-600 hover:bg-[#2e6276] hover:text-white hover:border-[#2e6276] transition-all">Healthcare</a>
@@ -160,6 +202,16 @@
         <a routerLink="/industries/professional-services" class="px-5 py-2.5 bg-white border border-gray-200 rounded-xl text-sm font-semibold text-gray-600 hover:bg-[#2e6276] hover:text-white hover:border-[#2e6276] transition-all">Professional Services</a>
         <a routerLink="/industries/education" class="px-5 py-2.5 bg-white border border-gray-200 rounded-xl text-sm font-semibold text-gray-600 hover:bg-[#2e6276] hover:text-white hover:border-[#2e6276] transition-all">Education</a>
         <a routerLink="/industries/construction" class="px-5 py-2.5 bg-white border border-gray-200 rounded-xl text-sm font-semibold text-gray-600 hover:bg-[#2e6276] hover:text-white hover:border-[#2e6276] transition-all">Construction</a>
+=======
+        <a href="#" class="px-5 py-2.5 bg-white border border-gray-200 rounded-xl text-sm font-semibold text-gray-600 hover:bg-[#2e6276] hover:text-white hover:border-[#2e6276] transition-all">Retail &amp; E-commerce</a>
+        <a href="#" class="px-5 py-2.5 bg-white border border-gray-200 rounded-xl text-sm font-semibold text-gray-600 hover:bg-[#2e6276] hover:text-white hover:border-[#2e6276] transition-all">Manufacturing</a>
+        <a href="#" class="px-5 py-2.5 bg-white border border-gray-200 rounded-xl text-sm font-semibold text-gray-600 hover:bg-[#2e6276] hover:text-white hover:border-[#2e6276] transition-all">Healthcare</a>
+        <a href="#" class="px-5 py-2.5 bg-white border border-gray-200 rounded-xl text-sm font-semibold text-gray-600 hover:bg-[#2e6276] hover:text-white hover:border-[#2e6276] transition-all">Logistics &amp; Supply Chain</a>
+        <a href="#" class="px-5 py-2.5 bg-white border border-gray-200 rounded-xl text-sm font-semibold text-gray-600 hover:bg-[#2e6276] hover:text-white hover:border-[#2e6276] transition-all">Hospitality &amp; Restaurants</a>
+        <a href="#" class="px-5 py-2.5 bg-white border border-gray-200 rounded-xl text-sm font-semibold text-gray-600 hover:bg-[#2e6276] hover:text-white hover:border-[#2e6276] transition-all">Professional Services</a>
+        <a href="#" class="px-5 py-2.5 bg-white border border-gray-200 rounded-xl text-sm font-semibold text-gray-600 hover:bg-[#2e6276] hover:text-white hover:border-[#2e6276] transition-all">Education</a>
+        <a href="#" class="px-5 py-2.5 bg-white border border-gray-200 rounded-xl text-sm font-semibold text-gray-600 hover:bg-[#2e6276] hover:text-white hover:border-[#2e6276] transition-all">Construction</a>
+>>>>>>> origin/main
       </div>
     </div>
   </section>

@@ -32,11 +32,14 @@
               "src/favicon.ico",
               "src/assets",
               {
+<<<<<<< HEAD
                 "glob": "sitemap.xml",
                 "input": "src/assets",
                 "output": "/"
               },
               {
+=======
+>>>>>>> origin/main
                 "glob": "**/*",
                 "input": "node_modules/@fortawesome/fontawesome-free/webfonts",
                 "output": "webfonts"
@@ -46,7 +49,14 @@
               "src/styles.css",
               "node_modules/@fortawesome/fontawesome-free/css/all.min.css",
               "node_modules/slick-carousel/slick/slick.css",
+<<<<<<< HEAD
               "node_modules/slick-carousel/slick/slick-theme.css"
+=======
+              "node_modules/slick-carousel/slick/slick-theme.css",
+              "node_modules/swiper/swiper-bundle.min.css",
+              "node_modules/leaflet/dist/leaflet.css",
+              "src/styles.css"
+>>>>>>> origin/main
             ],
             "scripts": [
               "node_modules/jquery/dist/jquery.min.js",

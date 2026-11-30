@@ -6,12 +6,21 @@
   height: 105vh;
   padding: 20px;
   box-sizing: border-box;
+<<<<<<< HEAD
   background: var(--brand-hero);
+=======
+  background: url("/assets/images/expensebackground.jpg") no-repeat center
+    center/cover;
+>>>>>>> origin/main
   margin-top: 60px;
 }
 
 .bold {
+<<<<<<< HEAD
   color: var(--brand-sea);
+=======
+  color: #51e0a4;
+>>>>>>> origin/main
 }
 
 .left {
@@ -44,6 +53,7 @@
   padding: 10px 20px;
   font-size: 1.2rem;
   color: white;
+<<<<<<< HEAD
   background-color: var(--brand-blue);
   border: none;
   border-radius: 999px;
@@ -56,6 +66,20 @@
 
 .cta-button:hover {
   background-color: var(--brand-sea);
+=======
+  background-color: #3de49e;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  margin-top: 10px;
+  width: fit-content; /* Adjust the width to fit the content */
+  align-self: flex-start; /* Align the button to the start of the flex container */
+}
+
+.cta-button:hover {
+  background-color: #0bec8e;
+>>>>>>> origin/main
 }
 
 .right {

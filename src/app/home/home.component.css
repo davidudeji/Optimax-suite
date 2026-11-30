@@ -1,6 +1,11 @@
+<<<<<<< HEAD
 /* Use the shared typeface and brand tokens defined in src/styles.css. */
 body {
   font-family: var(--font-family-base);
+=======
+body {
+  font-family: "Inter", sans-serif;
+>>>>>>> origin/main
 }
 
 .fixed-navigation {
@@ -12,6 +17,10 @@ body {
 }
 
 .scrolled {
+<<<<<<< HEAD
   background-color: var(--brand-blue-deep);
+=======
+  background-color: #333;
+>>>>>>> origin/main
   color: white;
 }

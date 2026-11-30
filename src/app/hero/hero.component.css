@@ -6,7 +6,11 @@
   height: 100vh;
   padding: 20px;
   box-sizing: border-box;
+<<<<<<< HEAD
   background: var(--brand-hero);
+=======
+  background: url("/assets/images/hero3.jpg") no-repeat center center/cover;
+>>>>>>> origin/main
   margin-top: 60px;
 }
 
@@ -24,13 +28,21 @@
   font-size: 4.5em;
   font-weight: bold;
   margin-bottom: 10px;
+<<<<<<< HEAD
   color: #ffffff;
+=======
+  color: rgb(80, 76, 76);
+>>>>>>> origin/main
 }
 
 .left p {
   font-size: 1.6rem;
   line-height: 1.5;
+<<<<<<< HEAD
   color: rgba(255, 255, 255, 0.9);
+=======
+  color: #1d1a1a;
+>>>>>>> origin/main
   margin-bottom: 17px;
   word-spacing: 3px;
   padding-bottom: 8px;
@@ -40,6 +52,7 @@
   padding: 10px 20px;
   font-size: 1.2rem;
   color: white;
+<<<<<<< HEAD
   background-color: var(--brand-blue);
   border: 1px solid var(--brand-action);
   border-radius: 999px;
@@ -53,11 +66,26 @@
 .cta-button:hover {
   background-color: var(--brand-action-hover);
   border-color: var(--brand-action-hover);
+=======
+  background-color: #007bff;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  margin-top: 10px;
+  width: fit-content; /* Adjust the width to fit the content */
+  align-self: flex-start; /* Align the button to the start of the flex container */
+}
+
+.cta-button:hover {
+  background-color: #0056b3;
+>>>>>>> origin/main
 }
 
 .inq-button {
   padding: 10px 20px;
   font-size: 1.2rem;
+<<<<<<< HEAD
   color: #ffffff;
   border: 2px solid rgba(255, 255, 255, 0.5);
   border-radius: 999px;
@@ -73,6 +101,21 @@
   border-color: var(--brand-teal);
   background-color: rgba(var(--brand-teal-rgb), 0.16);
 }
+=======
+  color: #007bff;
+  border: 2px solid #007bff;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  margin-top: 10px;
+  width: fit-content; /* Adjust the width to fit the content */
+  align-self: flex-start; /* Align the button to the start of the flex container */
+}
+
+/* .start-button:hover {
+  background-color: #0056b3;
+} */
+>>>>>>> origin/main
 
 .right {
   flex: 1;
@@ -92,7 +135,11 @@
 }
 
 .bold {
+<<<<<<< HEAD
   color: var(--brand-sea);
+=======
+  color: #007bff;
+>>>>>>> origin/main
 }
 
 /* Responsive design for different screen sizes */
@@ -197,7 +244,10 @@
     margin-top: -20px;
   }
 }
+<<<<<<< HEAD
 
 .brand-accent {
   color: var(--brand-teal);
 }
+=======
+>>>>>>> origin/main

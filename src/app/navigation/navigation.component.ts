@@ -1,7 +1,10 @@
 import { Component, HostListener, Renderer2 } from '@angular/core';
 
+<<<<<<< HEAD
 type DropdownName = 'products' | 'industries' | 'cloud';
 
+=======
+>>>>>>> origin/main
 @Component({
   selector: 'app-navigation',
   templateUrl: './navigation.component.html',
@@ -9,6 +12,7 @@ type DropdownName = 'products' | 'industries' | 'cloud';
 })
 export class NavigationComponent {
   isScrolled = false;
+<<<<<<< HEAD
   activeDropdown: DropdownName | null = null;
   private pinnedDropdown: DropdownName | null = null;
   mobileMenuOpen = false;
@@ -47,6 +51,14 @@ export class NavigationComponent {
       path: 'vendor-management',
     },
     {
+=======
+  activeDropdown: 'products' | 'industries' | null = null;
+  mobileMenuOpen = false;
+  mobileAccordion: 'products' | 'industries' | null = null;
+
+  products = [
+    {
+>>>>>>> origin/main
       name: 'OptimaX POS',
       description: 'Smart point-of-sale system for modern retail businesses',
       icon: 'M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z',
@@ -153,13 +165,17 @@ export class NavigationComponent {
     const target = event.target as HTMLElement;
     if (!target.closest('.navbar-dropdown-wrapper')) {
       this.activeDropdown = null;
+<<<<<<< HEAD
       this.pinnedDropdown = null;
+=======
+>>>>>>> origin/main
     }
     if (!target.closest('.mobile-menu-wrapper')) {
       this.mobileMenuOpen = false;
     }
   }
 
+<<<<<<< HEAD
   @HostListener('document:keydown.escape')
   onEscape() {
     this.activeDropdown = null;
@@ -194,13 +210,21 @@ export class NavigationComponent {
     this.pinnedDropdown = null;
     this.mobileMenuOpen = false;
     this.mobileAccordion = null;
+=======
+  toggleDropdown(name: 'products' | 'industries') {
+    this.activeDropdown = this.activeDropdown === name ? null : name;
+>>>>>>> origin/main
   }
 
   toggleMobileMenu() {
     this.mobileMenuOpen = !this.mobileMenuOpen;
   }
 
+<<<<<<< HEAD
   toggleMobileAccordion(name: DropdownName) {
+=======
+  toggleMobileAccordion(name: 'products' | 'industries') {
+>>>>>>> origin/main
     this.mobileAccordion = this.mobileAccordion === name ? null : name;
   }
 }

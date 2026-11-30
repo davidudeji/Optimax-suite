@@ -1,13 +1,20 @@
+<<<<<<< HEAD
 import { DOCUMENT } from '@angular/common';
 import { Component, Inject } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
+=======
+import { Component } from '@angular/core';
+>>>>>>> origin/main
 import { RouterOutlet } from '@angular/router';
 import { HeroComponent } from './pages/home/hero/hero.component';
 import { FeaturesComponent } from './pages/home/features/features.component';
 import { CommonModule } from '@angular/common';
+<<<<<<< HEAD
 import { TawkService } from './tawk.service';
 import { NavigationEnd, Router } from '@angular/router';
 import { filter } from 'rxjs';
+=======
+>>>>>>> origin/main
 
 @Component({
   selector: 'app-root',
@@ -19,6 +26,7 @@ import { filter } from 'rxjs';
 })
 export class AppComponent {
   title = 'landingpageOpti';
+<<<<<<< HEAD
   private wasOnCloudPage = false;
 
   constructor(
@@ -60,4 +68,6 @@ export class AppComponent {
         this.wasOnCloudPage = isCloudPage;
       });
   }
+=======
+>>>>>>> origin/main
 }

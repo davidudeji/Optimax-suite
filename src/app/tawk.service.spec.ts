@@ -1,4 +1,5 @@
 import { TestBed } from '@angular/core/testing';
+<<<<<<< HEAD
 import { Router } from '@angular/router';
 import { RouterTestingModule } from '@angular/router/testing';
 import { TawkService } from './tawk.service';
@@ -44,11 +45,23 @@ describe('TawkService', () => {
     document.querySelector('meta[name="tawk-widget-id"]')?.remove();
     delete window.Tawk_API;
     delete window.Tawk_LoadStart;
+=======
+
+import { TawkService } from './tawk.service';
+
+describe('TawkService', () => {
+  let service: TawkService;
+
+  beforeEach(() => {
+    TestBed.configureTestingModule({});
+    service = TestBed.inject(TawkService);
+>>>>>>> origin/main
   });
 
   it('should be created', () => {
     expect(service).toBeTruthy();
   });
+<<<<<<< HEAD
 
   it('does not append the vendor script when either ID is missing', async () => {
     setMetaContent('tawk-property-id', 'property');
@@ -114,4 +127,6 @@ describe('TawkService', () => {
     expect(addTags).toHaveBeenCalledOnceWith(['human-request']);
     expect(addEvent).toHaveBeenCalledOnceWith('human-agent-requested');
   });
+=======
+>>>>>>> origin/main
 });

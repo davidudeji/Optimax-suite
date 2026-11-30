@@ -16,7 +16,11 @@ body,
 html {
   margin: 0;
   padding: 0;
+<<<<<<< HEAD
   font-family: inherit;
+=======
+  font-family: Arial, sans-serif;
+>>>>>>> origin/main
   background-color: #fff;
 }
 

@@ -18,10 +18,19 @@ body {
   }
    */
 ::selection {
+<<<<<<< HEAD
   background-color: rgba(var(--brand-teal-rgb), 0.22);
   color: var(--brand-text);
 }
 ::-moz-selection {
   background-color: rgba(var(--brand-teal-rgb), 0.22);
   color: var(--brand-text);
+=======
+  background-color: #ffcc00; /* New highlight color */
+  color: #000000; /* New text color */
+}
+::-moz-selection {
+  background-color: #ffcc00; /* Firefox support */
+  color: #000000;
+>>>>>>> origin/main
 }
