@@ -7,6 +7,8 @@ import { Component } from '@angular/core';
   styleUrls: ['./partners.component.css'],
 })
 export class PartnersComponent {
+  readonly partnerCopies = [0, 1];
+
   readonly partners = [
     'Dangote Group',
     'MTN Nigeria',

@@ -19,9 +19,7 @@
 .footer-brand > a:first-child {
   display: inline-flex;
   align-items: center;
-  padding: 4px 8px;
-  border-radius: 8px;
-  background: var(--brand-white);
+  padding: 0;
 }
 
 .footer-brand > a:first-child:focus-visible {
@@ -34,6 +32,7 @@
   width: 168px;
   height: 34px;
   object-fit: contain;
+  filter: brightness(0) invert(1);
 }
 
 .footer-brand p,

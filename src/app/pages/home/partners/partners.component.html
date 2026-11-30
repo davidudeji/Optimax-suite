@@ -8,8 +8,20 @@
       </p>
     </header>
 
-    <ul class="partner-list" aria-label="Trusted partners">
-      <li class="partner-chip" *ngFor="let partner of partners">{{ partner }}</li>
+    <div
+      class="partner-marquee"
+      role="region"
+      aria-label="Trusted partners"
+      tabindex="0"
+    >
+      <div class="partner-track" aria-hidden="true">
+        <ul class="partner-list" *ngFor="let copy of partnerCopies">
+          <li class="partner-chip" *ngFor="let partner of partners">{{ partner }}</li>
+        </ul>
+      </div>
+    </div>
+    <ul class="sr-only" aria-label="Trusted partner names">
+      <li *ngFor="let partner of partners">{{ partner }}</li>
     </ul>
   </div>
 </section>
