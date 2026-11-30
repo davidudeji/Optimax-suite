@@ -6,7 +6,7 @@
   contain: paint;
   overflow-x: clip;
   padding: 92px 24px 88px;
-  background: #fafcfc;
+  background: var(--brand-surface);
 }
 
 .comparison-container {
@@ -33,7 +33,7 @@
 
 .comparison-eyebrow {
   margin: 0 0 12px;
-  color: #2e6276;
+  color: var(--brand-blue);
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.15em;
@@ -73,7 +73,7 @@
 }
 
 .comparison-table-scroll:focus-visible {
-  outline: 3px solid #2e6276;
+  outline: 3px solid var(--brand-blue);
   outline-offset: 3px;
 }
 
@@ -109,7 +109,7 @@
 
 .comparison-table thead .comparison-featured-column {
   color: #fff;
-  background: #2e6276;
+  background: var(--brand-blue);
 }
 
 .comparison-best-choice {
@@ -126,7 +126,7 @@
 }
 
 .comparison-table tbody tr:hover {
-  background: #fafcfc;
+  background: var(--brand-surface-hover);
 }
 
 .comparison-table tbody tr:last-child th,
@@ -141,7 +141,7 @@
 }
 
 .comparison-table tbody .comparison-featured-column {
-  background: rgba(46, 98, 118, 0.055);
+  background: rgba(0, 98, 211, 0.055);
 }
 
 .comparison-status {
@@ -151,7 +151,7 @@
 }
 
 .comparison-status--supported {
-  color: #2eb270;
+  color: var(--brand-blue);
 }
 
 .comparison-status--partial {
@@ -200,7 +200,7 @@
   padding: 0 19px;
   border-radius: 9px;
   color: #fff;
-  background: var(--brand-green);
+  background: var(--brand-blue);
   font-size: 12px;
   font-weight: 750;
   transition: background-color 180ms ease, transform 180ms ease;
@@ -208,11 +208,11 @@
 
 .comparison-cta:hover {
   transform: translateY(-2px);
-  background: var(--brand-green-hover);
+  background: var(--brand-action-hover);
 }
 
 .comparison-cta:focus-visible {
-  outline: 3px solid #2eb270;
+  outline: 3px solid var(--brand-blue);
   outline-offset: 3px;
 }
 

@@ -4,7 +4,7 @@
 
 .partners-section {
   padding: 68px 24px 64px;
-  background: #f3f6f8;
+  background: var(--brand-surface);
 }
 
 .partners-container {
@@ -20,7 +20,7 @@
 
 .partners-eyebrow {
   margin: 0 0 10px;
-  color: #2e6276;
+  color: var(--brand-blue);
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.16em;
@@ -29,7 +29,7 @@
 
 .partners-heading h2 {
   margin: 0;
-  color: #172b36;
+  color: var(--brand-text);
   font-size: clamp(25px, 3vw, 36px);
   font-weight: 700;
   letter-spacing: -0.045em;
@@ -72,7 +72,7 @@
 
 .partner-chip:hover {
   transform: translateY(-2px);
-  border-color: rgba(46, 98, 118, 0.2);
+  border-color: rgba(0, 98, 211, 0.2);
   box-shadow: 0 8px 20px rgba(23, 43, 54, 0.08);
   color: #1f4251;
 }

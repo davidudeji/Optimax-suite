@@ -1,10 +1,10 @@
 :host {
-  --module-ink: #272725;
-  --module-blue: #2e6276;
-  --module-green: #2eb270;
-  --module-muted: #69777d;
-  --module-line: #dfe6e8;
-  --module-tint: #f5f8f7;
+  --module-ink: var(--brand-text);
+  --module-blue: var(--brand-blue);
+  --module-green: var(--brand-blue);
+  --module-muted: var(--brand-muted);
+  --module-line: var(--brand-border);
+  --module-tint: var(--brand-surface);
   display: block;
   color: var(--module-ink);
   background: #fff;
@@ -24,7 +24,7 @@
 .product-hero {
   padding: 112px 0 72px;
   border-bottom: 1px solid var(--module-line);
-  background: linear-gradient(145deg, #fff 0%, #f7faf9 100%);
+  background: var(--brand-hero);
 }
 
 .module-breadcrumb {
@@ -302,7 +302,7 @@
 .module-feature-visual {
   margin: 0;
   overflow: hidden;
-  border: 1px solid #d4dedf;
+  border: 1px solid var(--module-line);
   border-radius: 8px;
   background: #fff;
   box-shadow: 0 16px 40px rgba(39, 39, 37, .08);
@@ -316,7 +316,7 @@
   padding: 28px;
   border: 1px solid var(--module-line);
   background:
-    linear-gradient(135deg, transparent 49.5%, rgba(46, 178, 112, .12) 50%, transparent 50.5%),
+    linear-gradient(135deg, transparent 49.5%, rgba(168, 202, 240, .24) 50%, transparent 50.5%),
     #fff;
 }
 
@@ -372,7 +372,7 @@
 }
 
 .module-ecosystem {
-  background: #edf4f2;
+  background: var(--module-tint);
 }
 
 .ecosystem-diagram {
@@ -455,7 +455,7 @@
 }
 
 .module-cta .module-kicker {
-  color: #47e797;
+  color: var(--brand-accent);
 }
 
 .module-cta-inner {
@@ -479,19 +479,19 @@
 
 .module-cta .module-button-primary {
   flex: 0 0 auto;
-  color: #0b1b33;
-  border-color: #2eb270;
-  background: #2eb270;
+  color: var(--brand-text);
+  border-color: var(--brand-surface);
+  background: var(--brand-surface);
 }
 
 .module-cta .module-button-primary:hover {
-  border-color: #47e797;
-  background: #47e797;
+  border-color: var(--brand-accent);
+  background: var(--brand-accent);
 }
 
 .module-footer {
   padding: 64px 0 24px;
-  background: #f7f8f7;
+  background: var(--brand-surface);
 }
 
 .module-footer-main {

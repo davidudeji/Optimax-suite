@@ -1,18 +1,18 @@
 :host {
   display: block;
-  color: #172b36;
+  color: var(--brand-text);
   font-family: var(--font-family-base);
 }
 
 .cloud-page {
-  --cloud-blue: #0f4350;
-  --cloud-blue-deep: #0b1b33;
-  --cloud-green: #2eb270;
-  --cloud-text: #172b36;
-  --cloud-muted: #64748b;
-  --cloud-line: #e5ebef;
-  --cloud-surface: #f3f6f8;
-  background: #fff;
+  --cloud-blue: var(--brand-blue);
+  --cloud-blue-deep: var(--brand-text);
+  --cloud-green: var(--brand-blue);
+  --cloud-text: var(--brand-text);
+  --cloud-muted: var(--brand-muted);
+  --cloud-line: var(--brand-border);
+  --cloud-surface: var(--brand-surface);
+  background: var(--brand-white);
 }
 
 .cloud-page *,
@@ -24,7 +24,7 @@
 .cloud-page a:focus-visible,
 .cloud-page button:focus-visible,
 .cloud-page summary:focus-visible {
-  outline: 3px solid #2eb270;
+  outline: 3px solid var(--brand-blue);
   outline-offset: 3px;
 }
 
@@ -39,7 +39,7 @@
   overflow: hidden;
   color: #fff;
   background:
-    radial-gradient(ellipse at 83% 38%, rgba(46, 178, 112, .2), transparent 34%),
+    radial-gradient(ellipse at 83% 38%, rgba(0, 98, 211, .2), transparent 34%),
     var(--brand-hero);
 }
 
@@ -160,11 +160,11 @@
 
 .cloud-button-primary {
   color: #fff;
-  background: #2eb270;
+  background: var(--brand-blue);
 }
 
 .cloud-button-primary:hover {
-  background: #23975d;
+  background: var(--brand-action-hover);
 }
 
 .cloud-button-secondary {
@@ -236,13 +236,13 @@
   place-items: center;
   border-radius: 7px;
   color: #fff;
-  background: #2eb270;
+  background: var(--brand-blue);
   font-size: 17px;
   font-weight: 800;
 }
 
 .visual-platform-mark span {
-  color: #b6f3d4;
+  color: var(--brand-accent);
 }
 
 .visual-platform strong,
@@ -823,12 +823,12 @@
 }
 
 .architecture-layer-accent {
-  border-color: rgba(46,178,112,.38);
+  border-color: rgba(0,98,211,.38);
   background: #f7fcf9;
 }
 
 .architecture-layer-accent span {
-  border-color: rgba(46,178,112,.15);
+  border-color: rgba(0,98,211,.15);
   background: #fff;
 }
 

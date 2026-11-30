@@ -251,14 +251,15 @@ button,
   color: var(--brand-text);
 }
 
-.product-page .product-hero {
+.product-page .product-hero,
+.product-hero {
   background: var(--brand-hero) !important;
   color: var(--brand-white);
 }
 
-.product-page .product-hero .btn-primary,
-.product-page .product-hero .button-primary,
-.product-page .product-hero .cta-button,
+.product-hero .btn-primary,
+.product-hero .button-primary,
+.product-hero .cta-button,
 .page-header .btn-primary,
 .page-header .button-primary {
   background-color: var(--brand-surface) !important;
@@ -278,9 +279,9 @@ button,
   color: var(--brand-text) !important;
 }
 
-.product-page .product-hero .btn-primary:hover,
-.product-page .product-hero .button-primary:hover,
-.product-page .product-hero .cta-button:hover,
+.product-hero .btn-primary:hover,
+.product-hero .button-primary:hover,
+.product-hero .cta-button:hover,
 .page-header .btn-primary:hover,
 .page-header .button-primary:hover {
   background-color: var(--brand-accent) !important;
@@ -288,56 +289,56 @@ button,
   color: var(--brand-text) !important;
 }
 
-.product-page .product-hero h1 {
+.product-hero h1 {
   color: var(--brand-white) !important;
   font-size: var(--type-h1);
   line-height: var(--leading-tight);
 }
 
-.product-page .product-hero :focus-visible {
+.product-hero [class~="text-[#272725]" i] {
+  color: var(--brand-white) !important;
+}
+
+.product-hero :focus-visible {
   outline-color: var(--brand-green-hover);
 }
 
-.product-page .product-hero h1 + p,
-.product-page .product-hero h1 + p + p {
+.product-hero h1 + p,
+.product-hero h1 + p + p {
   color: rgba(255, 255, 255, 0.8) !important;
 }
 
-.product-page .product-hero .uppercase {
+.product-hero .uppercase {
   color: rgba(255, 255, 255, 0.74) !important;
 }
 
-.product-page .product-hero hr {
+.product-hero hr {
   border-color: rgba(168, 202, 240, 0.65) !important;
 }
 
-.product-page .product-hero [style*="#e8f4f2"] {
+.product-hero [style*="#e8f4f2"] {
   background-color: rgba(168, 202, 240, 0.18) !important;
 }
 
-.product-page .product-hero [style*="color:#2e6276"],
-.product-page .product-hero [style*="color: #2e6276"] {
+.product-hero [style*="color:#2e6276"],
+.product-hero [style*="color: #2e6276"] {
   color: var(--brand-green-hover) !important;
 }
 
-.product-page .product-hero a[style*="background-color: #2e6276"],
-.product-page .product-hero a[style*="background-color:#2e6276"] {
+.product-hero a[style*="background-color: #2e6276"],
+.product-hero a[style*="background-color:#2e6276"] {
   background-color: var(--brand-surface) !important;
   border-color: var(--brand-surface) !important;
   color: var(--brand-text) !important;
 }
 
-.product-page .product-hero a[style*="border-color"] {
+.product-hero a[style*="border-color"] {
   border-color: rgba(255, 255, 255, 0.65) !important;
   color: #ffffff !important;
 }
 
-.product-page .product-hero a[style*="border-color"]:hover {
+.product-hero a[style*="border-color"]:hover {
   background-color: rgba(255, 255, 255, 0.12) !important;
-}
-
-.product-page [class~="bg-[#fafafa]"] {
-  background-color: var(--brand-surface) !important;
 }
 
 .product-page [class~="bg-[#272725]"] {
@@ -406,9 +407,62 @@ textarea::placeholder {
   color: var(--brand-muted);
 }
 
+:where(app-root > :not(router-outlet):not(app-site-footer) section:nth-of-type(even):not([class*="hero"]):not([class*="banner"]):not([class*="header"]):not([class*="cta"]):not([class*="dark"]):not([class*="challenge"]):not([class*="promo"]):not([class*="footer"]):not([class*="bg-gradient"]):not([class*="bg-[#272725]" i]):not([class*="bg-[#2e6276]" i]):not([class*="bg-[#0b1b33]" i]):not([class*="bg-[#0f4350]" i]):not([class*="text-white"]):not([style*="background"])) {
+  background-color: var(--brand-surface) !important;
+}
+
+:where(app-root > :not(router-outlet):not(app-site-footer) section:nth-of-type(odd):not(:first-of-type):not([class*="hero"]):not([class*="banner"]):not([class*="header"]):not([class*="cta"]):not([class*="dark"]):not([class*="challenge"]):not([class*="promo"]):not([class*="footer"]):not([class*="bg-gradient"]):not([class*="bg-[#272725]" i]):not([class*="bg-[#2e6276]" i]):not([class*="bg-[#0b1b33]" i]):not([class*="bg-[#0f4350]" i]):not([class*="text-white"]):not([style*="background"])) {
+  background-color: var(--brand-white) !important;
+}
+
 [class~="bg-[#2e6276]" i],
 [class~="bg-[#2eb270]" i] {
   background-color: var(--brand-blue) !important;
+}
+
+[class~="bg-[#fafafa]" i],
+[class~="bg-[#f5f8f7]" i] {
+  background-color: var(--brand-surface);
+}
+
+[class~="bg-[#272725]" i],
+[class~="bg-[#0b1b33]" i] {
+  background-color: var(--brand-blue-deep) !important;
+}
+
+[class~="bg-[#0f4350]" i] {
+  background-color: var(--brand-blue) !important;
+}
+
+[class~="text-[#272725]" i],
+[class~="text-[#0b1b33]" i] {
+  color: var(--brand-text) !important;
+}
+
+[class~="text-[#0f4350]" i] {
+  color: var(--brand-blue) !important;
+}
+
+[class~="bg-gradient-to-br"][class~="from-[#1a3d4f]"] {
+  background-image: linear-gradient(to bottom right, #0062D3, #0B1220) !important;
+}
+
+[class~="bg-gradient-to-br"][class~="from-[#0b1b33]"] {
+  background-image: linear-gradient(to bottom right, #0B1220, #0062D3) !important;
+}
+
+[class~="bg-gradient-to-br"][class~="via-[#2e6276]"] {
+  background-image: linear-gradient(to bottom right, #0062D3, #0B1220) !important;
+}
+
+.product-hero [class~="text-[#2e6276]" i] {
+  color: var(--brand-accent) !important;
+}
+
+.product-hero a[class~="bg-[#2e6276]" i],
+.product-hero a[class~="bg-[#2eb270]" i] {
+  background-color: var(--brand-surface) !important;
+  color: var(--brand-text) !important;
 }
 
 button[class~="bg-[#2e6276]" i],
@@ -1068,7 +1122,7 @@ video {
   position: relative;
   isolation: isolate;
   color: #fff;
-  background: var(--brand-hero);
+  background: var(--brand-hero) !important;
 }
 
 .product-hero h1 {
@@ -1088,13 +1142,15 @@ video {
 }
 
 .product-hero a[href="/get-started"] {
-  background-color: var(--brand-action) !important;
-  border-color: var(--brand-action) !important;
+  background-color: var(--brand-surface) !important;
+  border-color: var(--brand-surface) !important;
+  color: var(--brand-text) !important;
 }
 
 .product-hero a[href="/get-started"]:hover {
-  background-color: var(--brand-action-hover) !important;
-  border-color: var(--brand-action-hover) !important;
+  background-color: var(--brand-accent) !important;
+  border-color: var(--brand-accent) !important;
+  color: var(--brand-text) !important;
 }
 
 .product-hero a[href="#"] {

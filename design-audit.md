@@ -64,7 +64,8 @@ Responsive overflow was sampled at 320, 375, 768, 1280, and 1920px on nine repre
 ## Existing design foundation
 
 - The global palette and type tokens now follow the PRIMERO reference in `src/app/pages/PRIMERO.md`: primary blue `#0062D3`, light-blue accent `#A8CAF0`, surface `#F3F6FB`, ink `#0B1220`, slate border `#374151`, and Rethink Sans.
-- Shared controls now use the global typeface, pill-shaped buttons with a 52px minimum height, and consistent light input surfaces.
+- The homepage now uses the supplied city image as a darkened hero backdrop with a transparent, white-on-dark navigation treatment that becomes light when scrolled.
+- Shared controls now use the global typeface, pill-shaped buttons with a 52px minimum height, and consistent light input surfaces. Main-page sections alternate white and pale-blue surfaces while preserving explicitly styled heroes.
 - The shared navigation and global footer currently use light backgrounds with dark text, separating them visually from darker hero sections.
 - Homepage, pricing, cloud, and module-detail pages include reduced-motion or responsive treatments in selected components.
 - The homepage has a distinctive dashboard-led hero and a working interactive ecosystem visualization. Keep these recognizable elements while aligning the surrounding visual language.

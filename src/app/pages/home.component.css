@@ -42,7 +42,7 @@
   color: white;
   background:
     linear-gradient(105deg, rgba(11, 18, 32, .78) 0%, rgba(11, 18, 32, .54) 52%, rgba(11, 18, 32, .58) 100%),
-    url("/assets/images/london-city-hero.png") center 44% / cover no-repeat;
+    url("/assets/images/london-city-hero.webp") center 44% / cover no-repeat;
 }
 
 .hero-section::before {
@@ -802,8 +802,8 @@
   background:
     linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
     linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px),
-    radial-gradient(ellipse at 82% 39%, rgba(0,191,166,.13), transparent 38%),
-    linear-gradient(116deg, #0b1b33, #0b3549);
+    radial-gradient(ellipse at 82% 39%, rgba(0,98,211,.18), transparent 38%),
+    linear-gradient(116deg, var(--brand-blue-deep), var(--brand-blue));
   background-size: 54px 54px, 54px 54px, auto, auto;
 }
 
@@ -868,7 +868,7 @@
   display: inline-flex;
   align-items: center;
   gap: 11px;
-  color: #2E6276;
+  color: var(--brand-blue);
   font-size: 14px;
   font-weight: 800;
 }
@@ -1053,7 +1053,7 @@
 
 .video-end-state a:hover {
   transform: translateY(-1px);
-  box-shadow: 0 10px 22px rgba(0,191,166,.28);
+  box-shadow: 0 10px 22px rgba(0,98,211,.28);
 }
 
 .video-caption {
@@ -1161,7 +1161,7 @@
   flex-wrap: wrap;
   gap: 24px;
   margin-top: 24px;
-  color: #2e6276;
+  color: var(--brand-blue);
   font-size: 12px;
   font-weight: 750;
 }
@@ -1532,7 +1532,7 @@
   width: 540px;
   height: 540px;
   border-radius: 50%;
-  background: rgba(0,191,166,.13);
+  background: rgba(0,98,211,.13);
   filter: blur(80px);
 }
 
