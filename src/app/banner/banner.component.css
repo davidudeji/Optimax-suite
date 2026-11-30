@@ -1,5 +1,5 @@
 body {
-  font-family: "Inter", sans-serif;
+  font-family: inherit;
 }
 
 .banner {
@@ -56,7 +56,7 @@ body {
 .banner h1 {
   font-size: 2.7em;
   margin: 0;
-  font-family: "Open Sans", sans-serif;
+  font-family: inherit;
 }
 
 .bold {

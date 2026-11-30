@@ -1,7 +1,7 @@
 :host {
   display: block;
   color: #172b36;
-  font-family: "Manrope", sans-serif;
+  font-family: var(--font-family-base);
 }
 
 .cloud-page {

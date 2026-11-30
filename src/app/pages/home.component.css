@@ -1,20 +1,20 @@
 :host {
   display: block;
-  color: #172b36;
-  font-family: "Manrope", sans-serif;
+  color: var(--brand-text);
+  font-family: var(--font-family-base);
 }
 
 .home-page {
-  --navy: #0B1B33;
-  --midnight: #0B3549;
-  --teal: #2EB270;
-  --mint: #47e797;
-  --ink: #172b36;
+  --navy: #0B1220;
+  --midnight: #0062D3;
+  --teal: #0062D3;
+  --mint: #A8CAF0;
+  --ink: #0B1220;
   --slate: #64748B;
-  --line: #E5EBEF;
-  --paper: #F3F6F8;
+  --line: #D7E0EC;
+  --paper: #F3F6FB;
   overflow: hidden;
-  background: #fff;
+  background: var(--brand-surface);
 }
 
 .home-page *,
@@ -29,7 +29,7 @@
 
 .home-page a:focus-visible,
 .home-page button:focus-visible {
-  outline: 3px solid var(--brand-green);
+  outline: 3px solid var(--brand-focus);
   outline-offset: 4px;
 }
 
@@ -41,18 +41,16 @@
   isolation: isolate;
   color: white;
   background:
-    radial-gradient(ellipse at 82% 39%, rgba(46,178,112,.14), transparent 38%),
-    var(--brand-hero);
+    linear-gradient(105deg, rgba(11, 18, 32, .78) 0%, rgba(11, 18, 32, .54) 52%, rgba(11, 18, 32, .58) 100%),
+    url("/assets/images/london-city-hero.png") center 44% / cover no-repeat;
 }
 
 .hero-section::before {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background-image: linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
-  background-size: 72px 72px;
+  background: linear-gradient(180deg, rgba(11, 18, 32, .24), transparent 42%);
   content: "";
-  mask-image: linear-gradient(to bottom, black, transparent 84%);
 }
 
 .hero-content,
@@ -112,13 +110,13 @@
 }
 
 .button-primary {
-  color: #ffffff;
-  background: var(--teal, #2EB270);
+  color: var(--brand-text);
+  background: var(--brand-surface);
 }
 
 .button-primary:hover {
-  background: var(--mint, #47e797);
-  color: #0d2d35;
+  background: var(--brand-accent);
+  color: var(--brand-text);
 }
 
 .button-outline {

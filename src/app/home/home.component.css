@@ -1,8 +1,6 @@
-/* NOTE (Design Audit P2): Local --navy/--teal vars below are DEPRECATED.
-   Use :root tokens from styles.css (--brand-blue, --brand-green, etc.) in new code.
-   TODO: Migrate all var(--navy) → var(--brand-blue), var(--teal) → var(--brand-green), etc. */
+/* Use the shared typeface and brand tokens defined in src/styles.css. */
 body {
-  font-family: "Manrope", sans-serif;
+  font-family: var(--font-family-base);
 }
 
 .fixed-navigation {
@@ -14,6 +12,6 @@ body {
 }
 
 .scrolled {
-  background-color: #333;
+  background-color: var(--brand-blue-deep);
   color: white;
 }

@@ -8,33 +8,33 @@
 @tailwind utilities;
 
 :root {
-  --color-primary-navy: #0B1B33;
-  --color-page: #FFFFFF;
-  --color-interactive: #0F4350;
-  --color-brand-accent: #2EB270;
-  --color-slate-900: #172B36;
-  --color-slate-700: #263D49;
-  --color-slate-500: #52636C;
-  --color-slate-200: #E5EBEF;
-  --color-slate-50: #F3F6F8;
+  --color-primary-navy: #0B1220;
+  --color-page: #F3F6FB;
+  --color-interactive: #0062D3;
+  --color-brand-accent: #A8CAF0;
+  --color-slate-900: #0B1220;
+  --color-slate-700: #374151;
+  --color-slate-500: #64748B;
+  --color-slate-200: #D7E0EC;
+  --color-slate-50: #F3F6FB;
   --brand-blue: var(--color-interactive);
   --brand-blue-deep: var(--color-primary-navy);
   --brand-green: var(--color-brand-accent);
-  --brand-green-hover: #47e797;
-  --brand-hero: linear-gradient(112deg, #0B1B33 0%, #0B3549 56%, #0F4350 100%);
+  --brand-green-hover: #F3F6FB;
+  --brand-hero: #0062D3;
   --brand-surface: var(--color-slate-50);
-  --brand-surface-nav: #F8FAFB;
-  --brand-surface-hover: #E8EFF2;
-  --brand-white: var(--color-page);
+  --brand-surface-nav: #F3F6FB;
+  --brand-surface-hover: #E7F0FC;
+  --brand-white: #FFFFFF;
   --brand-text: var(--color-slate-900);
   --brand-text-strong: var(--color-slate-700);
   --brand-muted: var(--color-slate-500);
   --brand-border: var(--color-slate-200);
-  --brand-border-strong: #DCE6EB;
+  --brand-border-strong: #374151;
   --brand-action: var(--color-interactive);
-  --brand-action-hover: #0B3549;
+  --brand-action-hover: #004FAE;
   --brand-focus: var(--brand-blue);
-  --font-family-base: "Manrope", "Segoe UI", sans-serif;
+  --font-family-base: "Rethink Sans", "Segoe UI", sans-serif;
   --type-display: clamp(2.75rem, 6vw, 4.5rem);
   --type-h1: clamp(2.125rem, 4.2vw + 1rem, 3.25rem);
   --type-h2: clamp(1.75rem, 2.8vw + 0.75rem, 2.5rem);
@@ -54,9 +54,9 @@
   --page-gutter: clamp(1rem, 4vw, 2rem);
   --section-space: clamp(3.5rem, 7vw, 6rem);
   --header-height: 72px;
-  --radius-control: 0.5rem;
-  --radius-card: 1rem;
-  --radius-panel: 1.5rem;
+  --radius-control: 9999px;
+  --radius-card: 0.75rem;
+  --radius-panel: 1rem;
   /* Shared spacing scale: 4, 8, 12, 16, 24, 32, 48, 64, 80, 96px. */
   --space-1: 0.25rem;
   --space-2: 0.5rem;
@@ -75,7 +75,7 @@ html {
 }
 
 body {
-  background: var(--brand-white);
+  background: var(--brand-surface);
   color: var(--brand-text);
   font-family: var(--font-family-base);
   font-size: var(--type-body);
@@ -137,24 +137,24 @@ button,
 .btn,
 .button {
   display: inline-flex;
-  min-height: 48px;
+  min-height: 52px;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  padding: 0.625rem 1.375rem;
+  padding: 0.75rem 1.5rem;
   border-radius: var(--radius-control);
   font-family: var(--font-family-base);
   font-size: var(--type-button);
   font-weight: 600;
   line-height: 1.4;
   cursor: pointer;
-  border: 2px solid transparent;
+  border: 1px solid transparent;
   text-decoration: none;
   transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
   white-space: nowrap;
 }
 
-/* Primary — teal CTA */
+/* Primary CTA */
 .btn-primary,
 .button-primary,
 .cta-button {
@@ -228,7 +228,7 @@ button,
 }
 .btn-ghost:hover,
 .button-ghost:hover {
-  background-color: rgba(46, 98, 118, 0.08);
+  background-color: rgba(0, 98, 211, 0.08);
 }
 /* ===== END UNIFIED BUTTON SYSTEM ===== */
 
@@ -256,6 +256,38 @@ button,
   color: var(--brand-white);
 }
 
+.product-page .product-hero .btn-primary,
+.product-page .product-hero .button-primary,
+.product-page .product-hero .cta-button,
+.page-header .btn-primary,
+.page-header .button-primary {
+  background-color: var(--brand-surface) !important;
+  border-color: var(--brand-surface) !important;
+  color: var(--brand-text) !important;
+}
+
+.hero-section .button-primary {
+  background-color: var(--brand-surface) !important;
+  border-color: var(--brand-surface) !important;
+  color: var(--brand-text) !important;
+}
+
+.hero-section .button-primary:hover {
+  background-color: var(--brand-accent) !important;
+  border-color: var(--brand-accent) !important;
+  color: var(--brand-text) !important;
+}
+
+.product-page .product-hero .btn-primary:hover,
+.product-page .product-hero .button-primary:hover,
+.product-page .product-hero .cta-button:hover,
+.page-header .btn-primary:hover,
+.page-header .button-primary:hover {
+  background-color: var(--brand-accent) !important;
+  border-color: var(--brand-accent) !important;
+  color: var(--brand-text) !important;
+}
+
 .product-page .product-hero h1 {
   color: var(--brand-white) !important;
   font-size: var(--type-h1);
@@ -276,11 +308,11 @@ button,
 }
 
 .product-page .product-hero hr {
-  border-color: rgba(71, 231, 151, 0.5) !important;
+  border-color: rgba(168, 202, 240, 0.65) !important;
 }
 
 .product-page .product-hero [style*="#e8f4f2"] {
-  background-color: rgba(46, 178, 112, 0.16) !important;
+  background-color: rgba(168, 202, 240, 0.18) !important;
 }
 
 .product-page .product-hero [style*="color:#2e6276"],
@@ -290,9 +322,9 @@ button,
 
 .product-page .product-hero a[style*="background-color: #2e6276"],
 .product-page .product-hero a[style*="background-color:#2e6276"] {
-  background-color: var(--brand-action) !important;
-  border-color: var(--brand-action) !important;
-  color: #ffffff !important;
+  background-color: var(--brand-surface) !important;
+  border-color: var(--brand-surface) !important;
+  color: var(--brand-text) !important;
 }
 
 .product-page .product-hero a[style*="border-color"] {
@@ -327,7 +359,7 @@ button,
 
 .product-page [class~="bg-[#2e6276]/10"],
 .product-page [style*="#e8f4f2"] {
-  background-color: rgba(15, 67, 80, 0.1) !important;
+  background-color: rgba(0, 98, 211, 0.1) !important;
 }
 
 .product-page [class~="bg-[#d4a574]"],
@@ -344,8 +376,74 @@ button,
 }
 
 ::selection {
-  background: rgba(46, 178, 112, 0.22);
+  background: rgba(0, 98, 211, 0.18);
   color: var(--brand-text);
+}
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+select,
+textarea {
+  border: 1px solid var(--brand-border);
+  border-color: var(--brand-border);
+  color: var(--brand-text);
+  background-color: var(--brand-white);
+}
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+select {
+  min-height: 48px;
+  border-radius: var(--radius-control);
+  padding-inline: 1rem;
+}
+
+textarea {
+  border-radius: var(--radius-card);
+  padding: 0.875rem 1rem;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--brand-muted);
+}
+
+[class~="bg-[#2e6276]" i],
+[class~="bg-[#2eb270]" i] {
+  background-color: var(--brand-blue) !important;
+}
+
+button[class~="bg-[#2e6276]" i],
+a[class~="bg-[#2e6276]" i],
+button[class~="bg-[#2eb270]" i],
+a[class~="bg-[#2eb270]" i] {
+  min-height: 52px;
+  border-radius: var(--radius-control) !important;
+}
+
+[class~="hover:bg-[#2e6276]" i]:hover,
+[class~="hover:bg-[#245060]" i]:hover,
+[class~="hover:bg-[#27a064]" i]:hover,
+[class~="hover:bg-[#47e797]" i]:hover {
+  background-color: #004FAE !important;
+}
+
+[class~="text-[#2e6276]" i] {
+  color: var(--brand-blue) !important;
+}
+
+[class~="border-[#2e6276]" i] {
+  border-color: var(--brand-blue) !important;
+}
+
+[class~="bg-[#2e6276]/10" i] {
+  background-color: rgba(0, 98, 211, 0.1) !important;
+}
+
+[class~="bg-[#2eb270]/20" i] {
+  background-color: rgba(168, 202, 240, 0.2) !important;
+}
+
+[class~="bg-[#d4a574]" i] {
+  background-color: var(--brand-accent) !important;
 }
 
 *, ::before, ::after {

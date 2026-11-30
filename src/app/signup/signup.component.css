@@ -1,5 +1,5 @@
 :root {
-  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  font-family: var(--font-family-base);
   line-height: 1.5;
   font-weight: 400;
 
@@ -29,7 +29,7 @@ body {
   align-items: center;
   min-width: 320px;
   min-height: 100vh;
-  font-family: "Open Sans", sans-serif, "Roboto";
+  font-family: inherit;
   background-color: #d4c5b9;
 }
 

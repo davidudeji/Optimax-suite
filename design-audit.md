@@ -63,7 +63,8 @@ Responsive overflow was sampled at 320, 375, 768, 1280, and 1920px on nine repre
 
 ## Existing design foundation
 
-- Global styles already define brand colors, a spacing scale, Manrope as the body font, and shared button classes.
+- The global palette and type tokens now follow the PRIMERO reference in `src/app/pages/PRIMERO.md`: primary blue `#0062D3`, light-blue accent `#A8CAF0`, surface `#F3F6FB`, ink `#0B1220`, slate border `#374151`, and Rethink Sans.
+- Shared controls now use the global typeface, pill-shaped buttons with a 52px minimum height, and consistent light input surfaces.
 - The shared navigation and global footer currently use light backgrounds with dark text, separating them visually from darker hero sections.
 - Homepage, pricing, cloud, and module-detail pages include reduced-motion or responsive treatments in selected components.
 - The homepage has a distinctive dashboard-led hero and a working interactive ecosystem visualization. Keep these recognizable elements while aligning the surrounding visual language.
@@ -73,15 +74,15 @@ Responsive overflow was sampled at 320, 375, 768, 1280, and 1920px on nine repre
 
 ### P1 — Accessibility and responsive defects
 
-1. **Low-contrast primary and hover buttons.** The global primary button applies white text over `#2EB270`; its hover state changes to lighter `#47E797` while retaining white text. These combinations do not provide sufficient contrast for normal-size button labels. Use a darker accessible action color or a dark foreground where appropriate, and verify all interactive states.
+1. **Primary and hover button contrast.** Primary actions now use white text on `#0062D3` and the darker `#004FAE` hover state. Verify the rendered states in a browser and remeasure contrast after the visual update.
 2. **Pricing horizontal overflow.** The comparison group reaches 723px wide on both 320px and 375px viewports. Its comparison table is not contained within the visible page width, despite the intended horizontally navigable comparison pattern.
 3. **Industry horizontal overflow.** `/industries/retail` has an 8px horizontal overflow at 320px. The rest of the sampled route/viewport combinations did not show document overflow.
 4. **Mobile chat overlay.** The chat welcome panel covers part of the homepage dashboard preview at 375px. Confirm a responsive placement or dismissal treatment that does not obscure primary content.
 
 ### P2 — System consistency and interaction quality
 
-1. **Typography drift.** Manrope is loaded globally, but route/component CSS declares Arial, Inter, and Open Sans. One CRM feature rule declares `font-family: 500`, which is invalid CSS and likely intended to be a font weight.
-2. **Style-value drift.** The scan found 634 declarations matching font, background, border-radius, or gradient patterns across 73 CSS files. The selected hard-coded color values also recur in 57 CSS files and multiple templates. Global tokens exist, but page-local and inline values bypass them.
+1. **Typography drift.** Rethink Sans is now the shared typeface and component-level Arial, Inter, and Open Sans declarations have been removed or changed to inherit. Continue checking rendered routes for remaining drift.
+2. **Style-value drift.** The scan found 634 declarations matching font, background, border-radius, or gradient patterns across 73 CSS files. The shared palette tokens have been updated, but legacy hard-coded colors still recur in templates and page-local styles.
 3. **Placeholder navigation.** Twenty-six `href="#"` anchors occur in eight templates: the six standalone module pages, homepage CTA content, and industry cross-links. Several industry destinations and product CTAs can use existing routes; app-store destinations must be confirmed rather than guessed.
 4. **Community data presentation.** The sampled community landing displayed `Invalid Date` for a recent discussion. Correct or safely format the underlying date before presenting the card as finished content.
 5. **No dedicated not-found page.** Unknown routes silently redirect to the homepage, which can make broken or mistyped URLs difficult to recognize.
