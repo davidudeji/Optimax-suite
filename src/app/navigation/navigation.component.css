@@ -40,7 +40,8 @@
   width: 168px;
   height: 34px;
   object-fit: contain;
-  filter: brightness(0) invert(1);
+  filter: drop-shadow(0 1px 0 #fff) drop-shadow(0 -1px 0 #fff)
+    drop-shadow(1px 0 0 #fff) drop-shadow(-1px 0 0 #fff);
 }
 
 :host-context(.home-page) .site-navigation:not(.nav-scrolled) .navbar-dropdown-wrapper > li > button,
