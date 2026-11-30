@@ -60,7 +60,7 @@ body {
 }
 
 .bold {
-  color: #2eb772;
+  color: var(--brand-sea);
   font-style: italic;
 }
 
@@ -81,7 +81,7 @@ hr {
   padding: 10px 20px;
   font-size: 1em;
   color: #fff;
-  background-color: #28a745;
+  background-color: var(--brand-blue);
   border: none;
   border-radius: 5px;
   cursor: pointer;

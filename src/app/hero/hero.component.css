@@ -40,7 +40,7 @@
   padding: 10px 20px;
   font-size: 1.2rem;
   color: white;
-  background-color: #2EB270;
+  background-color: var(--brand-blue);
   border: none;
   border-radius: 999px;
   cursor: pointer;
@@ -51,7 +51,7 @@
 }
 
 .cta-button:hover {
-  background-color: #47e797;
+  background-color: var(--brand-sea);
 }
 
 .inq-button {
@@ -90,7 +90,7 @@
 }
 
 .bold {
-  color: #2EB270;
+  color: var(--brand-sea);
 }
 
 /* Responsive design for different screen sizes */
@@ -197,5 +197,5 @@
 }
 
 .brand-accent {
-  color: var(--brand-green, #2EB270);
+  color: var(--brand-teal);
 }

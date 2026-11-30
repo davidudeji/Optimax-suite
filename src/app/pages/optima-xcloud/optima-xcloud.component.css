@@ -7,7 +7,7 @@
 .cloud-page {
   --cloud-blue: var(--brand-blue);
   --cloud-blue-deep: var(--brand-text);
-  --cloud-green: var(--brand-blue);
+  --cloud-green: var(--brand-sea);
   --cloud-text: var(--brand-text);
   --cloud-muted: var(--brand-muted);
   --cloud-line: var(--brand-border);
@@ -39,7 +39,7 @@
   overflow: hidden;
   color: #fff;
   background:
-    radial-gradient(ellipse at 83% 38%, rgba(0, 98, 211, .2), transparent 34%),
+    radial-gradient(ellipse at 83% 38%, rgba(var(--brand-teal-rgb), .2), transparent 34%),
     var(--brand-hero);
 }
 
@@ -823,12 +823,12 @@
 }
 
 .architecture-layer-accent {
-  border-color: rgba(0,98,211,.38);
+  border-color: rgba(var(--brand-teal-rgb),.38);
   background: #f7fcf9;
 }
 
 .architecture-layer-accent span {
-  border-color: rgba(0,98,211,.15);
+  border-color: rgba(var(--brand-teal-rgb),.15);
   background: #fff;
 }
 

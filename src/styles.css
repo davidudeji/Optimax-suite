@@ -8,32 +8,39 @@
 @tailwind utilities;
 
 :root {
-  --color-primary-navy: #0B1220;
+  --color-primary-navy: #121358;
   --color-page: #F3F6FB;
-  --color-interactive: #0062D3;
-  --color-brand-accent: #A8CAF0;
-  --color-slate-900: #0B1220;
-  --color-slate-700: #374151;
+  --color-interactive: #232F72;
+  --color-sea: #2F578A;
+  --color-brand-accent: #36ADA3;
+  --color-slate-900: #121358;
+  --color-slate-700: #232F72;
   --color-slate-500: #64748B;
   --color-slate-200: #D7E0EC;
   --color-slate-50: #F3F6FB;
+  --brand-navy-rgb: 18, 19, 88;
+  --brand-blue-rgb: 35, 47, 114;
+  --brand-sea-rgb: 47, 87, 138;
+  --brand-teal-rgb: 54, 173, 163;
   --brand-blue: var(--color-interactive);
   --brand-blue-deep: var(--color-primary-navy);
+  --brand-sea: var(--color-sea);
+  --brand-teal: var(--color-brand-accent);
   --brand-green: var(--color-brand-accent);
-  --brand-green-hover: #F3F6FB;
-  --brand-hero: #0062D3;
+  --brand-green-hover: var(--brand-sea);
+  --brand-hero: var(--brand-blue);
   --brand-surface: var(--color-slate-50);
-  --brand-surface-nav: #F3F6FB;
-  --brand-surface-hover: #E7F0FC;
+  --brand-surface-nav: var(--brand-blue-deep);
+  --brand-surface-hover: #E5F4F3;
   --brand-white: #FFFFFF;
   --brand-text: var(--color-slate-900);
   --brand-text-strong: var(--color-slate-700);
   --brand-muted: var(--color-slate-500);
   --brand-border: var(--color-slate-200);
-  --brand-border-strong: #374151;
+  --brand-border-strong: var(--brand-sea);
   --brand-action: var(--color-interactive);
-  --brand-action-hover: #004FAE;
-  --brand-focus: var(--brand-blue);
+  --brand-action-hover: var(--brand-sea);
+  --brand-focus: var(--brand-sea);
   --font-family-base: "Rethink Sans", "Segoe UI", sans-serif;
   --type-display: clamp(2.75rem, 6vw, 4.5rem);
   --type-h1: clamp(2.125rem, 4.2vw + 1rem, 3.25rem);
@@ -228,7 +235,7 @@ button,
 }
 .btn-ghost:hover,
 .button-ghost:hover {
-  background-color: rgba(0, 98, 211, 0.08);
+  background-color: rgba(var(--brand-blue-rgb), 0.08);
 }
 /* ===== END UNIFIED BUTTON SYSTEM ===== */
 
@@ -300,7 +307,7 @@ button,
 }
 
 .product-hero :focus-visible {
-  outline-color: var(--brand-green-hover);
+  outline-color: var(--brand-teal);
 }
 
 .product-hero h1 + p,
@@ -313,16 +320,16 @@ button,
 }
 
 .product-hero hr {
-  border-color: rgba(168, 202, 240, 0.65) !important;
+  border-color: rgba(var(--brand-teal-rgb), 0.65) !important;
 }
 
 .product-hero [style*="#e8f4f2"] {
-  background-color: rgba(168, 202, 240, 0.18) !important;
+  background-color: rgba(var(--brand-teal-rgb), 0.18) !important;
 }
 
 .product-hero [style*="color:#2e6276"],
 .product-hero [style*="color: #2e6276"] {
-  color: var(--brand-green-hover) !important;
+  color: var(--brand-teal) !important;
 }
 
 .product-hero a[style*="background-color: #2e6276"],
@@ -360,7 +367,7 @@ button,
 
 .product-page [class~="bg-[#2e6276]/10"],
 .product-page [style*="#e8f4f2"] {
-  background-color: rgba(0, 98, 211, 0.1) !important;
+  background-color: rgba(var(--brand-blue-rgb), 0.1) !important;
 }
 
 .product-page [class~="bg-[#d4a574]"],
@@ -377,7 +384,7 @@ button,
 }
 
 ::selection {
-  background: rgba(0, 98, 211, 0.18);
+  background: rgba(var(--brand-blue-rgb), 0.18);
   color: var(--brand-text);
 }
 
@@ -415,44 +422,67 @@ textarea::placeholder {
   background-color: var(--brand-white) !important;
 }
 
-[class~="bg-[#2e6276]" i],
-[class~="bg-[#2eb270]" i] {
+[class~="bg-[#2e6276]" i] {
   background-color: var(--brand-blue) !important;
 }
 
+[class~="bg-[#2eb270]" i],
+[class~="bg-[#688a65]" i],
+[class~="bg-[#28a745]" i] {
+  background-color: var(--brand-teal) !important;
+  color: var(--brand-blue-deep) !important;
+}
+
 [class~="bg-[#fafafa]" i],
-[class~="bg-[#f5f8f7]" i] {
+[class~="bg-[#f5f8f7]" i],
+[class~="bg-[#f9fbfa]" i],
+[class~="bg-[#f5faf8]" i],
+[class~="bg-[#e8f4f2]" i] {
   background-color: var(--brand-surface);
 }
 
 [class~="bg-[#272725]" i],
-[class~="bg-[#0b1b33]" i] {
+[class~="bg-[#0b1b33]" i],
+[class~="bg-[#2c341b]" i] {
   background-color: var(--brand-blue-deep) !important;
 }
 
 [class~="bg-[#0f4350]" i] {
+  background-color: var(--brand-sea) !important;
+}
+
+[class~="bg-[#02356b]" i],
+[class~="bg-[#224957]" i],
+[class~="bg-[#1f4251]" i] {
   background-color: var(--brand-blue) !important;
 }
 
 [class~="text-[#272725]" i],
-[class~="text-[#0b1b33]" i] {
+[class~="text-[#0b1b33]" i],
+[class~="text-[#2c341b]" i],
+[class~="text-[#17283b]" i],
+[class~="text-[#172b36]" i],
+[class~="text-[#1d1a1a]" i] {
   color: var(--brand-text) !important;
 }
 
-[class~="text-[#0f4350]" i] {
-  color: var(--brand-blue) !important;
+[class~="text-[#0f4350]" i],
+[class~="text-[#02356b]" i],
+[class~="text-[#224957]" i],
+[class~="text-[#1f4251]" i] {
+  color: var(--brand-sea) !important;
 }
 
 [class~="bg-gradient-to-br"][class~="from-[#1a3d4f]"] {
-  background-image: linear-gradient(to bottom right, #0062D3, #0B1220) !important;
+  background-image: linear-gradient(to bottom right, var(--brand-blue-deep), var(--brand-blue), var(--brand-sea)) !important;
 }
 
 [class~="bg-gradient-to-br"][class~="from-[#0b1b33]"] {
-  background-image: linear-gradient(to bottom right, #0B1220, #0062D3) !important;
+  background-image: linear-gradient(to bottom right, var(--brand-blue-deep), var(--brand-blue)) !important;
 }
 
 [class~="bg-gradient-to-br"][class~="via-[#2e6276]"] {
-  background-image: linear-gradient(to bottom right, #0062D3, #0B1220) !important;
+  background-image: linear-gradient(to bottom right, var(--brand-blue), var(--brand-blue-deep)) !important;
 }
 
 .product-hero [class~="text-[#2e6276]" i] {
@@ -476,28 +506,102 @@ a[class~="bg-[#2eb270]" i] {
 [class~="hover:bg-[#2e6276]" i]:hover,
 [class~="hover:bg-[#245060]" i]:hover,
 [class~="hover:bg-[#27a064]" i]:hover,
-[class~="hover:bg-[#47e797]" i]:hover {
-  background-color: #004FAE !important;
+[class~="hover:bg-[#27a065]" i]:hover,
+[class~="hover:bg-[#47e797]" i]:hover,
+[class~="hover:bg-[#218838]" i]:hover {
+  background-color: var(--brand-action-hover) !important;
 }
 
 [class~="text-[#2e6276]" i] {
   color: var(--brand-blue) !important;
 }
 
+[class~="text-[#0f4350]" i],
+[class~="text-[#688a65]" i],
+[class~="text-[#2eb270]" i] {
+  color: var(--brand-sea) !important;
+}
+
+[class~="text-[#47e797]" i] {
+  color: var(--brand-teal) !important;
+}
+
 [class~="border-[#2e6276]" i] {
   border-color: var(--brand-blue) !important;
 }
 
-[class~="bg-[#2e6276]/10" i] {
-  background-color: rgba(0, 98, 211, 0.1) !important;
+[class~="border-[#0f4350]" i] {
+  border-color: var(--brand-sea) !important;
 }
 
-[class~="bg-[#2eb270]/20" i] {
-  background-color: rgba(168, 202, 240, 0.2) !important;
+[class~="border-[#2eb270]" i],
+[class~="border-[#47e797]" i],
+[class~="border-[#688a65]" i] {
+  border-color: var(--brand-teal) !important;
+}
+
+[class*="hover:text-[#0f4350]" i]:hover {
+  color: var(--brand-sea) !important;
+}
+
+[class*="hover:bg-[#1f4251]" i]:hover {
+  background-color: var(--brand-action-hover) !important;
+}
+
+[class*="hover:border-[#47e797]" i]:hover {
+  border-color: var(--brand-teal) !important;
+}
+
+[class*="focus:border-[#0f4350]" i]:focus {
+  border-color: var(--brand-sea) !important;
+}
+
+[class*="focus:ring-[#0f4350]" i]:focus {
+  --tw-ring-color: rgba(var(--brand-sea-rgb), 0.1) !important;
+}
+
+[class*="focus-visible:outline-[#2eb270]" i]:focus-visible {
+  outline-color: var(--brand-teal) !important;
+}
+
+[class*="shadow-[0_10px_25px_rgba(46,178,112" i] {
+  box-shadow: 0 10px 25px rgba(var(--brand-teal-rgb), 0.22) !important;
+}
+[class~="bg-[#2e6276]/10" i] {
+  background-color: rgba(var(--brand-blue-rgb), 0.1) !important;
+}
+
+[class*="bg-[#2eb270]/" i] {
+  background-color: rgba(var(--brand-teal-rgb), 0.18) !important;
+}
+
+[class*="bg-[#2e6276]/" i] {
+  background-color: rgba(var(--brand-blue-rgb), 0.1) !important;
+}
+
+[class*="bg-[#0f4350]/" i] {
+  background-color: rgba(var(--brand-sea-rgb), 0.1) !important;
+}
+
+[class*="bg-[#e8f4f2]/" i] {
+  background-color: rgba(var(--brand-teal-rgb), 0.1) !important;
+}
+
+[class*="border-[#2eb270]/" i],
+[class*="border-[#47e797]/" i] {
+  border-color: rgba(var(--brand-teal-rgb), 0.4) !important;
+}
+
+[class*="border-[#2e6276]/" i] {
+  border-color: rgba(var(--brand-blue-rgb), 0.4) !important;
 }
 
 [class~="bg-[#d4a574]" i] {
-  background-color: var(--brand-accent) !important;
+  background-color: var(--brand-teal) !important;
+}
+
+[class~="text-[#d4a574]" i] {
+  color: var(--brand-sea) !important;
 }
 
 *, ::before, ::after {

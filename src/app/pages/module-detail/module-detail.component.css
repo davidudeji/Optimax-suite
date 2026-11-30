@@ -1,7 +1,8 @@
 :host {
   --module-ink: var(--brand-text);
   --module-blue: var(--brand-blue);
-  --module-green: var(--brand-blue);
+  --module-green: var(--brand-sea);
+  --module-accent: var(--brand-teal);
   --module-muted: var(--brand-muted);
   --module-line: var(--brand-border);
   --module-tint: var(--brand-surface);
@@ -222,7 +223,7 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--module-green);
+  background: var(--module-accent);
 }
 
 .module-features {
@@ -316,7 +317,7 @@
   padding: 28px;
   border: 1px solid var(--module-line);
   background:
-    linear-gradient(135deg, transparent 49.5%, rgba(168, 202, 240, .24) 50%, transparent 50.5%),
+    linear-gradient(135deg, transparent 49.5%, rgba(var(--brand-teal-rgb), .24) 50%, transparent 50.5%),
     #fff;
 }
 
@@ -409,7 +410,7 @@
 
 .ecosystem-line {
   height: 1px;
-  background: var(--module-green);
+  background: var(--module-accent);
 }
 
 .ecosystem-items {

@@ -1,6 +1,6 @@
 /* Footer Container */
 .site-footer {
-  background-color: #2e6276;
+  background-color: var(--brand-blue-deep);
   color: #e6e2e2;
   padding: 6rem 0;
   font-family: inherit;

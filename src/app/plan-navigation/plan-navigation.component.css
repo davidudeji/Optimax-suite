@@ -15,5 +15,5 @@
 }
 
 .dot.active {
-    background-color: #28a745;
+    background-color: var(--brand-teal);
 }

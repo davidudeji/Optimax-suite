@@ -72,7 +72,7 @@
 
 .partner-chip:hover {
   transform: translateY(-2px);
-  border-color: rgba(0, 98, 211, 0.2);
+  border-color: rgba(var(--brand-blue-rgb), 0.2);
   box-shadow: 0 8px 20px rgba(23, 43, 54, 0.08);
   color: #1f4251;
 }

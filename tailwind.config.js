@@ -4,11 +4,11 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-                        customBlue: '#0062D3',
-                        customGreen: '#A8CAF0',
-                        customBlueHover: '#004FAE',
-                        customGreenHover: '#F3F6FB',
-                     },
+        customBlue: '#232F72',
+        customGreen: '#36ADA3',
+        customBlueHover: '#2F578A',
+        customGreenHover: '#2F578A',
+      },
       screens: {
         mid: '1358px'
       },

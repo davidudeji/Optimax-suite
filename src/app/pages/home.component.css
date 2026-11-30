@@ -5,11 +5,11 @@
 }
 
 .home-page {
-  --navy: #0B1220;
-  --midnight: #0062D3;
-  --teal: #0062D3;
-  --mint: #A8CAF0;
-  --ink: #0B1220;
+  --navy: var(--brand-blue-deep);
+  --midnight: var(--brand-blue);
+  --teal: var(--brand-teal);
+  --mint: var(--brand-teal);
+  --ink: var(--brand-text);
   --slate: #64748B;
   --line: #D7E0EC;
   --paper: #F3F6FB;
@@ -41,7 +41,7 @@
   isolation: isolate;
   color: white;
   background:
-    linear-gradient(105deg, rgba(11, 18, 32, .78) 0%, rgba(11, 18, 32, .54) 52%, rgba(11, 18, 32, .58) 100%),
+    linear-gradient(105deg, rgba(var(--brand-navy-rgb), .78) 0%, rgba(var(--brand-navy-rgb), .54) 52%, rgba(var(--brand-navy-rgb), .58) 100%),
     url("/assets/images/london-city-hero.webp") center 44% / cover no-repeat;
 }
 
@@ -49,7 +49,7 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(180deg, rgba(11, 18, 32, .24), transparent 42%);
+  background: linear-gradient(180deg, rgba(var(--brand-navy-rgb), .24), transparent 42%);
   content: "";
 }
 
@@ -322,7 +322,7 @@
   place-items: center;
   border-radius: 10px;
   color: var(--navy);
-  background: #e8f3f1;
+  background: var(--brand-surface-hover);
   font-size: 14px;
 }
 
@@ -379,7 +379,7 @@
 }
 
 .feature-link:hover {
-  color: var(--teal);
+  color: var(--brand-sea);
   text-decoration: underline;
 }
 
@@ -802,7 +802,7 @@
   background:
     linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
     linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px),
-    radial-gradient(ellipse at 82% 39%, rgba(0,98,211,.18), transparent 38%),
+    radial-gradient(ellipse at 82% 39%, rgba(var(--brand-blue-rgb), .18), transparent 38%),
     linear-gradient(116deg, var(--brand-blue-deep), var(--brand-blue));
   background-size: 54px 54px, 54px 54px, auto, auto;
 }
@@ -1053,7 +1053,7 @@
 
 .video-end-state a:hover {
   transform: translateY(-1px);
-  box-shadow: 0 10px 22px rgba(0,98,211,.28);
+  box-shadow: 0 10px 22px rgba(var(--brand-blue-rgb), .28);
 }
 
 .video-caption {
@@ -1532,7 +1532,7 @@
   width: 540px;
   height: 540px;
   border-radius: 50%;
-  background: rgba(0,98,211,.13);
+  background: rgba(var(--brand-teal-rgb), .13);
   filter: blur(80px);
 }
 

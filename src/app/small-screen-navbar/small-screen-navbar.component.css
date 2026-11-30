@@ -76,7 +76,7 @@
 }
 
 .nav-item a:hover {
-  color: #28a745; /* Green color on hover */
+  color: var(--brand-sea);
 }
 
 .btn {

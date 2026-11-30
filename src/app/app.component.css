@@ -18,10 +18,10 @@ body {
   }
    */
 ::selection {
-  background-color: rgba(46, 178, 112, 0.22);
-  color: #172B36;
+  background-color: rgba(var(--brand-teal-rgb), 0.22);
+  color: var(--brand-text);
 }
 ::-moz-selection {
-  background-color: rgba(46, 178, 112, 0.22);
-  color: #172B36;
+  background-color: rgba(var(--brand-teal-rgb), 0.22);
+  color: var(--brand-text);
 }

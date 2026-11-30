@@ -141,7 +141,7 @@
 }
 
 .comparison-table tbody .comparison-featured-column {
-  background: rgba(0, 98, 211, 0.055);
+  background: rgba(var(--brand-blue-rgb), 0.055);
 }
 
 .comparison-status {

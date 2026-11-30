@@ -63,10 +63,10 @@ Responsive overflow was sampled at 320, 375, 768, 1280, and 1920px on nine repre
 
 ## Existing design foundation
 
-- The global palette and type tokens now follow the PRIMERO reference in `src/app/pages/PRIMERO.md`: primary blue `#0062D3`, light-blue accent `#A8CAF0`, surface `#F3F6FB`, ink `#0B1220`, slate border `#374151`, and Rethink Sans.
-- The homepage now uses the supplied city image as a darkened hero backdrop with a transparent, white-on-dark navigation treatment that becomes light when scrolled.
+- The global palette uses the supplied swatches: navy `#121358`, blue `#232F72`, sea `#2F578A`, and teal `#36ADA3`, with neutral surfaces and Rethink Sans.
+- The homepage uses the supplied city image as a darkened hero backdrop. The navigation overlays the hero at the top and remains navy when scrolled, with a white logo.
 - Shared controls now use the global typeface, pill-shaped buttons with a 52px minimum height, and consistent light input surfaces. Main-page sections alternate white and pale-blue surfaces while preserving explicitly styled heroes.
-- The shared navigation and global footer currently use light backgrounds with dark text, separating them visually from darker hero sections.
+- The shared navigation and global footer use the same navy background with high-contrast light text and logos.
 - Homepage, pricing, cloud, and module-detail pages include reduced-motion or responsive treatments in selected components.
 - The homepage has a distinctive dashboard-led hero and a working interactive ecosystem visualization. Keep these recognizable elements while aligning the surrounding visual language.
 - Existing page content is substantial. The redesign should organize and restyle it, not remove sections or routes.
@@ -75,7 +75,7 @@ Responsive overflow was sampled at 320, 375, 768, 1280, and 1920px on nine repre
 
 ### P1 — Accessibility and responsive defects
 
-1. **Primary and hover button contrast.** Primary actions now use white text on `#0062D3` and the darker `#004FAE` hover state. Verify the rendered states in a browser and remeasure contrast after the visual update.
+1. **Primary and hover button contrast.** Primary actions use white text on `#232F72` and the `#2F578A` hover state. Use teal `#36ADA3` as an accent rather than small body text.
 2. **Pricing horizontal overflow.** The comparison group reaches 723px wide on both 320px and 375px viewports. Its comparison table is not contained within the visible page width, despite the intended horizontally navigable comparison pattern.
 3. **Industry horizontal overflow.** `/industries/retail` has an 8px horizontal overflow at 320px. The rest of the sampled route/viewport combinations did not show document overflow.
 4. **Mobile chat overlay.** The chat welcome panel covers part of the homepage dashboard preview at 375px. Confirm a responsive placement or dismissal treatment that does not obscure primary content.
