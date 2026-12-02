@@ -73,13 +73,8 @@
 .signup-left .btn {
     margin-top: 20px;
     padding: 10px 20px;
-<<<<<<< HEAD
     background-color: var(--brand-blue);
     color: var(--brand-white);
-=======
-    background-color: #28a745;
-    color: #fff;
->>>>>>> origin/main
     text-decoration: none;
     border-radius: 5px;
     transition: background-color 0.3s ease;
@@ -108,11 +103,7 @@
 }
 
 .dot.active {
-<<<<<<< HEAD
     background-color: var(--brand-teal);
-=======
-    background-color: #28a745;
->>>>>>> origin/main
 }
 
 /* Responsive Styles */

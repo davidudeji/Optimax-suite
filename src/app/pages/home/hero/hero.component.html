@@ -18,11 +18,7 @@
     </h1>
 
     <!-- Active slide caption -->
-<<<<<<< HEAD
     <p class="text-[#47E797] font-medium text-base mb-3">
-=======
-    <p class="text-[#2EB270] font-medium text-base mb-3">
->>>>>>> origin/main
       {{ images[activeIndex].caption }}
     </p>
 
@@ -68,11 +64,8 @@
       (mousedown)="onDragStart($event)"
       (touchstart)="onDragStart($event)"
       (wheel)="onWheel($event)"
-<<<<<<< HEAD
       (mouseenter)="stopAutoplay()"
       (mouseleave)="startAutoplay()"
-=======
->>>>>>> origin/main
     >
       <div
         *ngFor="let image of images; let i = index"

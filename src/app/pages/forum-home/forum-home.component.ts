@@ -80,11 +80,8 @@ export class ForumHomeComponent implements OnInit {
 
   formatRelativeTime(dateStr: string): string {
     const date = new Date(dateStr);
-<<<<<<< HEAD
     if (!Number.isFinite(date.getTime())) return 'Date unavailable';
 
-=======
->>>>>>> origin/main
     const now = new Date();
     const diffMs = now.getTime() - date.getTime();
     const diffMins = Math.floor(diffMs / 60000);

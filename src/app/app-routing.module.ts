@@ -11,6 +11,7 @@ import { AccountingpageComponent } from './pages/accountingpage/accountingpage.c
 import { ProcurementpageComponent } from './pages/procurementpage/procurementpage.component';
 import { ExpensepageComponent } from './pages/expensepage/expensepage.component';
 import { CrmpageComponent } from './pages/crmpage/crmpage.component';
+import { ModuleDetailComponent } from './pages/module-detail/module-detail.component';
 import { BlogpageComponent } from './pages/blogpage/blogpage.component';
 import { BlogPostComponent } from './pages/blog-post/blog-post.component';
 import { BlogLoginComponent } from './pages/blog-login/blog-login.component';
@@ -37,12 +38,9 @@ const routes: Routes = [
   { path: 'procurement', component: ProcurementpageComponent },
   { path: 'expense', component: ExpensepageComponent },
   { path: 'crm', component: CrmpageComponent },
-<<<<<<< HEAD
   { path: 'inventory-management', component: ModuleDetailComponent, data: { module: 'inventory' } },
   { path: 'sales-management', component: ModuleDetailComponent, data: { module: 'sales' } },
   { path: 'vendor-management', component: ModuleDetailComponent, data: { module: 'vendor' } },
-=======
->>>>>>> origin/main
 
   // General pages
   { path: 'blog', component: BlogpageComponent },

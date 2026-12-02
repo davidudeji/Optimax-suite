@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { combineLatest, filter, take } from 'rxjs';
 import { BlogPost, BlogService } from '../services/blog.service';
@@ -26,16 +25,12 @@ interface EcosystemModule {
 }
 
 declare const YT: any;
-=======
-import { Component, HostListener, OnInit } from '@angular/core';
->>>>>>> origin/main
 
 @Component({
   selector: 'app-home',
   templateUrl: './home.component.html',
   styleUrl: './home.component.css',
 })
-<<<<<<< HEAD
 export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
   @ViewChild('ecosystemHeading') ecosystemHeading?: ElementRef<HTMLElement>;
   @ViewChild('challengeSection') challengeSection?: ElementRef<HTMLElement>;
@@ -525,8 +520,4 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
       this.previewIntervalId = null;
     }
   }
-=======
-export class HomeComponent implements OnInit {
-  ngOnInit() {}
->>>>>>> origin/main
 }

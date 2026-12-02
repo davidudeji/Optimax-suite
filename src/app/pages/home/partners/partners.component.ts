@@ -4,7 +4,6 @@ import { Component } from '@angular/core';
   selector: 'app-partners',
   standalone: false,
   templateUrl: './partners.component.html',
-<<<<<<< HEAD
   styleUrls: ['./partners.component.css'],
 })
 export class PartnersComponent {
@@ -33,7 +32,3 @@ export class PartnersComponent {
     'ARM Holdings',
   ];
 }
-=======
-})
-export class PartnersComponent {}
->>>>>>> origin/main

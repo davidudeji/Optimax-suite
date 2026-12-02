@@ -1,5 +1,4 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-<<<<<<< HEAD
 import { CommonModule } from '@angular/common';
 import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import { RouterTestingModule } from '@angular/router/testing';
@@ -42,10 +41,6 @@ const posts: BlogPost[] = [
     imageAlt: 'Published article',
   },
 ];
-=======
-
-import { HomeComponent } from './home.component';
->>>>>>> origin/main
 
 describe('HomeComponent', () => {
   let component: HomeComponent;
@@ -53,7 +48,6 @@ describe('HomeComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-<<<<<<< HEAD
       declarations: [HomeComponent],
       imports: [CommonModule, RouterTestingModule],
       providers: [{
@@ -65,9 +59,6 @@ describe('HomeComponent', () => {
         },
       }],
       schemas: [CUSTOM_ELEMENTS_SCHEMA],
-=======
-      declarations: [HomeComponent]
->>>>>>> origin/main
     })
     .compileComponents();
     
@@ -79,7 +70,6 @@ describe('HomeComponent', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
-<<<<<<< HEAD
 
   it('scrolls to a selected feature slide', () => {
     const viewport = document.createElement('div');
@@ -146,6 +136,4 @@ describe('HomeComponent', () => {
     component.activeHeroIndex = (component.activeHeroIndex + 1) % component.heroSlides.length;
     expect(component.activeHeroIndex).toBe(0);
   });
-=======
->>>>>>> origin/main
 });

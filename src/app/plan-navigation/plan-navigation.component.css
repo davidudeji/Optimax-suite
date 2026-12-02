@@ -15,9 +15,5 @@
 }
 
 .dot.active {
-<<<<<<< HEAD
     background-color: var(--brand-teal);
-=======
-    background-color: #28a745;
->>>>>>> origin/main
 }

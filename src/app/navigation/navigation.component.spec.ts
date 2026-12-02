@@ -20,7 +20,6 @@ describe('NavigationComponent', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
-<<<<<<< HEAD
 
   it('opens dropdowns on hover and closes them on pointer leave', () => {
     component.onDropdownEnter('products');
@@ -45,6 +44,4 @@ describe('NavigationComponent', () => {
 
     expect(component.activeDropdown).toBe('industries');
   });
-=======
->>>>>>> origin/main
 });

@@ -1,12 +1,8 @@
-<<<<<<< HEAD
 ﻿import { CommonModule } from '@angular/common';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterTestingModule } from '@angular/router/testing';
-=======
-import { ComponentFixture, TestBed } from '@angular/core/testing';
->>>>>>> origin/main
 
 import { PricingComponent } from './pricing.component';
 
@@ -16,13 +12,9 @@ describe('PricingComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-<<<<<<< HEAD
       declarations: [PricingComponent],
       imports: [CommonModule, FormsModule, RouterTestingModule],
       schemas: [NO_ERRORS_SCHEMA]
-=======
-      declarations: [PricingComponent]
->>>>>>> origin/main
     })
     .compileComponents();
     
@@ -34,7 +26,6 @@ describe('PricingComponent', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
-<<<<<<< HEAD
 
   it('calculates custom pricing with module and additional-user charges', () => {
     component.toggleModule('POS');
@@ -66,6 +57,4 @@ describe('PricingComponent', () => {
     expect(component.getPlanPrice(starterPlan)).toBe('170,000');
     expect(component.getPlanPrice(growthPlan)).toBe('430,000');
   });
-=======
->>>>>>> origin/main
 });

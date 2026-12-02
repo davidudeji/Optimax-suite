@@ -1,6 +1,5 @@
 :host {
   display: block;
-<<<<<<< HEAD
   color: var(--brand-text);
   font-family: var(--font-family-base);
 }
@@ -2077,21 +2076,3 @@
     transition: none;
   }
 }
-=======
-}
-
-/* // Fix for Tailwind arbitrary opacity classes not always being generated
-// These ensure the customBlue tints work on dropdown icons */
-.bg-customBlue\/8 {
-  background-color: rgb(from var(--color-customBlue, #2e7d9a) r g b / 0.08);
-}
-
-.bg-customBlue\/12 {
-  background-color: rgb(from var(--color-customBlue, #2e7d9a) r g b / 0.12);
-}
-
-/* // Smooth dropdown transform origin */
-nav [class*="origin-top"] {
-  transform-origin: top center;
-}
->>>>>>> origin/main

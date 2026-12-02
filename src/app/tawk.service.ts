@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 import { DOCUMENT } from '@angular/common';
 import { Inject, Injectable } from '@angular/core';
 import { NavigationEnd, Router } from '@angular/router';
@@ -22,15 +21,11 @@ declare global {
     Tawk_LoadStart?: Date;
   }
 }
-=======
-import { Injectable } from '@angular/core';
->>>>>>> origin/main
 
 @Injectable({
   providedIn: 'root',
 })
 export class TawkService {
-<<<<<<< HEAD
   private initialized = false;
   private humanRequestMarked = false;
   private scriptLoadFailed = false;
@@ -132,19 +127,5 @@ export class TawkService {
     this.humanRequestMarked = true;
     api.addTags(['human-request']);
     api.addEvent('human-agent-requested');
-=======
-  constructor() {
-    this.loadTawk();
-  }
-
-  private loadTawk(): void {
-    const tawkScript = document.createElement('script');
-    tawkScript.type = 'text/javascript';
-    tawkScript.async = true;
-    tawkScript.src = 'https://embed.tawk.to/670535a902d78d1a30ee23ad/1i9m5j9bl';
-    tawkScript.charset = 'UTF-8';
-    tawkScript.setAttribute('crossorigin', '*');
-    document.body.appendChild(tawkScript);
->>>>>>> origin/main
   }
 }

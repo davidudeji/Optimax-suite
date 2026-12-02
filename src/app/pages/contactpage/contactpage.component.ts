@@ -1,6 +1,5 @@
 import { Component } from '@angular/core';
 
-<<<<<<< HEAD
 interface LeadForm {
   name: string;
   email: string;
@@ -13,14 +12,11 @@ interface LeadForm {
   website: string;
 }
 
-=======
->>>>>>> origin/main
 @Component({
   selector: 'app-contactpage',
   standalone: false,
   templateUrl: './contactpage.component.html',
 })
-<<<<<<< HEAD
 export class ContactpageComponent {
   isLoading = false;
   errorMessage = '';
@@ -175,6 +171,3 @@ export class ContactpageComponent {
     };
   }
 }
-=======
-export class ContactpageComponent {}
->>>>>>> origin/main

@@ -1,5 +1,4 @@
 <nav
-<<<<<<< HEAD
   [ngClass]="isScrolled ? 'nav-scrolled' : ''"
   class="site-navigation fixed top-0 left-0 right-0 z-50 transition-all duration-300 px-6 md:px-16 bg-black/30 backdrop-blur-sm border-b border-white/5"
 >
@@ -9,21 +8,10 @@
     src="/assets/images/logo.png" 
     alt="OptimaX Logo" 
     class="h-12 w-auto"
-=======
-  class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 px-6 md:px-16 bg-black/30 backdrop-blur-sm border-b border-white/5"
->
-  <div class="max-w-8xl mx-auto flex items-center justify-between">
-    <a href="#" class="flex items-center gap-2 shrink-0">
-  <img 
-    src="assets/images/logo.png" 
-    alt="OptimaX Logo" 
-    class="h-20 w-auto"
->>>>>>> origin/main
   />
 </a>
 
     <ul
-<<<<<<< HEAD
       class="hidden xl:flex items-center gap-1 text-sm font-medium navbar-dropdown-wrapper"
     >
 
@@ -37,14 +25,6 @@
           [attr.aria-expanded]="activeDropdown === 'products'"
           aria-haspopup="true"
           aria-controls="products-menu"
-=======
-      class="hidden md:flex items-center gap-1 text-sm font-medium navbar-dropdown-wrapper"
-    >
-
-      <li class="relative">
-        <button
-          (click)="toggleDropdown('products'); $event.stopPropagation()"
->>>>>>> origin/main
           class="flex items-center gap-1.5 px-4 py-2 rounded-lg text-white/80 hover:text-white hover:bg-white/10 transition-all duration-200"
           [ngClass]="
             activeDropdown === 'products' ? 'bg-white/10 text-white' : ''
@@ -69,22 +49,15 @@
 
 
         <div
-<<<<<<< HEAD
           id="products-menu"
           class="absolute top-full left-1/2 -translate-x-1/2 pt-3 desktop-dropdown-panel transition-all duration-300 origin-top"
-=======
-          class="absolute top-full left-1/2 -translate-x-1/2 mt-3 w-[620px] transition-all duration-300 origin-top"
->>>>>>> origin/main
           [ngClass]="
             activeDropdown === 'products'
               ? 'opacity-100 scale-y-100 translate-y-0 pointer-events-auto'
               : 'opacity-0 scale-y-95 -translate-y-2 pointer-events-none'
           "
-<<<<<<< HEAD
           [attr.aria-hidden]="activeDropdown !== 'products'"
           [attr.inert]="activeDropdown === 'products' ? null : ''"
-=======
->>>>>>> origin/main
         >
           <div
             class="bg-white rounded-2xl shadow-2xl shadow-black/20 border border-gray-100 overflow-hidden"
@@ -111,11 +84,7 @@
                 >
 
                   <div
-<<<<<<< HEAD
                     class="w-8 h-8 rounded-lg flex items-center justify-center transition-colors duration-200"
-=======
-                    class="w-9 h-9 rounded-lg flex items-center justify-center transition-colors duration-200"
->>>>>>> origin/main
                     [ngClass]="
                       product.active
                         ? 'bg-customBlue/10 group-hover:bg-customBlue/15'
@@ -123,11 +92,7 @@
                     "
                   >
                     <svg
-<<<<<<< HEAD
                       class="w-4 h-4"
-=======
-                      class="w-4.5 h-4.5"
->>>>>>> origin/main
                       [ngClass]="
                         product.active ? 'text-customBlue' : 'text-gray-400'
                       "
@@ -155,11 +120,7 @@
                         >Soon</span
                       >
                     </div>
-<<<<<<< HEAD
                     <p class="text-sm text-gray-600 leading-relaxed mt-0.5">
-=======
-                    <p class="text-xs text-gray-400 leading-relaxed mt-0.5">
->>>>>>> origin/main
                       {{ product.description }}
                     </p>
                   </div>
@@ -176,7 +137,6 @@
         </div>
       </li>
 
-<<<<<<< HEAD
       <li
         class="relative"
         (mouseenter)="onDropdownEnter('cloud')"
@@ -240,8 +200,6 @@
         </div>
       </li>
 
-=======
->>>>>>> origin/main
       <!-- Pricing -->
       <li>
         <a
@@ -253,7 +211,6 @@
       </li>
 
       <!-- Industries -->
-<<<<<<< HEAD
       <li
         class="relative"
         (mouseenter)="onDropdownEnter('industries')"
@@ -264,11 +221,6 @@
           [attr.aria-expanded]="activeDropdown === 'industries'"
           aria-haspopup="true"
           aria-controls="industries-menu"
-=======
-      <li class="relative">
-        <button
-          (click)="toggleDropdown('industries'); $event.stopPropagation()"
->>>>>>> origin/main
           class="flex items-center gap-1.5 px-4 py-2 rounded-lg text-white/80 hover:text-white hover:bg-white/10 transition-all duration-200"
           [ngClass]="
             activeDropdown === 'industries' ? 'bg-white/10 text-white' : ''
@@ -293,22 +245,15 @@
 
         <!-- Industries Dropdown -->
         <div
-<<<<<<< HEAD
           id="industries-menu"
           class="absolute top-full left-1/2 -translate-x-1/2 pt-3 desktop-dropdown-panel transition-all duration-300 origin-top"
-=======
-          class="absolute top-full left-1/2 -translate-x-1/2 mt-3 w-[580px] transition-all duration-300 origin-top"
->>>>>>> origin/main
           [ngClass]="
             activeDropdown === 'industries'
               ? 'opacity-100 scale-y-100 translate-y-0 pointer-events-auto'
               : 'opacity-0 scale-y-95 -translate-y-2 pointer-events-none'
           "
-<<<<<<< HEAD
           [attr.aria-hidden]="activeDropdown !== 'industries'"
           [attr.inert]="activeDropdown === 'industries' ? null : ''"
-=======
->>>>>>> origin/main
         >
           <div
             class="bg-white rounded-2xl shadow-2xl shadow-black/20 border border-gray-100 overflow-hidden"
@@ -350,11 +295,7 @@
                     {{ industry.name }}
                   </p>
                   <p
-<<<<<<< HEAD
                     class="text-sm text-gray-600 leading-relaxed mt-0.5 truncate"
-=======
-                    class="text-xs text-gray-400 leading-relaxed mt-0.5 truncate"
->>>>>>> origin/main
                   >
                     {{ industry.description }}
                   </p>
@@ -399,30 +340,19 @@
     <!-- Right: Register + Mobile Toggle -->
     <div class="flex items-center gap-3">
       <a
-<<<<<<< HEAD
         routerLink="/contact"
         class="nav-demo-btn hidden xl:inline-flex items-center"
       >
         Request a demo
-=======
-        href="/get-started"
-        class="hidden md:inline-flex items-center border border-white/30 text-white/90 hover:text-white hover:border-white/60 hover:bg-white/10 font-medium text-sm px-5 py-2 rounded-lg transition-all duration-200"
-      >
-        Register
->>>>>>> origin/main
       </a>
 
       <!-- Mobile hamburger -->
       <button
         (click)="toggleMobileMenu(); $event.stopPropagation()"
-<<<<<<< HEAD
         [attr.aria-expanded]="mobileMenuOpen"
         aria-controls="mobile-navigation"
         aria-label="Toggle navigation menu"
         class="xl:hidden p-2 rounded-lg text-white/80 hover:bg-white/10 transition mobile-menu-wrapper"
-=======
-        class="md:hidden p-2 rounded-lg text-white/80 hover:bg-white/10 transition mobile-menu-wrapper"
->>>>>>> origin/main
       >
         <svg
           *ngIf="!mobileMenuOpen"
@@ -458,14 +388,10 @@
 
   <!-- Mobile Menu -->
   <div
-<<<<<<< HEAD
     id="mobile-navigation"
     [attr.aria-hidden]="!mobileMenuOpen"
     [attr.inert]="mobileMenuOpen ? null : ''"
     class="xl:hidden mobile-menu-wrapper overflow-hidden transition-all duration-300"
-=======
-    class="md:hidden mobile-menu-wrapper overflow-hidden transition-all duration-300"
->>>>>>> origin/main
     [ngClass]="
       mobileMenuOpen ? 'max-h-[600px] opacity-100' : 'max-h-0 opacity-0'
     "
@@ -475,11 +401,8 @@
       <div>
         <button
           (click)="toggleMobileAccordion('products')"
-<<<<<<< HEAD
           [attr.aria-expanded]="mobileAccordion === 'products'"
           aria-controls="mobile-products"
-=======
->>>>>>> origin/main
           class="w-full flex items-center justify-between px-4 py-3 text-white/80 hover:text-white hover:bg-white/10 rounded-lg text-sm font-medium transition"
         >
           Products
@@ -499,12 +422,9 @@
           </svg>
         </button>
         <div
-<<<<<<< HEAD
           id="mobile-products"
           [attr.aria-hidden]="mobileAccordion !== 'products'"
           [attr.inert]="mobileAccordion === 'products' ? null : ''"
-=======
->>>>>>> origin/main
           class="overflow-hidden transition-all duration-300"
           [ngClass]="mobileAccordion === 'products' ? 'max-h-96' : 'max-h-0'"
         >
@@ -543,7 +463,6 @@
         </div>
       </div>
 
-<<<<<<< HEAD
       <div>
         <button
           (click)="toggleMobileAccordion('cloud')"
@@ -582,8 +501,6 @@
         </div>
       </div>
 
-=======
->>>>>>> origin/main
       <!-- Mobile Pricing -->
       <a
         routerLink="/pricing"
@@ -596,11 +513,8 @@
       <div>
         <button
           (click)="toggleMobileAccordion('industries')"
-<<<<<<< HEAD
           [attr.aria-expanded]="mobileAccordion === 'industries'"
           aria-controls="mobile-industries"
-=======
->>>>>>> origin/main
           class="w-full flex items-center justify-between px-4 py-3 text-white/80 hover:text-white hover:bg-white/10 rounded-lg text-sm font-medium transition"
         >
           Industries
@@ -620,12 +534,9 @@
           </svg>
         </button>
         <div
-<<<<<<< HEAD
           id="mobile-industries"
           [attr.aria-hidden]="mobileAccordion !== 'industries'"
           [attr.inert]="mobileAccordion === 'industries' ? null : ''"
-=======
->>>>>>> origin/main
           class="overflow-hidden transition-all duration-300"
           [ngClass]="
             mobileAccordion === 'industries'
@@ -685,17 +596,10 @@
       <!-- Mobile Register -->
       <div class="pt-2 px-2">
         <a
-<<<<<<< HEAD
           routerLink="/contact"
           class="nav-demo-btn block text-center"
         >
           Request a demo
-=======
-          href="/get-started"
-          class="block text-center border border-white/30 text-white font-medium text-sm px-5 py-2.5 rounded-lg hover:bg-white/10 transition"
-        >
-          Register
->>>>>>> origin/main
         </a>
       </div>
     </div>

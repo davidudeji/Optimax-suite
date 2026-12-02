@@ -1,9 +1,5 @@
 :root {
-<<<<<<< HEAD
   font-family: var(--font-family-base);
-=======
-  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
->>>>>>> origin/main
   line-height: 1.5;
   font-weight: 400;
 
@@ -33,11 +29,7 @@ body {
   align-items: center;
   min-width: 320px;
   min-height: 100vh;
-<<<<<<< HEAD
   font-family: inherit;
-=======
-  font-family: "Open Sans", sans-serif, "Roboto";
->>>>>>> origin/main
   background-color: #d4c5b9;
 }
 
@@ -98,11 +90,7 @@ h1 {
 }
 
 .bold {
-<<<<<<< HEAD
   color: var(--brand-sea);
-=======
-  color: #2eb772;
->>>>>>> origin/main
   font-style: italic;
 }
 

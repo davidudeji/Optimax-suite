@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 import { AfterViewInit, Component, ElementRef, OnDestroy, ViewChild } from '@angular/core';
 
 type SupportLevel = 'supported' | 'partial' | 'unavailable';
@@ -7,15 +6,11 @@ interface ComparisonRow {
   feature: string;
   values: SupportLevel[];
 }
-=======
-import { Component } from '@angular/core';
->>>>>>> origin/main
 
 @Component({
   selector: 'app-comparison',
   standalone: false,
   templateUrl: './comparison.component.html',
-<<<<<<< HEAD
   styleUrls: ['./comparison.component.css'],
 })
 export class ComparisonComponent implements AfterViewInit, OnDestroy {
@@ -79,7 +74,3 @@ export class ComparisonComponent implements AfterViewInit, OnDestroy {
     this.headingObserver?.disconnect();
   }
 }
-=======
-})
-export class ComparisonComponent {}
->>>>>>> origin/main
