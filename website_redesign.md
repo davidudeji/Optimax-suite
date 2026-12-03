@@ -111,7 +111,7 @@ separate site-wide page-theme scope is approved.
 |---|---|---|
 | 1 | **Hero and trust — dark** | Center the bold hero proposition and CTA group; do not show the dashboard carousel here. Keep partner logos and counters in this section and render logo images in a muted, semi-transparent, full-viewport-width marquee directly after the hero. |
 | 2 | **What OptimaX ERP Solves — light** | Use a two-column layout. Fit the heading, concise introduction, and all four existing problem/outcome rows in the left column. Remove the “Talk to our team” link from this block. Move the dashboard preview carousel from the hero to the right column, retaining its current slides and accessible controls. |
-| 3 | **One connected platform — dark** | Consolidate the benefits feature carousel and ecosystem visualization. Present the eight modules as one organized platform showcase, with concise capability descriptions and existing module links. |
+| 3 | **One connected platform — dark** | Consolidate the benefits feature carousel and ecosystem visualization. Present the eight modules as one organized platform showcase, with concise capability descriptions and existing module links. Animate the module cards from a compact center stack into a connected ring around the hub when the visualization enters view. |
 | 4 | **See the product and evaluate fit — light** | Product video preview and comparison content. Lead with the demonstration and present the comparison in a compact, readable form, retaining access to the full information. |
 | 5 | **Built for your business — dark** | Industry mosaic, relevant business principles, and customer proof. Keep industry links useful and include testimonials or numerical claims only when verified and approved. |
 | 6 | **Explore and take the next step — light** | Pricing entry point, selected resource links, and final CTA. Organize these as clear paths for visitors who are ready to compare plans, learn more, or speak with the team. The final CTA is a full-bleed dark band within the light section. |
@@ -135,6 +135,9 @@ top-level content sections. Use appropriate internal elements such as
   footer, and in-page links.
 - Preserve the dashboard and benefits carousels, video-preview behavior,
   featured-resource data, and module links.
+- Present the ecosystem modules in a deliberate, non-overlapping ring around
+  the central hub after a single viewport-triggered reveal. Keep connectors
+  decorative and accessible module links in a predictable source order.
 - Keep the dashboard carousel in exactly one location: the right column of
   “What OptimaX ERP Solves”. Preserve carousel functionality after moving it.
 - Keep the hero text centered and prominent without a dashboard visual.
@@ -200,6 +203,11 @@ top-level content sections. Use appropriate internal elements such as
   width; reduced-motion mode remains static and the page has no horizontal
   overflow.
 - Text and interactive states remain legible and keyboard-accessible.
+- The ecosystem reveal is brief, plays once, uses the brand teal for subtle
+  hub-to-card connector lines, and never continuously rotates or loops.
+- With reduced motion enabled, show the complete final module arrangement
+  immediately without the center-stack or travel animation. At narrow widths,
+  use a readable connected grid/list instead of forcing an overflowing orbit.
 - The page works at 320, 375, 430, 768, 1024, 1280, 1440, and 1920px without
   horizontal overflow or overlapping content.
 - Existing Angular build and focused tests pass; dashboard, feature, and video
@@ -401,6 +409,83 @@ solutions, migration, pricing, and documentation.
 - Removed the onboarding page's separate Roboto Slab override and updated the
   standalone deployment guide to use the same family. Form controls inherit the
   shared font; code remains monospaced.
+
+## Follow-up — connected-platform module reveal
+
+**Status: implemented.**
+
+Update the ecosystem visualization in the dark “One connected platform”
+section. Preserve the existing central OptimaX hub, all eight module cards,
+their descriptions, icons, and destinations. The settled desktop composition
+should remain an organized ring similar to the supplied reference image.
+
+### Research and motion direction
+
+- Material Design describes motion as a way to make interfaces expressive and
+  easier to understand. Use it here to explain the relationship between the
+  central ERP hub and its connected modules, not as decoration or continuous
+  ambient motion.
+- W3C guidance for WCAG 2.3.3 says non-essential motion triggered by
+  interaction should be disableable. MDN documents `prefers-reduced-motion`
+  as the mechanism for detecting a user's system preference and replacing or
+  removing motion.
+- Sources: [Material Design motion](https://m3.material.io/styles/motion/overview),
+  [W3C: Animation from Interactions](https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html),
+  and [MDN: `prefers-reduced-motion`](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion).
+
+### Required behavior
+
+- Before the visualization enters the viewport, arrange the cards as a compact
+  stack centered on the hub; keep the central logo and hub label recognizable.
+- When a meaningful portion of the visualization enters view, trigger the
+  reveal once: keep the hub stationary, fan the eight cards outward to fixed,
+  evenly spaced compass positions, and draw a connector from the hub to each
+  card. Let the lines appear from the hub outward as the cards move; use a
+  short, staggered ease-out rather than spinning the orbit or bouncing cards.
+- Use the OptimaX teal accent with restrained glow/brightness so connectors
+  are vivid against the dark section but do not compete with labels. Keep
+  connectors behind the cards and hub, prevent them crossing through text,
+  and mark the decorative connector layer as hidden from assistive technology.
+- Use a one-time viewport observer and disconnect or unobserve it after the
+  reveal. Do not replay the animation on every scroll, continuously rotate
+  the orbit, or cause layout shifts while it runs.
+- Preserve logical DOM and keyboard order for the eight module links. The
+  transition must not leave overlapping cards focusable in a way that hides
+  the focused item; after the reveal, every card must have a visible focus
+  indicator and an unobstructed hit target.
+- On narrow screens, replace the radial end-state with a compact, readable
+  grid or vertical arrangement connected to the hub. Keep the hub first in
+  reading order, retain the reveal relationship, and avoid horizontal
+  scrolling or overlapping cards.
+- Under `prefers-reduced-motion: reduce`, skip the collapsed stack and all
+  travel/draw effects; render the complete final arrangement and static
+  connectors immediately.
+
+### Implementation notes
+
+- The desktop cards begin in a compact cluster around the stationary hub.
+  A one-time `IntersectionObserver` reveals their compass positions while
+  eight decorative SVG connectors draw outward. Keyboard focus also triggers
+  the reveal so a focused card is never left obscured.
+- On narrow screens the cards stay in a two-column reading-order grid, with a
+  central connector spine and short branches rather than a cramped radial
+  layout. Reduced-motion preferences render the final arrangement and static
+  connectors without waiting for the observer.
+
+### Acceptance criteria
+
+- All eight module cards begin as one compact visual cluster around the hub,
+  then resolve into distinct, non-overlapping positions when the ecosystem
+  enters view.
+- Each card has a visible brand-accent connector to the central hub in the
+  settled state; lines stay behind content and are not announced by screen
+  readers.
+- The reveal is one-shot, short, and motion-preference aware; no continuous
+  orbit/spin remains.
+- Module content, links, focus order, and touch targets remain usable before,
+  during, and after the animation.
+- Mobile/tablet layouts remain readable and free of horizontal overflow; the
+  reduced-motion layout displays every module without animation.
 
 ## Follow-up specification — centered hero and problem/dashboard layout
 

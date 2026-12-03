@@ -33,12 +33,15 @@ declare const YT: any;
 })
 export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
   @ViewChild('ecosystemHeading') ecosystemHeading?: ElementRef<HTMLElement>;
+  @ViewChild('ecosystemLayout') ecosystemLayout?: ElementRef<HTMLElement>;
   @ViewChild('challengeSection') challengeSection?: ElementRef<HTMLElement>;
   @ViewChild('industriesSection') industriesSection?: ElementRef<HTMLElement>;
 
   private ecosystemObserver?: IntersectionObserver;
+  private ecosystemRevealObserver?: IntersectionObserver;
   private challengeObserver?: IntersectionObserver;
   private industriesObserver?: IntersectionObserver;
+  ecosystemRevealed = false;
   currentYear = new Date().getFullYear();
   featuredPosts: BlogPost[] = [];
   readonly heroSlides = [
@@ -331,6 +334,7 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
     const heading = this.ecosystemHeading?.nativeElement;
     if (typeof IntersectionObserver === 'undefined') {
       heading?.classList.add('is-visible');
+      this.revealEcosystem();
       return;
     }
 
@@ -345,6 +349,26 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
         { threshold: 0.35 },
       );
       this.ecosystemObserver.observe(heading);
+    }
+
+    const ecosystemLayout = this.ecosystemLayout?.nativeElement;
+    if (ecosystemLayout) {
+      if (
+        typeof window.matchMedia === 'function' &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      ) {
+        this.revealEcosystem();
+      } else {
+        this.ecosystemRevealObserver = new IntersectionObserver(
+          ([entry]) => {
+            if (entry.isIntersecting) {
+              this.revealEcosystem();
+            }
+          },
+          { threshold: 0.2 },
+        );
+        this.ecosystemRevealObserver.observe(ecosystemLayout);
+      }
     }
 
     const challenge = this.challengeSection?.nativeElement;
@@ -380,6 +404,7 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
 
   ngOnDestroy(): void {
     this.ecosystemObserver?.disconnect();
+    this.ecosystemRevealObserver?.disconnect();
     this.challengeObserver?.disconnect();
     this.industriesObserver?.disconnect();
     this.stopHeroAutoplay();
@@ -387,6 +412,16 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
     if (this.player && typeof this.player.destroy === 'function') {
       this.player.destroy();
     }
+  }
+
+  revealEcosystem(): void {
+    if (this.ecosystemRevealed) {
+      return;
+    }
+
+    this.ecosystemRevealed = true;
+    this.ecosystemRevealObserver?.disconnect();
+    this.ecosystemRevealObserver = undefined;
   }
 
   get youtubePosterUrl(): string {

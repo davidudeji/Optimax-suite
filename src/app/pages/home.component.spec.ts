@@ -92,6 +92,27 @@ describe('HomeComponent', () => {
     expect(platformSection.querySelector('.benefit-carousel')).not.toBeNull();
   });
 
+  it('reveals the connected module layout when activated', () => {
+    const layout = fixture.nativeElement.querySelector('.ecosystem-layout');
+
+    component.revealEcosystem();
+    fixture.detectChanges();
+
+    expect(component.ecosystemRevealed).toBeTrue();
+    expect(layout.classList.contains('is-revealed')).toBeTrue();
+  });
+
+  it('keeps all eight module links in order and hides decorative connectors', () => {
+    const links = fixture.nativeElement.querySelectorAll('.ecosystem-module');
+    const connectors = fixture.nativeElement.querySelector('.ecosystem-connectors');
+
+    expect(links.length).toBe(8);
+    expect(links[0].textContent).toContain('Finance Management');
+    expect(links[7].textContent).toContain('Customer Relationships');
+    expect(connectors.getAttribute('aria-hidden')).toBe('true');
+    expect(connectors.querySelectorAll('line').length).toBe(8);
+  });
+
   it('scrolls to a selected feature slide', () => {
     const viewport = document.createElement('div');
     Object.defineProperty(viewport, 'clientWidth', { value: 320 });
