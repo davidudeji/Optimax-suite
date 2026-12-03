@@ -184,7 +184,7 @@
                 (click)="closeMenus()"
                 class="group flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm font-semibold text-gray-700 hover:bg-gray-50 hover:text-[#2e6276] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2eb270]"
               >
-                <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#eef5f7] text-[#2e6276] transition-colors group-hover:bg-[#dfeef0]">
+                <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-customBlue/10 text-customBlue transition-colors group-hover:bg-customBlue/15">
                   <svg class="h-[17px] w-[17px]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" [attr.d]="cloudPage.icon" />
                   </svg>
@@ -607,4 +607,7 @@
 </nav>
 
 <!-- Spacer so content doesn't hide under fixed navbar -->
-<div class="h-[72px]"></div>
+<div
+  class="navigation-spacer"
+  [class.navigation-spacer--home]="isHomepage"
+></div>

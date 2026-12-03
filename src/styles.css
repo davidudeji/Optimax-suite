@@ -8,7 +8,7 @@
 @tailwind utilities;
 
 :root {
-  --color-primary-navy: #121358;
+  --color-primary-navy: #07071d;
   --color-page: #F3F6FB;
   --color-interactive: #232F72;
   --color-sea: #2F578A;
@@ -42,7 +42,8 @@
   --brand-action: var(--color-interactive);
   --brand-action-hover: var(--brand-sea);
   --brand-focus: var(--brand-sea);
-  --font-family-base: "Rethink Sans", "Segoe UI", sans-serif;
+  --font-family-base: "IBM Plex Sans", "Segoe UI", sans-serif;
+  font-family: var(--font-family-base);
   --type-display: clamp(2.75rem, 6vw, 4.5rem);
   --type-h1: clamp(2.125rem, 4.2vw + 1rem, 3.25rem);
   --type-h2: clamp(1.75rem, 2.8vw + 0.75rem, 2.5rem);
@@ -61,9 +62,34 @@
   --content-width-wide: 1320px;
   --page-gutter: clamp(1rem, 4vw, 2rem);
   --section-space: clamp(3.5rem, 7vw, 6rem);
+  --public-content-width: 1200px;
+  --public-content-width-wide: 1280px;
+  --public-content-width-reading: 48rem;
+  --public-page-gutter: var(--page-gutter);
+  --public-section-space: var(--section-space);
+  --public-section-space-compact: clamp(3rem, 6vw, 5rem);
+  --public-hero-min-height: var(--site-hero-height);
+  --public-dark-background: #080b10;
+  --public-dark-surface: #0e131a;
+  --public-dark-raised: #151c25;
+  --public-dark-text: #f3f6fa;
+  --public-dark-muted: #b2bdc9;
+  --public-light-background: #f5f7f8;
+  --public-light-surface: #ffffff;
+  --public-light-text: #172b36;
+  --public-light-muted: #526174;
+  --public-light-border: #dce5e8;
   --header-height: 72px;
   --site-hero-height: 700px;
   --radius-control: 9999px;
+  --nav-cta-background: var(--brand-surface);
+  --nav-cta-border: var(--brand-surface);
+  --nav-cta-color: var(--brand-text);
+  --nav-cta-hover-background: var(--brand-accent);
+  --nav-cta-height: 40px;
+  --nav-cta-padding-inline: 17px;
+  --nav-cta-font-size: 14px;
+  --nav-cta-font-weight: 800;
   --radius-card: 0.75rem;
   --radius-panel: 1rem;
   /* Shared spacing scale: 4, 8, 12, 16, 24, 32, 48, 64, 80, 96px. */
@@ -89,6 +115,14 @@ body {
   font-family: var(--font-family-base);
   font-size: var(--type-body);
   line-height: var(--leading-body);
+}
+
+html,
+button,
+input,
+select,
+textarea {
+  font-family: var(--font-family-base);
 }
 
 @media (min-width: 1280px) {
@@ -367,7 +401,7 @@ app-home-cta .button-outline:hover {
 
 .product-hero h1 + p,
 .product-hero h1 + p + p {
-  color: rgba(255, 255, 255, 0.8) !important;
+  color: var(--public-dark-muted) !important;
 }
 
 .product-hero .uppercase {
@@ -479,11 +513,11 @@ textarea::placeholder {
   color: var(--brand-muted);
 }
 
-:where(app-root > :not(router-outlet):not(app-site-footer) section:nth-of-type(even):not([class*="hero"]):not([class*="banner"]):not([class*="header"]):not([class*="cta"]):not([class*="dark"]):not([class*="challenge"]):not([class*="promo"]):not([class*="footer"]):not([class*="bg-gradient"]):not([class*="bg-[#272725]" i]):not([class*="bg-[#2e6276]" i]):not([class*="bg-[#0b1b33]" i]):not([class*="bg-[#0f4350]" i]):not([class*="text-white"]):not([style*="background"])) {
+:where(app-root > :not(router-outlet):not(app-site-footer) section:nth-of-type(even):not([class*="hero"]):not([class*="banner"]):not([class*="header"]):not([class*="cta"]):not([class*="dark"]):not([class*="challenge"]):not([class*="promo"]):not([class*="footer"]):not([class*="landing-"]):not([class~="benefits-section"]):not([class*="bg-gradient"]):not([class*="bg-[#272725]" i]):not([class*="bg-[#2e6276]" i]):not([class*="bg-[#0b1b33]" i]):not([class*="bg-[#0f4350]" i]):not([class*="text-white"]):not([style*="background"])) {
   background-color: var(--brand-surface) !important;
 }
 
-:where(app-root > :not(router-outlet):not(app-site-footer) section:nth-of-type(odd):not(:first-of-type):not([class*="hero"]):not([class*="banner"]):not([class*="header"]):not([class*="cta"]):not([class*="dark"]):not([class*="challenge"]):not([class*="promo"]):not([class*="footer"]):not([class*="bg-gradient"]):not([class*="bg-[#272725]" i]):not([class*="bg-[#2e6276]" i]):not([class*="bg-[#0b1b33]" i]):not([class*="bg-[#0f4350]" i]):not([class*="text-white"]):not([style*="background"])) {
+:where(app-root > :not(router-outlet):not(app-site-footer) section:nth-of-type(odd):not(:first-of-type):not([class*="hero"]):not([class*="banner"]):not([class*="header"]):not([class*="cta"]):not([class*="dark"]):not([class*="challenge"]):not([class*="promo"]):not([class*="footer"]):not([class*="landing-"]):not([class~="benefits-section"]):not([class*="bg-gradient"]):not([class*="bg-[#272725]" i]):not([class*="bg-[#2e6276]" i]):not([class*="bg-[#0b1b33]" i]):not([class*="bg-[#0f4350]" i]):not([class*="text-white"]):not([style*="background"])) {
   background-color: var(--brand-white) !important;
 }
 
@@ -1399,4 +1433,652 @@ a[class*="bg-[#2EB270]"]:hover,
 button[class*="bg-[#2EB270]"]:hover {
   background-color: var(--brand-action-hover) !important;
   border-color: var(--brand-action-hover) !important;
+}
+
+:where(
+  app-accountingpage,
+  app-crmpage,
+  app-expensepage,
+  app-hrpage,
+  app-pospage,
+  app-procurementpage,
+  app-module-detail,
+  app-optima-xcloud,
+  app-pricing,
+  app-industrypage,
+  app-contactpage,
+  app-blogpage,
+  app-blog-post,
+  app-forum-home,
+  app-forum-category,
+  app-forum-thread,
+  app-forum-verify,
+  app-forum-new-thread
+) {
+  font-family: var(--font-family-base);
+  --brand-hero: var(--public-dark-background);
+}
+
+:where(
+  app-accountingpage,
+  app-crmpage,
+  app-expensepage,
+  app-hrpage,
+  app-pospage,
+  app-procurementpage,
+  app-industrypage,
+  app-contactpage,
+  app-blogpage,
+  app-blog-post,
+  app-forum-home,
+  app-forum-category,
+  app-forum-thread,
+  app-forum-verify
+) [class~="max-w-6xl"][class~="mx-auto"] {
+  max-width: var(--public-content-width);
+}
+
+:where(
+  app-accountingpage,
+  app-crmpage,
+  app-expensepage,
+  app-hrpage,
+  app-pospage,
+  app-procurementpage,
+  app-industrypage,
+  app-contactpage,
+  app-blogpage,
+  app-blog-post,
+  app-forum-home,
+  app-forum-category,
+  app-forum-thread,
+  app-forum-verify
+) [class~="max-w-7xl"][class~="mx-auto"] {
+  max-width: var(--public-content-width-wide);
+}
+
+:where(
+  app-accountingpage,
+  app-crmpage,
+  app-expensepage,
+  app-hrpage,
+  app-pospage,
+  app-procurementpage,
+  app-industrypage,
+  app-contactpage,
+  app-blogpage,
+  app-blog-post,
+  app-forum-home,
+  app-forum-category,
+  app-forum-thread,
+  app-forum-verify
+) section[class~="py-16"],
+:where(
+  app-accountingpage,
+  app-crmpage,
+  app-expensepage,
+  app-hrpage,
+  app-pospage,
+  app-procurementpage,
+  app-industrypage,
+  app-contactpage,
+  app-blogpage,
+  app-blog-post,
+  app-forum-home,
+  app-forum-category,
+  app-forum-thread,
+  app-forum-verify
+) section[class~="md:py-16"],
+:where(
+  app-accountingpage,
+  app-crmpage,
+  app-expensepage,
+  app-hrpage,
+  app-pospage,
+  app-procurementpage,
+  app-industrypage,
+  app-contactpage,
+  app-blogpage,
+  app-blog-post,
+  app-forum-home,
+  app-forum-category,
+  app-forum-thread,
+  app-forum-verify
+) section[class~="py-20"],
+:where(
+  app-accountingpage,
+  app-crmpage,
+  app-expensepage,
+  app-hrpage,
+  app-pospage,
+  app-procurementpage,
+  app-industrypage,
+  app-contactpage,
+  app-blogpage,
+  app-blog-post,
+  app-forum-home,
+  app-forum-category,
+  app-forum-thread,
+  app-forum-verify
+) section[class~="md:py-20"] {
+  padding-block: var(--public-section-space-compact);
+}
+
+:where(
+  app-accountingpage,
+  app-crmpage,
+  app-expensepage,
+  app-hrpage,
+  app-pospage,
+  app-procurementpage,
+  app-industrypage,
+  app-contactpage,
+  app-blogpage,
+  app-blog-post,
+  app-forum-home,
+  app-forum-category,
+  app-forum-thread,
+  app-forum-verify
+) section[class~="py-24"],
+:where(
+  app-accountingpage,
+  app-crmpage,
+  app-expensepage,
+  app-hrpage,
+  app-pospage,
+  app-procurementpage,
+  app-industrypage,
+  app-contactpage,
+  app-blogpage,
+  app-blog-post,
+  app-forum-home,
+  app-forum-category,
+  app-forum-thread,
+  app-forum-verify
+) section[class~="md:py-24"] {
+  padding-block: var(--public-section-space);
+}
+
+@media (max-width: 767px) {
+  :where(
+    app-accountingpage,
+    app-crmpage,
+    app-expensepage,
+    app-hrpage,
+    app-pospage,
+    app-procurementpage,
+    app-industrypage,
+    app-contactpage,
+    app-blogpage,
+    app-blog-post,
+    app-forum-home,
+    app-forum-category,
+    app-forum-thread,
+    app-forum-verify
+  ) section[class~="py-24"],
+  :where(
+    app-accountingpage,
+    app-crmpage,
+    app-expensepage,
+    app-hrpage,
+    app-pospage,
+    app-procurementpage,
+    app-industrypage,
+    app-contactpage,
+    app-blogpage,
+    app-blog-post,
+    app-forum-home,
+    app-forum-category,
+    app-forum-thread,
+    app-forum-verify
+  ) section[class~="md:py-24"] {
+    padding-block: var(--public-section-space-compact);
+  }
+}
+
+:where(
+  app-accountingpage,
+  app-crmpage,
+  app-expensepage,
+  app-hrpage,
+  app-pospage,
+  app-procurementpage,
+  app-module-detail,
+  app-optima-xcloud,
+  app-pricing,
+  app-industrypage,
+  app-contactpage,
+  app-blogpage,
+  app-blog-post,
+  app-forum-home,
+  app-forum-category,
+  app-forum-thread,
+  app-forum-verify
+) .site-hero {
+  height: auto;
+  min-height: var(--public-hero-min-height);
+}
+
+@media (max-width: 1279px) {
+  :where(
+    app-accountingpage,
+    app-crmpage,
+    app-expensepage,
+    app-hrpage,
+    app-pospage,
+    app-procurementpage,
+    app-module-detail,
+    app-optima-xcloud,
+    app-pricing,
+    app-industrypage,
+    app-contactpage,
+    app-blogpage,
+    app-blog-post,
+    app-forum-home,
+    app-forum-category,
+    app-forum-thread,
+    app-forum-verify
+  ) .site-hero {
+    min-height: 0;
+  }
+}
+
+:where(
+  app-accountingpage,
+  app-crmpage,
+  app-expensepage,
+  app-hrpage,
+  app-pospage,
+  app-procurementpage,
+  app-module-detail,
+  app-optima-xcloud,
+  app-pricing,
+  app-industrypage,
+  app-contactpage,
+  app-blogpage,
+  app-blog-post,
+  app-forum-home,
+  app-forum-category,
+  app-forum-thread,
+  app-forum-verify,
+  app-forum-new-thread
+) [class~="max-w-3xl"][class~="mx-auto"] {
+  max-width: var(--public-content-width-reading);
+}
+
+:where(app-forum-new-thread) {
+  font-family: var(--font-family-base);
+}
+
+:where(app-forum-new-thread) [class~="max-w-3xl"][class~="mx-auto"] {
+  max-width: var(--public-content-width-reading);
+}
+
+:where(
+  app-accountingpage,
+  app-crmpage,
+  app-expensepage,
+  app-hrpage,
+  app-pospage,
+  app-procurementpage,
+  app-industrypage,
+  app-contactpage,
+  app-blogpage,
+  app-blog-post,
+  app-forum-home,
+  app-forum-category,
+  app-forum-thread,
+  app-forum-verify
+) [class~="mx-auto"][class~="max-w-8xl"] {
+  box-sizing: border-box;
+  max-width: var(--public-content-width-wide);
+}
+
+:where(
+  app-accountingpage,
+  app-crmpage,
+  app-expensepage,
+  app-hrpage,
+  app-pospage,
+  app-procurementpage,
+  app-industrypage,
+  app-contactpage,
+  app-blogpage,
+  app-blog-post,
+  app-forum-home,
+  app-forum-category,
+  app-forum-thread,
+  app-forum-verify,
+  app-forum-new-thread
+) section:is(
+  [class~="px-4"],
+  [class~="px-5"],
+  [class~="px-6"],
+  [class~="px-8"],
+  [class~="md:px-12"],
+  [class~="md:px-16"],
+  [class~="md:px-20"]
+) {
+  padding-inline: var(--public-page-gutter);
+}
+
+:where(
+  app-accountingpage,
+  app-crmpage,
+  app-expensepage,
+  app-hrpage,
+  app-pospage,
+  app-procurementpage,
+  app-industrypage,
+  app-contactpage,
+  app-blogpage,
+  app-blog-post,
+  app-forum-home,
+  app-forum-category,
+  app-forum-thread,
+  app-forum-verify,
+  app-forum-new-thread
+) [class~="mx-auto"]:is(
+  [class~="max-w-3xl"],
+  [class~="max-w-4xl"],
+  [class~="max-w-5xl"]
+):is(
+  [class~="px-4"],
+  [class~="px-5"],
+  [class~="px-6"],
+  [class~="px-8"]
+) {
+  padding-inline: var(--public-page-gutter);
+}
+
+:where(
+  app-accountingpage,
+  app-crmpage,
+  app-expensepage,
+  app-hrpage,
+  app-pospage,
+  app-procurementpage,
+  app-module-detail
+) .product-hero [class~="text-[#272725]" i] {
+  color: var(--public-dark-text) !important;
+}
+
+:where(
+  app-accountingpage,
+  app-crmpage,
+  app-expensepage,
+  app-hrpage,
+  app-pospage,
+  app-procurementpage,
+  app-module-detail,
+  app-optima-xcloud,
+  app-pricing,
+  app-industrypage,
+  app-contactpage,
+  app-blogpage,
+  app-forum-home,
+  app-forum-category,
+  app-forum-thread
+) .site-hero {
+  background: var(--public-dark-background) !important;
+  color: var(--public-dark-text);
+}
+
+:where(app-industrypage) .site-hero > .absolute.inset-0 {
+  display: none;
+}
+
+:where(app-blogpage) .site-hero h1 {
+  color: var(--public-dark-text) !important;
+}
+
+:where(app-blogpage) .site-hero p {
+  color: var(--public-dark-muted) !important;
+}
+
+:where(app-blogpage) .site-hero > div > span {
+  color: var(--brand-accent) !important;
+  background-color: rgba(var(--brand-teal-rgb), .14) !important;
+}
+
+:where(app-blogpage) .site-hero.border-b {
+  border-color: rgba(255, 255, 255, .12);
+}
+
+:where(
+  app-home,
+  app-accountingpage,
+  app-crmpage,
+  app-expensepage,
+  app-hrpage,
+  app-pospage,
+  app-procurementpage,
+  app-module-detail,
+  app-optima-xcloud,
+  app-pricing,
+  app-industrypage,
+  app-contactpage,
+  app-contact-us
+) :is(
+  .btn-primary,
+  .button-primary,
+  .cta-button,
+  .module-button-primary,
+  .module-button-secondary,
+  .cloud-button-primary,
+  .cloud-button-secondary,
+  .btn-secondary,
+  .button-outline,
+  .button-dark,
+  .comparison-cta
+),
+:where(
+  app-home,
+  app-accountingpage,
+  app-crmpage,
+  app-expensepage,
+  app-hrpage,
+  app-pospage,
+  app-procurementpage,
+  app-module-detail,
+  app-optima-xcloud,
+  app-pricing,
+  app-industrypage,
+  app-contactpage,
+  app-contact-us
+) :is(
+  a[class*="bg-[#2e6276]"],
+  button[class*="bg-[#2e6276]"],
+  a[class*="bg-[#2EB270]"],
+  button[class*="bg-[#2EB270]"]
+),
+:where(app-site-footer) .footer-contact,
+:where(app-industrypage) .site-hero a[routerLink="/contact"],
+:where(app-contactpage) form button[type="submit"],
+:where(
+  app-accountingpage,
+  app-crmpage,
+  app-expensepage,
+  app-hrpage,
+  app-pospage,
+  app-procurementpage
+) .product-hero a[href="#"] {
+  min-height: var(--nav-cta-height) !important;
+  padding: 8px var(--nav-cta-padding-inline) !important;
+  border: 1px solid var(--nav-cta-border) !important;
+  border-radius: var(--radius-control) !important;
+  color: var(--nav-cta-color) !important;
+  background-color: var(--nav-cta-background) !important;
+  font-size: var(--nav-cta-font-size) !important;
+  font-weight: var(--nav-cta-font-weight) !important;
+  line-height: 1.25;
+  white-space: normal !important;
+  text-align: center;
+  text-decoration: none !important;
+  transition: background-color .2s ease, border-color .2s ease, color .2s ease, transform .2s ease;
+}
+
+:where(
+  app-home,
+  app-accountingpage,
+  app-crmpage,
+  app-expensepage,
+  app-hrpage,
+  app-pospage,
+  app-procurementpage,
+  app-module-detail,
+  app-optima-xcloud,
+  app-pricing,
+  app-industrypage,
+  app-contactpage,
+  app-contact-us
+) :is(
+  .btn-primary,
+  .button-primary,
+  .cta-button,
+  .module-button-primary,
+  .module-button-secondary,
+  .cloud-button-primary,
+  .cloud-button-secondary,
+  .btn-secondary,
+  .button-outline,
+  .button-dark,
+  .comparison-cta
+):not(:disabled):hover,
+:where(
+  app-home,
+  app-accountingpage,
+  app-crmpage,
+  app-expensepage,
+  app-hrpage,
+  app-pospage,
+  app-procurementpage,
+  app-module-detail,
+  app-optima-xcloud,
+  app-pricing,
+  app-industrypage,
+  app-contactpage,
+  app-contact-us
+) :is(
+  a[class*="bg-[#2e6276]"],
+  button[class*="bg-[#2e6276]"],
+  a[class*="bg-[#2EB270]"],
+  button[class*="bg-[#2EB270]"]
+):not(:disabled):hover,
+:where(app-site-footer) .footer-contact:hover,
+:where(app-industrypage) .site-hero a[routerLink="/contact"]:hover,
+:where(app-contactpage) form button[type="submit"]:not(:disabled):hover,
+:where(
+  app-accountingpage,
+  app-crmpage,
+  app-expensepage,
+  app-hrpage,
+  app-pospage,
+  app-procurementpage
+) .product-hero a[href="#"]:hover {
+  border-color: var(--nav-cta-hover-background) !important;
+  color: var(--nav-cta-color) !important;
+  background-color: var(--nav-cta-hover-background) !important;
+  transform: translateY(-1px);
+}
+
+:where(
+  app-accountingpage,
+  app-crmpage,
+  app-expensepage,
+  app-hrpage,
+  app-pospage,
+  app-procurementpage,
+  app-module-detail,
+  app-optima-xcloud,
+  app-pricing,
+  app-industrypage,
+  app-contactpage,
+  app-blogpage,
+  app-forum-home,
+  app-forum-category,
+  app-forum-thread
+) .site-hero h1 {
+  color: var(--public-dark-text) !important;
+}
+
+:where(
+  app-accountingpage,
+  app-crmpage,
+  app-expensepage,
+  app-hrpage,
+  app-pospage,
+  app-procurementpage,
+  app-module-detail,
+  app-optima-xcloud,
+  app-pricing,
+  app-industrypage,
+  app-contactpage,
+  app-blogpage,
+  app-forum-home,
+  app-forum-category,
+  app-forum-thread
+) .site-hero p {
+  color: var(--public-dark-muted) !important;
+}
+
+:where(
+  app-accountingpage,
+  app-crmpage,
+  app-expensepage,
+  app-hrpage,
+  app-pospage,
+  app-procurementpage,
+  app-module-detail,
+  app-optima-xcloud,
+  app-pricing,
+  app-industrypage,
+  app-contactpage,
+  app-blogpage
+) .site-hero :is(
+  .module-eyebrow,
+  .cloud-eyebrow,
+  .eyebrow-text,
+  span.uppercase
+) {
+  color: var(--brand-accent) !important;
+}
+
+:where(
+  app-accountingpage,
+  app-crmpage,
+  app-expensepage,
+  app-hrpage,
+  app-pospage,
+  app-procurementpage
+) .product-hero > div > div:first-child span.text-gray-500 {
+  color: var(--brand-accent) !important;
+}
+
+:where(app-module-detail, app-optima-xcloud) .site-hero :is(
+  .module-breadcrumb,
+  .cloud-breadcrumbs
+) {
+  color: var(--public-dark-muted) !important;
+}
+
+:where(app-module-detail, app-optima-xcloud) .site-hero :is(
+  .module-breadcrumb a,
+  .cloud-breadcrumbs a
+) {
+  color: var(--public-dark-muted) !important;
+}
+
+:where(app-module-detail, app-optima-xcloud) .site-hero :is(
+  .module-breadcrumb [aria-current="page"],
+  .cloud-breadcrumbs [aria-current="page"]
+) {
+  color: var(--public-dark-text) !important;
+}
+
+:where(app-module-detail, app-optima-xcloud) .site-hero :is(
+  .module-breadcrumb a,
+  .cloud-breadcrumbs a
+):hover {
+  color: var(--brand-accent) !important;
 }

@@ -1,9 +1,9 @@
-<div class="flex max-h-screen h-screen overflow-hidden w-full">
+<div class="flex h-[calc(100dvh_-_var(--header-height))] max-h-[calc(100dvh_-_var(--header-height))] overflow-hidden w-full">
 
   <!-- ═══════════════════════════════════════════════════════
        LEFT PANEL — full-bleed image carousel
   ═══════════════════════════════════════════════════════ -->
-  <div class="relative h-screen w-[45%] hidden md:flex flex-col overflow-hidden">
+  <div class="relative h-full w-[45%] hidden md:flex flex-col overflow-hidden">
 
     <!-- Slide background images (cross-fade) -->
     <div
@@ -15,19 +15,6 @@
 
     <!-- Gradient: light at top (for logo legibility), dark at bottom (for text) -->
     <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-black/40"></div>
-
-    <!-- Logo -->
-    <div class="relative z-10 p-8">
-      <div class="flex items-center gap-2">
-        <div class="w-8 h-8 bg-white/20 rounded-lg flex items-center justify-center backdrop-blur-sm">
-          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-              d="M13 10V3L4 14h7v7l9-11h-7z"/>
-          </svg>
-        </div>
-        <span class="text-white font-bold text-lg tracking-tight">OptimaX</span>
-      </div>
-    </div>
 
     <!-- Spacer -->
     <div class="flex-1"></div>
@@ -68,14 +55,10 @@
   <!-- ═══════════════════════════════════════════════════════
        RIGHT PANEL
   ═══════════════════════════════════════════════════════ -->
-  <div class="bg-gray-50 h-screen w-full md:w-[55%] flex flex-col">
+  <div class="bg-gray-50 h-full w-full md:w-[55%] flex flex-col">
 
     <!-- Top bar: logo (mobile) + plan badge -->
     <div class="flex items-center justify-between px-6 pt-5 pb-0 flex-shrink-0">
-      <!-- Mobile logo only -->
-      <div class="md:hidden flex items-center gap-2">
-        <span class="text-customBlue font-bold text-lg">OptimaX</span>
-      </div>
       <div class="hidden md:block"></div>
 
       <!-- Plan badge -->

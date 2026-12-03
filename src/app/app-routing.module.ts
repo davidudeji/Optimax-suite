@@ -11,6 +11,7 @@ import { AccountingpageComponent } from './pages/accountingpage/accountingpage.c
 import { ProcurementpageComponent } from './pages/procurementpage/procurementpage.component';
 import { ExpensepageComponent } from './pages/expensepage/expensepage.component';
 import { CrmpageComponent } from './pages/crmpage/crmpage.component';
+import { ModuleDetailComponent } from './pages/module-detail/module-detail.component';
 import { BlogpageComponent } from './pages/blogpage/blogpage.component';
 import { BlogPostComponent } from './pages/blog-post/blog-post.component';
 import { BlogLoginComponent } from './pages/blog-login/blog-login.component';
@@ -25,10 +26,11 @@ import { ForumThreadComponent } from './pages/forum-thread/forum-thread.componen
 import { ForumNewThreadComponent } from './pages/forum-new-thread/forum-new-thread.component';
 import { ForumVerifyComponent } from './pages/forum-verify/forum-verify.component';
 import { OptimaXCloudComponent } from './pages/optima-xcloud/optima-xcloud.component';
-import { ModuleDetailComponent } from './pages/module-detail/module-detail.component';
 
 const routes: Routes = [
   { path: '', component: HomeComponent },
+  { path: 'get-started', component: OnboardingComponent },
+  { path: 'pricing', component: PricingComponent },
   { path: 'optima-xcloud', component: OptimaXCloudComponent, data: { cloudPage: 'overview' } },
   { path: 'optima-xcloud/platform', component: OptimaXCloudComponent, data: { cloudPage: 'platform' } },
   { path: 'optima-xcloud/integrations', component: OptimaXCloudComponent, data: { cloudPage: 'integrations' } },
@@ -36,8 +38,6 @@ const routes: Routes = [
   { path: 'optima-xcloud/migration', component: OptimaXCloudComponent, data: { cloudPage: 'migration' } },
   { path: 'optima-xcloud/pricing', component: OptimaXCloudComponent, data: { cloudPage: 'pricing' } },
   { path: 'optima-xcloud/documentation', component: OptimaXCloudComponent, data: { cloudPage: 'documentation' } },
-  { path: 'get-started', component: OnboardingComponent },
-  { path: 'pricing', component: PricingComponent },
 
   // Module pages
   { path: 'pos', component: PospageComponent },

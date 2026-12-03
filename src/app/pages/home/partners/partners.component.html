@@ -1,4 +1,4 @@
-<section class="partners-section" aria-labelledby="partners-title">
+<div class="partners-section">
   <div class="partners-container">
     <header class="partners-heading">
       <p class="partners-eyebrow">Trusted partners</p>
@@ -11,12 +11,19 @@
     <div
       class="partner-marquee"
       role="region"
-      aria-label="Trusted partners"
+      aria-label="Trusted partner logos"
       tabindex="0"
     >
       <div class="partner-track" aria-hidden="true">
-        <ul class="partner-list" *ngFor="let copy of partnerCopies">
-          <li class="partner-chip" *ngFor="let partner of partners">{{ partner }}</li>
+        <ul class="partner-list" *ngFor="let partnerCopy of partnerCopies">
+          <li class="partner-chip" *ngFor="let partner of partnerLogos">
+            <img
+              class="partner-logo"
+              [class.partner-logo--light]="partner.lightOnDark"
+              [src]="partner.src"
+              alt=""
+            />
+          </li>
         </ul>
       </div>
     </div>
@@ -24,4 +31,4 @@
       <li *ngFor="let partner of partners">{{ partner }}</li>
     </ul>
   </div>
-</section>
+</div>

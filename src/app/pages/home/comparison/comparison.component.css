@@ -5,12 +5,12 @@
 .comparison-section {
   contain: paint;
   overflow-x: clip;
-  padding: 92px 24px 88px;
+  padding: var(--public-section-space) var(--public-page-gutter);
   background: var(--brand-surface);
 }
 
 .comparison-container {
-  width: min(1280px, 100%);
+  width: min(var(--public-content-width-wide), 100%);
   margin-inline: auto;
 }
 
@@ -216,6 +216,137 @@
   outline-offset: 3px;
 }
 
+:host-context(.home-page) .comparison-section {
+  padding: 68px 24px 72px;
+  background: transparent;
+}
+
+:host-context(.home-page) .comparison-eyebrow,
+:host-context(.home-page) .comparison-status--supported {
+  color: var(--home-accent);
+}
+
+:host-context(.home-page) .comparison-heading h2,
+:host-context(.home-page) .comparison-table,
+:host-context(.home-page) .comparison-table .comparison-feature-heading {
+  color: var(--home-text);
+}
+
+:host-context(.home-page) .comparison-heading > p:last-child,
+:host-context(.home-page) .comparison-scroll-hint,
+:host-context(.home-page) .comparison-legend {
+  color: var(--home-muted);
+}
+
+:host-context(.home-page) .comparison-table-scroll {
+  border-color: var(--home-border);
+  background: var(--home-raised);
+  box-shadow: none;
+}
+
+:host-context(.home-page) .comparison-table th,
+:host-context(.home-page) .comparison-table td {
+  border-color: var(--home-border);
+}
+
+:host-context(.home-page) .comparison-table thead th {
+  color: var(--home-muted);
+  background: #101720;
+}
+
+:host-context(.home-page) .comparison-table thead .comparison-featured-column {
+  color: var(--home-text);
+  background: #173c3d;
+}
+
+:host-context(.home-page) .comparison-table tbody tr:hover {
+  background: rgba(255, 255, 255, .035);
+}
+
+:host-context(.home-page) .comparison-table tbody .comparison-featured-column {
+  background: rgba(54, 173, 163, .08);
+}
+
+:host-context(.home-page) .comparison-cta {
+  color: #07110f;
+  background: var(--home-accent);
+}
+
+:host-context(.home-page) .comparison-cta:hover {
+  background: #58c8bb;
+}
+
+:host-context(.home-page) .comparison-cta:focus-visible,
+:host-context(.home-page) .comparison-table-scroll:focus-visible {
+  outline-color: #82e1d6;
+}
+
+:host-context(.landing-section--light) .comparison-section {
+  color: #172b36;
+  background: transparent;
+}
+
+:host-context(.landing-section--light) .comparison-eyebrow,
+:host-context(.landing-section--light) .comparison-status--supported {
+  color: #087c70;
+}
+
+:host-context(.landing-section--light) .comparison-heading h2,
+:host-context(.landing-section--light) .comparison-table,
+:host-context(.landing-section--light) .comparison-table .comparison-feature-heading {
+  color: #172b36;
+}
+
+:host-context(.landing-section--light) .comparison-heading > p:last-child,
+:host-context(.landing-section--light) .comparison-scroll-hint,
+:host-context(.landing-section--light) .comparison-legend {
+  color: #526174;
+}
+
+:host-context(.landing-section--light) .comparison-table-scroll {
+  border-color: #dce5e8;
+  background: #fff;
+  box-shadow: 0 8px 26px rgba(23, 43, 54, .045);
+}
+
+:host-context(.landing-section--light) .comparison-table th,
+:host-context(.landing-section--light) .comparison-table td {
+  border-color: #edf1f3;
+}
+
+:host-context(.landing-section--light) .comparison-table thead th {
+  color: #526174;
+  background: #f7f9fa;
+}
+
+:host-context(.landing-section--light) .comparison-table thead .comparison-featured-column {
+  color: #fff;
+  background: var(--brand-blue);
+}
+
+:host-context(.landing-section--light) .comparison-table tbody tr:hover {
+  background: #e5f4f3;
+}
+
+:host-context(.landing-section--light) .comparison-table tbody .comparison-featured-column {
+  background: rgba(var(--brand-blue-rgb), .055);
+}
+
+:host-context(.landing-section--light) .comparison-cta {
+  color: #fff;
+  background: var(--brand-blue);
+}
+
+:host-context(.landing-section--light) .comparison-cta:hover {
+  color: #fff;
+  background: var(--brand-action-hover);
+}
+
+:host-context(.landing-section--light) .comparison-cta:focus-visible,
+:host-context(.landing-section--light) .comparison-table-scroll:focus-visible {
+  outline-color: #087c70;
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -238,6 +369,10 @@
 
   .comparison-cta {
     width: 100%;
+  }
+
+  :host-context(.home-page) .comparison-section {
+    padding: 54px 18px 58px;
   }
 }
 
