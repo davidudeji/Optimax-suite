@@ -6,22 +6,13 @@
   min-height: var(--header-height);
   color: var(--brand-white);
   border-color: rgba(255, 255, 255, .14) !important;
-  background: var(--brand-blue-deep) !important;
+  background: rgba(7, 7, 29, .82) !important;
   backdrop-filter: blur(18px);
   box-shadow: 0 1px 0 rgba(var(--brand-navy-rgb), .16);
 }
 
 :host .site-navigation.nav-scrolled {
-  background: var(--brand-blue-deep) !important;
   box-shadow: 0 8px 26px rgba(var(--brand-navy-rgb), .22);
-}
-
-:host .site-navigation:not(.nav-scrolled) {
-  color: var(--brand-white);
-  border-color: transparent !important;
-  background: linear-gradient(180deg, rgba(var(--brand-navy-rgb), .78), rgba(var(--brand-navy-rgb), .3)) !important;
-  backdrop-filter: blur(8px);
-  box-shadow: none;
 }
 
 :host .site-navigation > div:first-child {
@@ -42,24 +33,6 @@
   object-fit: contain;
   filter: drop-shadow(0 1px 0 #fff) drop-shadow(0 -1px 0 #fff)
     drop-shadow(1px 0 0 #fff) drop-shadow(-1px 0 0 #fff);
-}
-
-:host-context(.home-page) .site-navigation:not(.nav-scrolled) .navbar-dropdown-wrapper > li > button,
-:host-context(.home-page) .site-navigation:not(.nav-scrolled) .navbar-dropdown-wrapper > li > a {
-  color: rgba(255, 255, 255, .92);
-}
-
-:host-context(.home-page) .site-navigation:not(.nav-scrolled) .navbar-dropdown-wrapper > li > button:hover,
-:host-context(.home-page) .site-navigation:not(.nav-scrolled) .navbar-dropdown-wrapper > li > a:hover,
-:host-context(.home-page) .site-navigation:not(.nav-scrolled) .navbar-dropdown-wrapper > li > button[aria-expanded="true"] {
-  color: #fff;
-  background: rgba(255, 255, 255, .12);
-}
-
-:host-context(.home-page) .site-navigation:not(.nav-scrolled) > div:first-child > .mobile-menu-wrapper {
-  border-color: rgba(255, 255, 255, .35);
-  background: rgba(255, 255, 255, .1);
-  color: #fff;
 }
 
 :host .site-navigation .navbar-dropdown-wrapper > li > button,
@@ -104,18 +77,6 @@
   transform: translateY(-1px);
 }
 
-:host-context(.home-page) .site-navigation:not(.nav-scrolled) .nav-demo-btn,
-:host-context(.home-page) .site-navigation:not(.nav-scrolled) .nav-demo-btn:hover {
-  border-color: var(--brand-surface) !important;
-  color: var(--brand-text) !important;
-  background-color: var(--brand-surface) !important;
-}
-
-:host-context(.home-page) .site-navigation:not(.nav-scrolled) .nav-demo-btn:hover {
-  border-color: var(--brand-accent) !important;
-  background-color: var(--brand-accent) !important;
-}
-
 :host .site-navigation .mobile-menu-wrapper {
   border-color: rgba(255, 255, 255, .22);
   background: rgba(255, 255, 255, .06);
@@ -151,6 +112,8 @@
 
 :host .site-navigation > .mobile-menu-wrapper {
   border-radius: 0 0 12px 12px;
+  border-color: rgba(255, 255, 255, .14);
+  background: rgba(7, 7, 29, .96);
   box-shadow: 0 18px 34px rgba(var(--brand-navy-rgb), .1);
 }
 
@@ -164,6 +127,61 @@
   overscroll-behavior: contain;
 }
 
-:host-context(.home-page) .site-navigation + div {
-  height: 0 !important;
+:host .desktop-dropdown-panel > div {
+  border-color: rgba(255, 255, 255, .12);
+  color: var(--brand-white);
+  background: #10132b;
+}
+
+:host .desktop-dropdown-panel > div > div:first-child {
+  border-color: rgba(255, 255, 255, .1);
+  background: rgba(255, 255, 255, .05);
+}
+
+:host .desktop-dropdown-panel > div > div:first-child p:first-child,
+:host .desktop-dropdown-panel > div > div.border-t > a:first-child {
+  color: var(--brand-accent);
+}
+
+:host .desktop-dropdown-panel .text-gray-400 {
+  color: rgba(255, 255, 255, .52);
+}
+
+:host .desktop-dropdown-panel .text-gray-800 {
+  color: rgba(255, 255, 255, .94);
+}
+
+:host .desktop-dropdown-panel .text-gray-700 {
+  color: rgba(255, 255, 255, .82);
+}
+
+:host .desktop-dropdown-panel .text-gray-600 {
+  color: rgba(255, 255, 255, .68);
+}
+
+:host .desktop-dropdown-panel a.group:hover {
+  color: var(--brand-white);
+  background: rgba(255, 255, 255, .08);
+}
+
+:host .desktop-dropdown-panel a.router-link-active {
+  color: var(--brand-accent);
+  background: rgba(var(--brand-teal-rgb), .14);
+}
+
+:host .desktop-dropdown-panel a:focus-visible {
+  outline: 3px solid var(--brand-accent);
+  outline-offset: 2px;
+}
+
+:host .desktop-dropdown-panel svg {
+  color: var(--brand-accent);
+}
+
+:host .navigation-spacer {
+  height: var(--header-height);
+}
+
+:host .navigation-spacer--home {
+  height: 0;
 }

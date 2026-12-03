@@ -7,13 +7,14 @@ its implementation status.
 
 The goal is to give the landing page a dark, polished visual direction inspired
 by the supplied Native Teams reference while organizing the homepage into
-exactly six top-level content sections.
+exactly six top-level content sections. The shared navbar and footer should
+also use this dark visual treatment consistently across every page.
 
 The six-section count applies to content inside the homepage `<main>`. The
-global navigation and footer are outside that count. This specification scopes
-the dark redesign to the homepage and its presentation of the shared
-navigation. Other routes should retain their current appearance unless a
-separate site-wide dark-theme scope is approved.
+global navigation and footer are outside that count. Dark styling applies to
+the homepage content and to the shared navbar and footer on all routes.
+Other route content should retain its current appearance unless a separate
+site-wide page-theme scope is approved.
 
 ## Research and current state
 
@@ -45,6 +46,7 @@ separate site-wide dark-theme scope is approved.
 4. Consolidate the existing homepage into exactly six top-level content
    sections without losing useful content, routes, or interactions.
 5. Preserve responsive behavior, accessibility, and existing Angular patterns.
+6. Keep the shared navbar and footer visually consistent on every route.
 
 ## Visual direction
 
@@ -63,9 +65,13 @@ separate site-wide dark-theme scope is approved.
 
 ### Header and hero
 
-- Give the homepage navigation a consistently dark, legible treatment over
-  and adjacent to the hero, with a subtle divider and one prominent conversion
-  action.
+- Use the same shared navbar on every route. Give it a dark navy, translucent
+  treatment like the supplied OptimaX screenshot, with a subtle divider and
+  one prominent conversion action. Keep it translucent while scrolling; do
+  not switch to a solid or light scrolled state. Maintain legibility over
+  different page content using sufficient tint, contrast, and backdrop blur.
+- Use the same shared footer on every route, with the hero's dark palette,
+  consistent text and link contrast, and no route-specific light variant.
 - Retain the current dashboard preview carousel as the primary hero visual.
   Keep the headline, supporting proposition, and primary demo action easy to
   scan.
@@ -134,14 +140,15 @@ top-level content sections. Use appropriate internal elements such as
 
 ## Implementation plan
 
-1. Confirm this homepage-only scope and reconcile the earlier light-mode brief.
-2. Define a small set of homepage-scoped dark surface, text, border, accent,
-   and interaction tokens. Avoid changing global page tokens in a way that
-   unintentionally darkens unrelated routes.
+1. Confirm the homepage-content scope, shared shell scope across all routes,
+   and reconcile the earlier light-mode brief.
+2. Define shared dark surface, text, border, accent, and interaction tokens
+   for the navbar and footer, plus homepage-scoped tokens for page content.
+   Avoid unintentionally darkening unrelated route content.
 3. Restructure the homepage template into the six content sections, retaining
    component behavior, links, IDs, and accessible names.
-4. Apply the dark visual treatment to the homepage sections and the shared
-   navigation as presented there. Keep other route experiences unchanged.
+4. Apply the dark visual treatment to the homepage sections and to the shared
+   navbar and footer on every route. Keep non-homepage route content unchanged.
 5. Review and refine responsive layouts, contrast, content hierarchy, and
    motion preferences.
 6. Run the existing Angular build and focused tests, then verify the homepage
@@ -156,6 +163,10 @@ top-level content sections. Use appropriate internal elements such as
   conversion links.
 - The dark visual treatment is cohesive, uses OptimaX branding, and does not
   unintentionally change the appearance of unrelated routes.
+- The shared navbar and footer use the same dark theme on every route.
+- The navbar remains dark and translucent while scrolling, without switching
+  to an opaque or light background; its links, dropdowns, and CTA remain
+  readable and keyboard-accessible over page content.
 - The hero prioritizes the product proposition, dashboard visual, and clear
   next action.
 - The trusted-logo strip uses partner logo images with a muted,
@@ -244,3 +255,64 @@ implementation environment.
 - The focused partner-component test is blocked by the existing
   `OpenaiService`/`OpenAIService` import mismatch in
   `src/app/openai.service.spec.ts`; the unrelated spec was not changed.
+
+## Follow-up specification — shared dark navbar and footer
+
+**Status: implemented — 2026-12-03.**
+
+Apply the hero's deep navy/charcoal palette to the shared navbar and footer on
+every route, including the homepage and internal pages. These are shared site
+shell elements, not additional homepage content sections. Keep other route
+content and its existing theme unchanged.
+
+The navbar must remain fixed or sticky according to its existing behavior and
+retain a dark, translucent background both at the top of the page and while
+scrolling. Do not replace it with an opaque or light "scrolled" state. Use a
+subtle tint/backdrop blur and divider so underlying content is visible without
+sacrificing text, dropdown, focus, or CTA contrast. Keep its logo, navigation
+items, dropdown behavior, responsive menu, and conversion action functional.
+
+Use one shared navbar/footer style across routes rather than route-specific
+copies or homepage-only overrides. The footer should keep its existing
+content and links while using the same dark surface and accessible contrast
+on every page. Route changes must not cause a flash of a differently styled
+navbar or footer.
+
+### Implementation update
+
+The navbar now renders once in the application shell for all routes, and
+route-level duplicates have been removed. The shared footer was already
+mounted at the application root and remains unchanged. The navbar uses a
+consistent translucent deep-navy background and blur at the top and during
+scrolling; its dropdown surfaces use dark panels with readable text and
+teal focus/active accents. Navigation menus close on route changes. A
+homepage-only spacer rule preserves the hero-under-navbar composition, while
+other routes retain space for the fixed navbar. Onboarding now fits below the
+shared navbar.
+
+### Verification
+
+- Production Angular build passed; existing optional-chain warnings remain in
+  blog and forum templates.
+- Static verification confirms the application shell owns the navbar and
+  footer, with no route-template navbar duplicates.
+- Browser verification on the homepage, pricing page, and onboarding route
+  confirmed one navbar and one footer per route, matching deep-navy footer
+  surfaces, the same translucent navbar background before and after scrolling,
+  no horizontal overflow at tested desktop/mobile widths, and six homepage
+  content sections.
+- Focused navigation tests could not execute because the existing
+  `src/app/openai.service.spec.ts` imports `OpenaiService`, while the service
+  exports `OpenAIService`.
+
+### Acceptance criteria
+
+- Every route renders the same dark-themed shared navbar and footer.
+- The navbar stays translucent while scrolling and its content remains
+  legible over both dark and light page content.
+- Existing navigation, dropdown, mobile-menu, footer-link, and CTA behavior
+  remains intact.
+- Shared shell changes do not unintentionally darken non-homepage page
+  content, and the homepage still contains exactly six top-level sections.
+- Verify the shared shell at mobile, tablet, and desktop widths, including
+  route changes and scroll states.

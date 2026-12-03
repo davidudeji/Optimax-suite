@@ -281,6 +281,72 @@
   outline-color: #82e1d6;
 }
 
+:host-context(.landing-section--light) .comparison-section {
+  color: #172b36;
+  background: transparent;
+}
+
+:host-context(.landing-section--light) .comparison-eyebrow,
+:host-context(.landing-section--light) .comparison-status--supported {
+  color: #087c70;
+}
+
+:host-context(.landing-section--light) .comparison-heading h2,
+:host-context(.landing-section--light) .comparison-table,
+:host-context(.landing-section--light) .comparison-table .comparison-feature-heading {
+  color: #172b36;
+}
+
+:host-context(.landing-section--light) .comparison-heading > p:last-child,
+:host-context(.landing-section--light) .comparison-scroll-hint,
+:host-context(.landing-section--light) .comparison-legend {
+  color: #526174;
+}
+
+:host-context(.landing-section--light) .comparison-table-scroll {
+  border-color: #dce5e8;
+  background: #fff;
+  box-shadow: 0 8px 26px rgba(23, 43, 54, .045);
+}
+
+:host-context(.landing-section--light) .comparison-table th,
+:host-context(.landing-section--light) .comparison-table td {
+  border-color: #edf1f3;
+}
+
+:host-context(.landing-section--light) .comparison-table thead th {
+  color: #526174;
+  background: #f7f9fa;
+}
+
+:host-context(.landing-section--light) .comparison-table thead .comparison-featured-column {
+  color: #fff;
+  background: var(--brand-blue);
+}
+
+:host-context(.landing-section--light) .comparison-table tbody tr:hover {
+  background: #e5f4f3;
+}
+
+:host-context(.landing-section--light) .comparison-table tbody .comparison-featured-column {
+  background: rgba(var(--brand-blue-rgb), .055);
+}
+
+:host-context(.landing-section--light) .comparison-cta {
+  color: #fff;
+  background: var(--brand-blue);
+}
+
+:host-context(.landing-section--light) .comparison-cta:hover {
+  color: #fff;
+  background: var(--brand-action-hover);
+}
+
+:host-context(.landing-section--light) .comparison-cta:focus-visible,
+:host-context(.landing-section--light) .comparison-table-scroll:focus-visible {
+  outline-color: #087c70;
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;

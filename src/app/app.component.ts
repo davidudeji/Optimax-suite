@@ -19,6 +19,7 @@ import { filter } from 'rxjs';
 })
 export class AppComponent {
   title = 'landingpageOpti';
+  isHomeRoute = false;
   private wasOnCloudPage = false;
 
   constructor(
@@ -29,10 +30,18 @@ export class AppComponent {
     @Inject(DOCUMENT) document: Document
   ) {
     tawkService.initialize();
+    const initialPath = (
+      document.defaultView?.location.pathname ?? router.url
+    )
+      .split(/[?#]/)[0]
+      .replace(/\/+$/, '');
+    this.isHomeRoute = initialPath.length === 0;
+
     router.events
       .pipe(filter((event): event is NavigationEnd => event instanceof NavigationEnd))
       .subscribe((event) => {
         const path = event.urlAfterRedirects.split(/[?#]/)[0].replace(/\/+$/, '');
+        this.isHomeRoute = path.length === 0;
         const isCloudPage = path === '/optima-xcloud' || path.startsWith('/optima-xcloud/');
         if (this.wasOnCloudPage && !isCloudPage) {
           const title = 'Optimax ERP | One platform for your business';

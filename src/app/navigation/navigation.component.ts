@@ -1,4 +1,6 @@
-import { Component, HostListener, Renderer2 } from '@angular/core';
+import { Component, HostListener, Input } from '@angular/core';
+import { NavigationEnd, Router } from '@angular/router';
+import { filter } from 'rxjs';
 
 type DropdownName = 'products' | 'industries' | 'cloud';
 
@@ -8,6 +10,8 @@ type DropdownName = 'products' | 'industries' | 'cloud';
   styleUrls: ['./navigation.component.css'],
 })
 export class NavigationComponent {
+  @Input() isHomepage = false;
+
   isScrolled = false;
   activeDropdown: DropdownName | null = null;
   private pinnedDropdown: DropdownName | null = null;
@@ -141,7 +145,11 @@ export class NavigationComponent {
     },
   ];
 
-  ngOnInit() {}
+  constructor(router: Router) {
+    router.events
+      .pipe(filter((event): event is NavigationEnd => event instanceof NavigationEnd))
+      .subscribe(() => this.closeMenus());
+  }
 
   @HostListener('window:scroll')
   onScroll() {

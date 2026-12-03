@@ -1,19 +1,34 @@
+import { CommonModule } from '@angular/common';
+import { Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { Router } from '@angular/router';
+import { RouterTestingModule } from '@angular/router/testing';
 
 import { NavigationComponent } from './navigation.component';
+
+@Component({ template: '' })
+class TestRouteComponent {}
 
 describe('NavigationComponent', () => {
   let component: NavigationComponent;
   let fixture: ComponentFixture<NavigationComponent>;
+  let router: Router;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [NavigationComponent]
+      declarations: [NavigationComponent, TestRouteComponent],
+      imports: [
+        CommonModule,
+        RouterTestingModule.withRoutes([
+          { path: 'pricing', component: TestRouteComponent },
+        ]),
+      ],
     })
     .compileComponents();
     
     fixture = TestBed.createComponent(NavigationComponent);
     component = fixture.componentInstance;
+    router = TestBed.inject(Router);
     fixture.detectChanges();
   });
 
@@ -43,5 +58,13 @@ describe('NavigationComponent', () => {
     component.toggleDropdown('industries');
 
     expect(component.activeDropdown).toBe('industries');
+  });
+
+  it('closes open menus when the route changes', async () => {
+    component.toggleDropdown('products');
+
+    await router.navigateByUrl('/pricing');
+
+    expect(component.activeDropdown).toBeNull();
   });
 });
