@@ -8,7 +8,7 @@
 @tailwind utilities;
 
 :root {
-  --color-primary-navy: #121358;
+  --color-primary-navy: #07071d;
   --color-page: #F3F6FB;
   --color-interactive: #232F72;
   --color-sea: #2F578A;
@@ -479,11 +479,11 @@ textarea::placeholder {
   color: var(--brand-muted);
 }
 
-:where(app-root > :not(router-outlet):not(app-site-footer) section:nth-of-type(even):not([class*="hero"]):not([class*="banner"]):not([class*="header"]):not([class*="cta"]):not([class*="dark"]):not([class*="challenge"]):not([class*="promo"]):not([class*="footer"]):not([class*="bg-gradient"]):not([class*="bg-[#272725]" i]):not([class*="bg-[#2e6276]" i]):not([class*="bg-[#0b1b33]" i]):not([class*="bg-[#0f4350]" i]):not([class*="text-white"]):not([style*="background"])) {
+:where(app-root > :not(router-outlet):not(app-site-footer) section:nth-of-type(even):not([class*="hero"]):not([class*="banner"]):not([class*="header"]):not([class*="cta"]):not([class*="dark"]):not([class*="challenge"]):not([class*="promo"]):not([class*="footer"]):not([class*="landing-"]):not([class~="benefits-section"]):not([class*="bg-gradient"]):not([class*="bg-[#272725]" i]):not([class*="bg-[#2e6276]" i]):not([class*="bg-[#0b1b33]" i]):not([class*="bg-[#0f4350]" i]):not([class*="text-white"]):not([style*="background"])) {
   background-color: var(--brand-surface) !important;
 }
 
-:where(app-root > :not(router-outlet):not(app-site-footer) section:nth-of-type(odd):not(:first-of-type):not([class*="hero"]):not([class*="banner"]):not([class*="header"]):not([class*="cta"]):not([class*="dark"]):not([class*="challenge"]):not([class*="promo"]):not([class*="footer"]):not([class*="bg-gradient"]):not([class*="bg-[#272725]" i]):not([class*="bg-[#2e6276]" i]):not([class*="bg-[#0b1b33]" i]):not([class*="bg-[#0f4350]" i]):not([class*="text-white"]):not([style*="background"])) {
+:where(app-root > :not(router-outlet):not(app-site-footer) section:nth-of-type(odd):not(:first-of-type):not([class*="hero"]):not([class*="banner"]):not([class*="header"]):not([class*="cta"]):not([class*="dark"]):not([class*="challenge"]):not([class*="promo"]):not([class*="footer"]):not([class*="landing-"]):not([class~="benefits-section"]):not([class*="bg-gradient"]):not([class*="bg-[#272725]" i]):not([class*="bg-[#2e6276]" i]):not([class*="bg-[#0b1b33]" i]):not([class*="bg-[#0f4350]" i]):not([class*="text-white"]):not([style*="background"])) {
   background-color: var(--brand-white) !important;
 }
 

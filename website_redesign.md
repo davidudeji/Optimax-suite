@@ -1,463 +1,246 @@
-# OPTIMAX SUITES — COMPLETE WEBSITE REDESIGN SPECIFICATION
+# OptimaX Landing Page Redesign Specification
 
-## 1. PROJECT OBJECTIVE
+## Status and scope
 
-Perform a complete visual and user experience transformation of the existing Optimax Suites website.
+This document defines the redesign of the OptimaX Suites homepage and records
+its implementation status.
 
-**Primary design inspiration:** https://www.genesisfxmarkets.com/
+The goal is to give the landing page a dark, polished visual direction inspired
+by the supplied Native Teams reference while organizing the homepage into
+exactly six top-level content sections.
 
-**Visual reference:** The attached/generated Optimax dark fintech-inspired landing page image.
+The six-section count applies to content inside the homepage `<main>`. The
+global navigation and footer are outside that count. This specification scopes
+the dark redesign to the homepage and its presentation of the shared
+navigation. Other routes should retain their current appearance unless a
+separate site-wide dark-theme scope is approved.
 
-The objective is to adopt the premium visual language, immersive hero experience, glowing teal elements, sophisticated navigation, glassmorphism, dashboard showcases, and smooth interactions demonstrated by the reference.
+## Research and current state
 
-However, Optimax must retain its identity as a professional enterprise software and ERP company.
+- The reference screenshot uses a near-black navigation and hero, bright
+  headline emphasis, a strong hero visual, clear calls to action, and a compact
+  trust strip. These are visual principles to adapt, not elements to copy.
+- Preserve OptimaX branding, its existing teal accent, and its own product
+  screenshots. Do not copy Native Teams’ logo, pink brand color, imagery,
+  wording, or claims.
+- The current homepage already has a darkened hero and dashboard carousel, but
+  most later sections use light surfaces. Its styles are primarily in
+  `src/app/pages/home.component.css`, while shared design tokens are in
+  `src/styles.css`.
+- The existing landing page contains approximately 14 major content blocks:
+  the hero, partner logos, counters, benefits, ecosystem, challenges, showcase,
+  comparison, testimonials, industries, pricing, resources, principles, and
+  final CTA. Several blocks are rendered by child components.
+- The existing `landingpage.md` brief specifies a light-mode direction. This
+  request supersedes that direction for the homepage; update the brief if it is
+  still intended to govern future implementation.
 
-This is a redesign, NOT a website rebuild from scratch.
+## Design goals
 
-### The most important requirement
+1. Make the homepage feel like one coherent, premium OptimaX experience.
+2. Use dark surfaces to improve focus and product-image prominence, not as a
+   blanket inversion that reduces readability.
+3. Present the business proposition and product capabilities in a clear
+   progression from discovery to evaluation to action.
+4. Consolidate the existing homepage into exactly six top-level content
+   sections without losing useful content, routes, or interactions.
+5. Preserve responsive behavior, accessibility, and existing Angular patterns.
 
-PRESERVE 100% OF EXISTING WEBSITE CONTENT AND FUNCTIONALITY.
+## Visual direction
 
-Do not delete, simplify, replace, hide, or silently rewrite existing content, pages, sections, features, routes, integrations, or functionality.
+### Palette and surfaces
 
-Improve how the existing content is presented.
+- Use deep navy or charcoal for the page background, with a small number of
+  subtly differentiated dark panel surfaces.
+- Retain the approved OptimaX teal (`#36ADA3`) as the primary accent. Use it
+  selectively for emphasis, interactions, focus states, and CTA treatment.
+- Use high-contrast near-white headings and clearly legible muted text for
+  secondary copy.
+- Use subtle borders and restrained shadows to separate content. Avoid
+  excessive gradients, glowing effects, or decorative cards without a purpose.
+- Verify text, button, focus, and disabled-state contrast; do not assume that a
+  color combination is accessible based on appearance alone.
 
----
+### Header and hero
 
-## 2. MANDATORY FIRST STEP: AUDIT THE EXISTING WEBSITE
+- Give the homepage navigation a consistently dark, legible treatment over
+  and adjacent to the hero, with a subtle divider and one prominent conversion
+  action.
+- Retain the current dashboard preview carousel as the primary hero visual.
+  Keep the headline, supporting proposition, and primary demo action easy to
+  scan.
+- Use one primary CTA and one secondary path at most. Keep visible keyboard
+  focus and touch-friendly targets.
+- The Native Teams reference’s split composition and trust-strip placement may
+  inform hierarchy, but OptimaX’s own product identity and claims remain the
+  source of truth.
+- Present the trusted-logo strip immediately after the hero, using the
+  approved partner logo image assets rather than text substitutes. Use a
+  muted, semi-transparent treatment on a dark translucent surface so the
+  logos read as understated proof, similar in hierarchy to the reference.
+- Make the logo track full-bleed across the viewport, not constrained by the
+  centered page-content container, and continuously slide it horizontally
+  across the full screen width. Loop seamlessly without blank gaps or
+  horizontal page overflow. Keep any trust statement or metrics separate
+  from the moving track and show them only when verified.
+- On reduced-motion preferences, stop the animation and show a static,
+  responsive logo row. Provide meaningful accessible names for the logos and
+  ensure any duplicated images used for a seamless loop are hidden from
+  assistive technology.
 
-Before modifying any code:
+## Required six-section information architecture
 
-1. Inspect the entire existing project and understand its architecture.
-2. Identify the frontend framework, routing system, styling approach, reusable components, and dependencies.
-3. Inspect every existing website route.
-4. Inventory every page section, heading, paragraph, image, CTA, navigation item, form, and interactive component.
-5. Identify all existing animations, integrations, external links, and functional interactions.
-6. Identify inconsistent branding, spacing, typography, layouts, and responsive issues.
-7. Record all existing content and functionality before making changes.
-
-Create an internal page inventory and use it as a preservation checklist.
-
-Do not start by replacing the homepage or creating a new design system without understanding the existing implementation.
-
----
-
-## 3. DESIGN DIRECTION
-
-### Design concept: Premium Dark Enterprise
-
-Create a sophisticated enterprise SaaS aesthetic inspired by GenesisFX.
-
-The design should communicate:
-
-- Enterprise credibility.
-- Technological innovation.
-- Business intelligence.
-- Operational efficiency.
-- Security and reliability.
-- A connected business ecosystem.
-
-### Visual characteristics
-
-- Deep midnight navy backgrounds.
-- Near-black premium surfaces.
-- Emerald and cyan illumination.
-- Subtle glowing borders.
-- Translucent glass navigation.
-- Fine ambient particles.
-- Large editorial typography.
-- Spacious layouts.
-- Refined dashboard previews.
-- Smooth, purposeful motion.
-
-Avoid making Optimax look like a cryptocurrency exchange, forex broker, gaming platform, or generic AI startup.
-
-The result must clearly communicate enterprise software.
-
----
-
-## 4. BRAND DESIGN SYSTEM
-
-Preserve Optimax's existing brand identity and logo.
-
-### Colour palette
-
-Use these as the initial design tokens:
-
-| Token | Colour | Purpose |
+| # | Section | Content to consolidate |
 |---|---|---|
-| Primary background | #06111F | Main dark background |
-| Secondary background | #0B1B33 | Sections and navigation |
-| Surface | #10243A | Cards and panels |
-| Elevated surface | #142D43 | Interactive surfaces |
-| Primary accent | #00D6B2 | Primary actions and highlights |
-| Secondary accent | #00B8D9 | Technology highlights |
-| Primary text | #F5F8FC | Headlines and important content |
-| Secondary text | #A7B5C5 | Supporting content |
-| Border | rgba(255,255,255,0.10) | Subtle separators |
-| Success | #19C995 | Positive indicators |
-
-Do not introduce unrelated accent colours.
-
-Use gradients sparingly. Teal illumination should be intentional, not applied to every element.
-
-### Typography
-
-Use a modern professional sans-serif typeface.
-
-Recommended:
-- Inter
-- Geist
-- Manrope
-
-Typography hierarchy:
-
-- Hero heading: Large, bold, responsive.
-- Section heading: Clear and confident.
-- Subheading: Medium weight.
-- Body: Comfortable line height and readable contrast.
-- Metadata: Small but accessible.
-
-Avoid excessively small text.
-
----
-
-## 5. GLOBAL NAVIGATION REDESIGN
-
-Transform the existing navigation into a premium floating navigation system inspired by the GenesisFX reference.
-
-### Requirements
-
-- Transparent or translucent background.
-- Subtle backdrop blur.
-- Rounded container.
-- Fine border.
-- Optimax logo on the left.
-- Existing navigation links preserved.
-- Existing dropdown functionality preserved.
-- Primary CTA visually emphasized.
-- Smooth hover and active states.
-
-### Navigation behaviour
-
-- Sticky navigation when scrolling.
-- Background becomes more opaque when scrolling.
-- Dropdowns open smoothly.
-- Dropdowns support keyboard navigation.
-- Mobile navigation uses an accessible collapsible menu.
-- No existing navigation route may be removed.
-
-Do not invent new navigation categories when existing ones already serve the purpose.
-
----
-
-## 6. HOMEPAGE REDESIGN
-
-### A. Hero section
-
-Create an immersive, high-impact hero experience.
-
-Use:
-- Deep navy/black background.
-- Subtle animated particles.
-- Teal digital illumination.
-- Abstract orbital or interconnected network elements.
-- Large, confident headline.
-- Supporting text.
-- Primary and secondary CTAs.
-- Optimax product/dashboard preview.
-
-The hero should immediately communicate what Optimax does.
-
-Do not copy GenesisFX's trading copy or trading terminology.
-
-Preserve the existing Optimax headline, supporting copy, and CTAs. Improve their layout and presentation without changing their meaning.
-
-### B. Hero animation
-
-Implement a coordinated entrance sequence:
-
-1. Navigation appears smoothly.
-2. Small introductory label fades in.
-3. Main heading reveals from left or fades upward.
-4. Supporting text appears.
-5. CTA buttons animate into position.
-6. Dashboard/product preview reveals with a subtle upward movement.
-7. Background particles continue moving slowly.
-
-Animations must not delay content accessibility or make the website feel slow.
-
-### C. Product/dashboard showcase
-
-This is a major visual component.
-
-Showcase the actual Optimax platform using available screenshots, product images, or existing interface assets.
-
-Requirements:
-- Large product preview.
-- Rounded dark container.
-- Teal border illumination.
-- Subtle shadow.
-- Optional floating interface elements.
-- Responsive scaling.
-- Subtle hover depth.
-
-Never fabricate actual software screenshots or pretend a static mockup is a working product.
-
----
-
-## 7. ERP MODULE SHOWCASE
-
-Preserve every existing Optimax module and its associated content.
-
-The platform includes modules such as:
-
-- Finance
-- Commerce
-- Inventory
-- Personnel / HR
-- POS
-- CRM
-- Expenses
-- Supply Chain
-- Settings
-
-Use the modules that actually exist in the current website. Do not introduce or remove modules simply because they appear in this specification.
-
-### Design approach
-
-Create an interconnected product ecosystem.
-
-Each module should have:
-
-- Relevant existing image or screenshot.
-- Module name.
-- Existing description.
-- Existing features.
-- Existing CTA.
-- Clear visual hierarchy.
-
-### Visual treatment
-
-Use a sophisticated product showcase rather than generic repetitive cards.
-
-Possible layouts:
-- Horizontal module showcases.
-- Asymmetric image-and-content layouts.
-- Interactive module selectors.
-- Connected ecosystem diagrams.
-- Subtle hover transitions.
-
-Use consistent spacing and component styling.
-
-If the current website uses a central Optimax ecosystem graphic, preserve its concept and improve its presentation.
-
----
-
-## 8. CONTENT AND FEATURE SECTIONS
-
-Redesign all existing homepage sections.
-
-Preserve the current content, including where applicable:
-
-- Company introduction.
-- Platform overview.
-- Product features.
-- ERP modules.
-- Benefits.
-- Business solutions.
-- Industry applications.
-- Platform capabilities.
-- Integrations.
-- Testimonials.
-- Statistics.
-- Pricing.
-- FAQs.
-- Contact information.
-- Calls to action.
-- Footer.
-
-These are examples of content categories to audit, not permission to invent or delete sections.
-
-### Presentation improvements
-
-- Establish clear section hierarchy.
-- Improve content width and alignment.
-- Use consistent vertical spacing.
-- Introduce subtle section transitions.
-- Use product imagery where relevant.
-- Highlight important information.
-- Avoid unnecessary decorative cards.
-- Ensure supporting text remains readable.
-
-Do not create fake testimonials, customer logos, statistics, or performance claims.
-
----
-
-## 9. INNER PAGE REDESIGN
-
-The visual transformation must extend beyond the homepage.
-
-Inspect and redesign every existing route, including product pages, module pages, company pages, pricing pages, contact pages, and other existing routes.
-
-Every page must share:
-
-- Consistent navigation.
-- Consistent typography.
-- Consistent colours.
-- Consistent buttons.
-- Consistent spacing.
-- Consistent footer.
-- Consistent responsive behaviour.
-- Consistent animation principles.
-
-Each page should have a layout appropriate to its content.
-
-Do not force every page into the same template.
-
-Existing page content must remain intact.
-
----
-
-## 10. BUTTONS AND INTERACTIVE ELEMENTS
-
-Create a unified interaction system.
-
-### Primary buttons
-
-- Teal or emerald background.
-- Dark readable text where appropriate.
-- Rounded pill or moderately rounded corners.
-- Subtle glow.
-- Smooth hover transition.
-
-### Secondary buttons
-
-- Transparent dark surface.
-- Fine border.
-- White text.
-- Subtle hover illumination.
-
-### Interaction states
-
-Implement:
-- Default.
-- Hover.
-- Focus.
-- Active.
-- Disabled.
-- Loading.
-
-All buttons must preserve their original actions.
-
-Do not replace working links with decorative buttons.
-
----
-
-## 11. MOTION AND ANIMATION
-
-Use Framer Motion if it is already installed or can be introduced without disrupting the project architecture.
-
-Recommended motion:
-
-- Scroll-triggered reveals.
-- Smooth fade and slide transitions.
-- Subtle background particles.
-- Dashboard parallax.
-- Navigation transitions.
-- Button hover illumination.
-- Product showcase transitions.
-- Dropdown animations.
-
-Performance requirements:
-
-- Prefer transform and opacity animations.
-- Avoid unnecessary continuous animations.
-- Avoid excessive blur filters.
-- Avoid large numbers of animated DOM elements.
-- Support prefers-reduced-motion.
-- Ensure mobile performance remains smooth.
-
-Animations should enhance understanding, not compete with content.
-
----
-
-## 12. RESPONSIVE DESIGN
-
-The website must work correctly on:
-
-- Large desktop screens.
-- Standard desktop screens.
-- Tablets.
-- Mobile phones.
-
-### Desktop
-
-Use spacious layouts, immersive backgrounds, large typography, and detailed product previews.
-
-### Tablet
-
-Adapt columns, navigation, image proportions, and section spacing.
-
-### Mobile
-
-- Replace desktop navigation with mobile navigation.
-- Reduce headline sizes appropriately.
-- Stack multi-column sections.
-- Make CTAs easy to tap.
-- Prevent horizontal overflow.
-- Simplify particle effects.
-- Scale dashboard previews appropriately.
-- Maintain readable body text.
-
-Do not simply shrink the desktop layout.
-
----
-
-## 13. TECHNICAL IMPLEMENTATION RULES
-
-1. Work with the existing technology stack.
-2. Do not migrate frameworks unnecessarily.
-3. Preserve the current routing architecture.
-4. Reuse existing components where appropriate.
-5. Build reusable design-system components.
-6. Avoid unnecessary dependencies.
-7. Keep components maintainable.
-8. Avoid duplicated styling.
-9. Preserve existing API integrations.
-10. Preserve existing form submissions and validation.
-11. Preserve SEO metadata and page titles.
-12. Preserve accessibility.
-13. Optimise images and fonts.
-14. Avoid layout shifts.
-15. Do not introduce hydration or console errors.
-
-Create reusable components for:
-- Navigation.
-- Dropdown menus.
-- Buttons.
-- Section headings.
-- Product showcases.
-- Module presentations.
-- Feature layouts.
-- CTA sections.
-- Footer.
-
-Do not create unnecessary abstractions.
-
----
-
-## 14. CONTENT PRESERVATION AND REGRESSION PROTECTION
-
-This is a non-negotiable requirement.
-
-Before implementation, record the existing website's content and functionality.
-
-After implementation, compare the redesigned website against the original.
-
-Verify:
-
-- Every original page still exists.
-- Every original section remains represented.
-- Every heading and paragraph is preserved.
-- All existing images and
+| 1 | **Hero and trust** | Current hero, partner logos, and counters. Keep the product dashboard, concise value proposition, demo CTA, and verified trust indicators together. Render partner logo images in a muted, semi-transparent, full-viewport-width marquee directly after the hero. |
+| 2 | **The problem OptimaX solves** | “Get to know OptimaX” introduction and the challenge/outcome rows. State the value proposition once, then connect common operational problems to their corresponding outcomes. |
+| 3 | **One connected platform** | Feature carousel and ecosystem visualization. Present the eight modules as one organized platform showcase, with concise capability descriptions and existing module links. |
+| 4 | **See the product and evaluate fit** | Product video preview and comparison content. Lead with the demonstration and present the comparison in a compact, readable form, retaining access to the full information. |
+| 5 | **Built for your business** | Industry mosaic, relevant business principles, and customer proof. Keep industry links useful and include testimonials or numerical claims only when verified and approved. |
+| 6 | **Explore and take the next step** | Pricing entry point, selected resource links, and final CTA. Organize these as clear paths for visitors who are ready to compare plans, learn more, or speak with the team. |
+
+The six sections should be semantic content groups with a clear heading
+hierarchy. Partner, counter, comparison, and testimonial components may remain
+reusable components, but their wrappers must not introduce additional
+top-level content sections. Use appropriate internal elements such as
+`div`, `article`, or `aside` where a separate section landmark is not needed.
+
+## Content and functionality requirements
+
+- Preserve the current homepage’s meaningful copy, product information,
+  industry links, pricing and resource destinations, and final conversion
+  actions. Consolidate and edit for clarity rather than silently dropping
+  content.
+- Preserve existing Angular routing and meaningful homepage anchors, updating
+  anchor targets as sections are reorganized.
+- Preserve the dashboard and benefits carousels, video-preview behavior,
+  featured-resource data, and module links.
+- Retarget or remove scroll/reveal observers when their current section
+  elements move; avoid observers pointing at removed or inappropriate targets.
+- Verify customer testimonials, review counts, ratings, partner marks, and
+  other proof claims before highlighting them. Do not present unverified
+  statements as confirmed evidence.
+- Continue to use real OptimaX product imagery where available; do not replace
+  the dashboard preview with generic imagery just to imitate the reference.
+- Use approved partner logo image assets in the trust strip. Preserve their
+  aspect ratios and recognizable shapes; do not recreate or substitute logos
+  with typed names. Keep the strip edge-to-edge on desktop and mobile while
+  preventing the moving track from causing document-level horizontal
+  overflow.
+- Animate the trust logos in a seamless horizontal loop across the viewport.
+  Respect `prefers-reduced-motion` by presenting a static alternative, and
+  avoid duplicate screen-reader announcements if the loop repeats logo
+  images.
+
+## Implementation plan
+
+1. Confirm this homepage-only scope and reconcile the earlier light-mode brief.
+2. Define a small set of homepage-scoped dark surface, text, border, accent,
+   and interaction tokens. Avoid changing global page tokens in a way that
+   unintentionally darkens unrelated routes.
+3. Restructure the homepage template into the six content sections, retaining
+   component behavior, links, IDs, and accessible names.
+4. Apply the dark visual treatment to the homepage sections and the shared
+   navigation as presented there. Keep other route experiences unchanged.
+5. Review and refine responsive layouts, contrast, content hierarchy, and
+   motion preferences.
+6. Run the existing Angular build and focused tests, then verify the homepage
+   at mobile, tablet, and desktop widths and exercise its key interactions.
+
+## Acceptance criteria
+
+- The homepage `<main>` contains exactly six top-level content sections;
+  navigation and global footer are excluded from the count.
+- Existing homepage content and meaningful interactions are represented
+  within the six sections, with no broken module, pricing, resource, or
+  conversion links.
+- The dark visual treatment is cohesive, uses OptimaX branding, and does not
+  unintentionally change the appearance of unrelated routes.
+- The hero prioritizes the product proposition, dashboard visual, and clear
+  next action.
+- The trusted-logo strip uses partner logo images with a muted,
+  semi-transparent treatment and moves continuously across the full viewport
+  width; reduced-motion mode remains static and the page has no horizontal
+  overflow.
+- Text and interactive states remain legible and keyboard-accessible.
+- The page works at 320, 375, 430, 768, 1024, 1280, 1440, and 1920px without
+  horizontal overflow or overlapping content.
+- Existing Angular build and focused tests pass; dashboard, feature, and video
+  interactions continue to work.
+
+## Implementation update — 2026-12-03
+
+The homepage redesign is implemented. The homepage template now has six
+top-level `<section>` elements. The hero, partners, and impact metrics share
+the first section; existing benefits remain together; the platform ecosystem
+and operational challenges share a section; the product video and comparison
+share a section; industries, testimonials, and principles share a section;
+and pricing, resources, and the final CTA share the last section.
+
+The partners, counter, comparison, and testimonials components now use
+non-landmark wrappers when embedded on the homepage, preventing their content
+from adding extra section landmarks. Existing carousel, video, comparison,
+blog, route, and anchor behavior is retained. The homepage dark palette and
+component adjustments are scoped to the homepage; global section alternation
+continues to apply to unrelated page sections.
+
+### Verification
+
+- Production Angular build passed. It reports existing optional-chain
+  warnings in blog and forum templates.
+- Browser verification confirmed exactly six `main > section` elements and
+  no document-level horizontal overflow at 320, 375, 430, 768, 1024, 1280,
+  1440, and 1920px. The hero dashboard image loaded at desktop width, and the
+  homepage rendered at mobile width. Hero and feature-carousel selection
+  controls also updated their active state. The final CTA rendered with the
+  intended teal background and dark text after overriding the global button
+  styles.
+- The focused homepage test command could not run because the existing
+  `src/app/openai.service.spec.ts` imports `OpenaiService`, while
+  `src/app/openai.service.ts` exports `OpenAIService`. Those unrelated files
+  were not changed.
+- Partner names and relationship claims were confirmed by the user on
+  2026-12-03. Statistics, ratings, and testimonial claims remain unverified;
+  confirm their accuracy before presenting them as substantiated performance
+  claims or endorsements.
+
+## Follow-up specification — trusted-logo marquee
+
+The trusted section should be refined to match the reference’s understated,
+full-width logo strip. Use the existing approved partner logo image assets
+with a muted, semi-transparent treatment on a dark translucent background.
+Place the strip immediately below the hero and let its moving track span the
+entire viewport rather than the page’s centered content width.
+
+The logos should travel continuously from one side of the screen to the
+other in a seamless loop. On narrow screens the strip remains full-bleed and
+must not introduce page-level horizontal scrolling. Honor reduced-motion
+preferences with a static logo row, provide accessible logo names, and hide
+visual duplicates from assistive technology. Keep partner and trust claims
+subject to the verification requirement above.
+
+### Implementation update — 2026-12-03
+
+The trusted-partner component now displays locally stored official logo
+images in a muted, semi-transparent marquee. Its track spans the full
+available viewport width and loops continuously. Hover and keyboard focus
+pause the motion; reduced-motion preferences show a static, wrapping logo
+row. The duplicate visual track is hidden from assistive technology, while
+the complete partner-name list remains available to screen readers.
+
+The visual track currently includes 15 official logo assets. Five confirmed
+partner names remain in the accessible name list but are not yet represented
+by logo images because their official image assets were not available to the
+implementation environment.
+
+#### Verification
+
+- Production Angular build passed with existing optional-chain warnings in
+  blog and forum templates.
+- Browser verification confirmed 15 loaded logo assets across the two
+  duplicated tracks, continuous animation, a marquee width matching the
+  viewport, and no horizontal overflow at 320, 375, 430, 768, 1024, 1440,
+  and 1920px. Reduced-motion mode disables animation and displays one copy.
+- The focused partner-component test is blocked by the existing
+  `OpenaiService`/`OpenAIService` import mismatch in
+  `src/app/openai.service.spec.ts`; the unrelated spec was not changed.

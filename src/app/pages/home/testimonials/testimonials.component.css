@@ -1,0 +1,45 @@
+:host {
+  display: block;
+}
+
+:host-context(.home-page) .testimonials-section {
+  color: var(--home-text);
+  background: var(--home-background) !important;
+}
+
+:host-context(.home-page) .testimonials-section h2,
+:host-context(.home-page) .testimonials-section .font-bold,
+:host-context(.home-page) .testimonials-section .font-semibold {
+  color: var(--home-text) !important;
+}
+
+:host-context(.home-page) .testimonials-section > div > div:first-child > span {
+  border-color: rgba(54, 173, 163, .25);
+  color: var(--home-accent);
+  background: rgba(54, 173, 163, .12);
+}
+
+:host-context(.home-page) .testimonials-section > div > div:first-child > p:last-child,
+:host-context(.home-page) .testimonials-section blockquote,
+:host-context(.home-page) .testimonials-section [class*="text-gray-400"],
+:host-context(.home-page) .testimonials-section [class*="text-gray-500"] {
+  color: var(--home-muted) !important;
+}
+
+:host-context(.home-page) .testimonials-section > div > div.grid > div {
+  border-color: var(--home-border) !important;
+  background: var(--home-raised) !important;
+  box-shadow: none !important;
+}
+
+:host-context(.home-page) .testimonials-section .border-t {
+  border-color: var(--home-border) !important;
+}
+
+:host-context(.home-page) .testimonials-section > div > div:last-child p {
+  color: var(--home-muted) !important;
+}
+
+:host-context(.home-page) .testimonials-section > div > div:last-child .font-bold {
+  color: var(--home-text) !important;
+}

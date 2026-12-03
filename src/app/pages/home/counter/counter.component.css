@@ -74,6 +74,16 @@
   line-height: 1.6;
 }
 
+:host-context(.home-page) .impact-section {
+  padding: 28px 24px 34px;
+  background: var(--home-background);
+}
+
+:host-context(.home-page) .impact-caption {
+  margin-top: 20px;
+  padding-top: 18px;
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -116,5 +126,9 @@
   .impact-caption {
     margin-top: 25px;
     padding-top: 21px;
+  }
+
+  :host-context(.home-page) .impact-section {
+    padding: 18px 18px 28px;
   }
 }

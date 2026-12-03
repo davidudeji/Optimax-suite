@@ -586,6 +586,403 @@
   }
 }
 
+.home-page {
+  --home-background: #080b10;
+  --home-surface: #0e131a;
+  --home-raised: #151c25;
+  --home-border: rgba(214, 225, 238, .14);
+  --home-text: #f3f6fa;
+  --home-muted: #b2bdc9;
+  --home-subtle: #929eac;
+  --home-accent: #36ada3;
+  color: var(--home-text);
+  background: var(--home-background);
+}
+
+.home-page .landing-section {
+  position: relative;
+  color: var(--home-text);
+  background: var(--home-background);
+}
+
+.home-page .landing-hero-section {
+  overflow: hidden;
+}
+
+.home-page .landing-hero-section > .site-hero {
+  display: flex;
+  min-height: 660px;
+  height: auto;
+  align-items: center;
+  box-sizing: border-box;
+  padding-top: calc(var(--header-height) + 56px);
+  padding-bottom: 72px;
+  background:
+    linear-gradient(105deg, rgba(5, 8, 13, .94) 0%, rgba(5, 8, 13, .79) 52%, rgba(5, 8, 13, .48) 100%),
+    url("/assets/images/london-city-hero.webp") center 44% / cover no-repeat;
+}
+
+.home-page .hero-copy h1 span {
+  color: var(--home-accent);
+}
+
+.home-page .button-primary {
+  border: 1px solid var(--home-accent);
+  color: #07110f;
+  background: var(--home-accent);
+}
+
+.home-page .hero-section .button-primary {
+  border-color: var(--home-accent) !important;
+  color: #07110f !important;
+  background-color: var(--home-accent) !important;
+}
+
+.home-page .button-primary:hover {
+  border-color: #58c8bb;
+  color: #07110f;
+  background: #58c8bb;
+}
+
+.home-page .hero-section .button-primary:hover {
+  border-color: #58c8bb !important;
+  color: #07110f !important;
+  background-color: #58c8bb !important;
+}
+
+.home-page .final-cta .button-primary {
+  border-color: var(--home-accent) !important;
+  color: #07110f !important;
+  background-color: var(--home-accent) !important;
+}
+
+.home-page .final-cta .button-primary:hover {
+  border-color: #58c8bb !important;
+  color: #07110f !important;
+  background-color: #58c8bb !important;
+}
+
+.home-page .button-outline {
+  border-color: rgba(243, 246, 250, .4);
+  color: var(--home-text);
+  background: rgba(255, 255, 255, .035);
+}
+
+.home-page .button-outline:hover {
+  border-color: var(--home-accent);
+  background: rgba(54, 173, 163, .14);
+}
+
+.home-page .benefits-section {
+  border-color: var(--home-border);
+  background: var(--home-surface);
+  color: var(--home-text);
+}
+
+.home-page .benefits-heading,
+.home-page .section-heading h2,
+.home-page .showcase-heading h2,
+.home-page .industries-copy h2,
+.home-page .principles-intro h2,
+.home-page .pricing-copy h2,
+.home-page .resources-copy h2 {
+  color: var(--home-text);
+}
+
+.home-page .benefits-intro p,
+.home-page .section-heading > p:last-child,
+.home-page .showcase-heading > p,
+.home-page .pricing-copy > p,
+.home-page .resources-copy > p,
+.home-page .industries-copy > p {
+  color: var(--home-muted);
+}
+
+.home-page .feature-card {
+  border-color: var(--home-border);
+  background: var(--home-raised);
+  box-shadow: none;
+}
+
+.home-page .feature-card-heading {
+  border-color: var(--home-border);
+}
+
+.home-page .feature-card-heading h3,
+.home-page .feature-link,
+.home-page .principles-grid h3,
+.home-page .industry-features strong {
+  color: var(--home-text);
+}
+
+.home-page .feature-details li,
+.home-page .principles-grid p,
+.home-page .industry-features li {
+  color: var(--home-muted);
+}
+
+.home-page .feature-icon {
+  color: var(--home-accent);
+  background: rgba(54, 173, 163, .13);
+}
+
+.home-page .feature-card-heading,
+.home-page .feature-link,
+.home-page .principles-grid article,
+.home-page .industry-features li,
+.home-page .industry-features-heading {
+  border-color: var(--home-border);
+}
+
+.home-page .benefit-arrow {
+  border-color: var(--home-border);
+  color: var(--home-text);
+  background: var(--home-raised);
+}
+
+.home-page .benefit-arrow:hover {
+  border-color: var(--home-accent);
+  color: #07110f;
+  background: var(--home-accent);
+}
+
+.home-page .landing-platform-section {
+  overflow: hidden;
+  background: #0a0e14;
+}
+
+.home-page .ecosystem-section {
+  padding-top: clamp(68px, 8vw, 104px);
+  padding-bottom: clamp(48px, 6vw, 76px);
+}
+
+.home-page .section-heading h2 em,
+.home-page .showcase-heading h2 em,
+.home-page .industries-copy h2 em,
+.home-page .principles-intro h2 em,
+.home-page .pricing-copy h2 em,
+.home-page .resources-copy h2 em {
+  color: var(--home-accent);
+}
+
+.home-page .ecosystem-center {
+  background: radial-gradient(circle at center, rgba(21, 28, 37, .98) 0 25%, transparent 25.5%);
+}
+
+.home-page .ecosystem-ring,
+.home-page .ring-outer,
+.home-page .ring-inner {
+  border-color: rgba(214, 225, 238, .17);
+}
+
+.home-page .ecosystem-core {
+  border-color: var(--home-border);
+  color: var(--home-muted);
+  background: #111821;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, .35), 0 0 0 8px rgba(21, 28, 37, .55);
+}
+
+.home-page .ecosystem-core b {
+  color: var(--home-text);
+}
+
+.home-page .ecosystem-core span {
+  color: var(--home-muted);
+}
+
+.home-page .ecosystem-module {
+  border-color: var(--home-border);
+  color: var(--home-text);
+  background: rgba(21, 28, 37, .97);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .3);
+}
+
+.home-page .ecosystem-module:hover,
+.home-page .ecosystem-module.active,
+.home-page .ecosystem-module:focus-visible {
+  border-color: var(--home-accent);
+  box-shadow: 0 18px 38px rgba(0, 0, 0, .42);
+}
+
+.home-page .ecosystem-module-icon {
+  border-color: rgba(54, 173, 163, .3);
+  color: var(--home-accent);
+  background: rgba(54, 173, 163, .12);
+}
+
+.home-page .ecosystem-module-copy small {
+  color: var(--home-muted);
+}
+
+.home-page .challenge-section {
+  background:
+    radial-gradient(ellipse at 82% 39%, rgba(54, 173, 163, .09), transparent 38%),
+    #0e131a;
+}
+
+.home-page .challenge-result {
+  border-color: rgba(54, 173, 163, .4);
+  color: #8de0d6;
+  background: rgba(54, 173, 163, .1);
+}
+
+.home-page .text-link {
+  color: var(--home-accent);
+}
+
+.home-page .landing-demo-section {
+  background: #0e131a;
+}
+
+.home-page .video-frame {
+  border-color: var(--home-border);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, .28);
+}
+
+.home-page .landing-industries-section {
+  background: #0a0e14;
+}
+
+.home-page .industries-section {
+  background: transparent;
+}
+
+.home-page .industry-features-heading,
+.home-page .industry-features li {
+  border-color: var(--home-border);
+}
+
+.home-page .industry-features-heading,
+.home-page .industry-assurances {
+  color: var(--home-accent);
+}
+
+.home-page .industry-brand {
+  border-color: var(--home-border);
+  background: var(--home-raised);
+  box-shadow: none;
+}
+
+.home-page .industry-brand-name {
+  color: var(--home-text);
+}
+
+.home-page .industry-brand-caption {
+  color: var(--home-muted);
+}
+
+.home-page .principles-section {
+  background: var(--home-surface);
+}
+
+.home-page .landing-next-steps-section {
+  background: var(--home-background);
+}
+
+.home-page .pricing-section,
+.home-page .resources-section {
+  background: transparent;
+}
+
+.home-page .pricing-action,
+.home-page .resource-card {
+  border-color: var(--home-border);
+  background: var(--home-raised);
+  box-shadow: none;
+}
+
+.home-page .pricing-action > p,
+.home-page .resource-card-copy h3,
+.home-page .resource-title {
+  color: var(--home-text);
+}
+
+.home-page .pricing-action .button-dark {
+  border-color: var(--home-accent);
+  color: #07110f;
+  background: var(--home-accent);
+}
+
+.home-page .pricing-action .button-dark:hover {
+  border-color: #58c8bb;
+  background: #58c8bb;
+}
+
+.home-page .resource-image-link {
+  background: var(--home-surface);
+}
+
+.home-page .resource-card-copy > p,
+.home-page .resource-link {
+  color: var(--home-muted);
+}
+
+.home-page .resource-link {
+  border-color: var(--home-border);
+}
+
+.home-page .resource-link:hover {
+  background: var(--home-surface);
+}
+
+.home-page .resource-index,
+.home-page .resource-read-more,
+.home-page .resource-arrow {
+  color: var(--home-accent);
+}
+
+.home-page .final-cta {
+  min-height: 360px;
+  background:
+    radial-gradient(ellipse at 80% 45%, rgba(54, 173, 163, .12), transparent 38%),
+    #111821;
+}
+
+.home-page .cta-glow {
+  display: none;
+}
+
+.home-page .cta-mark span {
+  color: rgba(54, 173, 163, .22);
+}
+
+.home-page .landing-section a:focus-visible,
+.home-page .landing-section button:focus-visible,
+.home-page .landing-section [tabindex]:focus-visible {
+  outline-color: #82e1d6;
+}
+
+@media (max-width: 760px) {
+  .home-page .landing-hero-section > .site-hero {
+    min-height: 0;
+    padding-top: calc(var(--header-height) + 36px);
+    padding-bottom: 48px;
+  }
+
+  .home-page .landing-hero-section .partners-section {
+    padding: 28px 18px 12px;
+  }
+
+  .home-page .landing-hero-section .impact-section {
+    padding: 18px 18px 28px;
+  }
+
+  .home-page .ecosystem-section {
+    padding-top: 64px;
+    padding-bottom: 42px;
+  }
+
+  .home-page .challenge-section.section-pad {
+    padding-top: 54px;
+    padding-bottom: 58px;
+  }
+
+  .home-page .landing-next-steps-section .section-pad {
+    padding-top: 64px;
+    padding-bottom: 64px;
+  }
+}
+
 @keyframes hero-enter {
   from {
     opacity: 0;

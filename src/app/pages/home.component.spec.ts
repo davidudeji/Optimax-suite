@@ -71,6 +71,10 @@ describe('HomeComponent', () => {
     expect(component).toBeTruthy();
   });
 
+  it('renders exactly six top-level landing page sections', () => {
+    expect(fixture.nativeElement.querySelectorAll('main > section').length).toBe(6);
+  });
+
   it('scrolls to a selected feature slide', () => {
     const viewport = document.createElement('div');
     Object.defineProperty(viewport, 'clientWidth', { value: 320 });

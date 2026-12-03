@@ -2,7 +2,8 @@
   <app-navigation></app-navigation>
 
   <main>
-    <section class="site-hero hero-section" aria-labelledby="hero-title">
+    <section class="landing-section landing-hero-section" aria-labelledby="hero-title">
+    <div class="site-hero hero-section">
       <div class="hero-glow hero-glow-one" aria-hidden="true"></div>
       <div class="hero-glow hero-glow-two" aria-hidden="true"></div>
 
@@ -71,10 +72,11 @@
           </div>
         </div>
       </div>
-    </section>
+    </div>
 
     <app-partners></app-partners>
     <app-counter></app-counter>
+    </section>
 
     <section class="benefits-section" aria-labelledby="benefits-title">
       <div class="benefits-container">
@@ -188,7 +190,8 @@
       </div>
     </section>
 
-    <section class="ecosystem-section section-pad" id="platform" aria-labelledby="platform-title">
+    <section class="landing-section landing-platform-section" id="platform" aria-labelledby="platform-title">
+    <div class="ecosystem-section section-pad">
       <div class="section-heading ecosystem-heading" #ecosystemHeading>
         <h2 id="platform-title">Power every part<br /><em>of your business.</em></h2>
         <p>
@@ -230,9 +233,9 @@
           </div>
         </div>
       </div>
-    </section>
+    </div>
 
-    <section class="challenge-section section-pad" #challengeSection aria-labelledby="challenge-title">
+    <div class="challenge-section section-pad" #challengeSection>
       <div class="challenge-heading">
         <h2 id="challenge-title">Complex operations<br />don’t need to feel complicated.</h2>
         <p>Bring people and processes into one shared view, and spend less time piecing together what’s happening.</p>
@@ -256,9 +259,11 @@
           <span class="challenge-result">Reports in one place</span>
         </article>
       </div>
+    </div>
     </section>
 
-    <section class="showcase-section section-pad" id="showcase" aria-labelledby="showcase-title">
+    <section class="landing-section landing-demo-section" aria-labelledby="showcase-title">
+    <div class="showcase-section section-pad" id="showcase">
       <div class="showcase-heading">
         <div>
           <h2 id="showcase-title">See How Optimax Connects<br />Your Entire Business</h2>
@@ -306,13 +311,13 @@
           Explore Optimax Platform <span aria-hidden="true">↗</span>
         </a>
       </div>
-    </section>
+    </div>
 
     <app-comparison></app-comparison>
+    </section>
 
-    <app-testimonials></app-testimonials>
-
-    <section class="industries-section" id="industries" #industriesSection aria-labelledby="industries-title">
+    <section class="landing-section landing-industries-section" id="industries" aria-labelledby="industries-title">
+    <div class="industries-section" #industriesSection>
       <div class="industries-inner">
         <div class="industries-copy">
           <h2 id="industries-title">Works across every industry</h2>
@@ -368,9 +373,24 @@
           </div>
         </div>
       </div>
+    </div>
+
+    <app-testimonials></app-testimonials>
+
+    <div class="principles-section section-pad">
+      <div class="principles-intro">
+        <h2 id="principles-title">More than software.<br /><em>A better way to run business.</em></h2>
+      </div>
+      <div class="principles-grid">
+        <article><h3>One shared view</h3><p>Bring important operational information into a centralized environment.</p></article>
+        <article><h3>Work that connects</h3><p>Help teams coordinate across business functions and everyday workflows.</p></article>
+        <article><h3>Room to grow</h3><p>Connect the tools your organization needs as its operations evolve.</p></article>
+      </div>
+    </div>
     </section>
 
-    <section class="pricing-section section-pad" id="pricing" aria-labelledby="pricing-title">
+    <section class="landing-section landing-next-steps-section" id="pricing" aria-labelledby="pricing-title">
+    <div class="pricing-section section-pad">
       <div class="pricing-copy">
         <h2 id="pricing-title">A solution that fits<br /><em>your business.</em></h2>
         <p>
@@ -383,9 +403,9 @@
         <a class="button button-dark" href="/pricing">Explore pricing <span aria-hidden="true">↗</span></a>
         <a class="text-link" href="/contact">Talk to our team <span aria-hidden="true">↗</span></a>
       </div>
-    </section>
+    </div>
 
-    <section class="resources-section section-pad" id="resources" aria-labelledby="resources-title">
+    <div class="resources-section section-pad" id="resources" aria-labelledby="resources-title">
       <div class="resources-copy">
         <h2 id="resources-title">Ideas for running<br /><em>business better.</em></h2>
         <p>
@@ -413,20 +433,9 @@
           <span class="resource-arrow" aria-hidden="true">↗</span>
         </a>
       </div>
-    </section>
+    </div>
 
-    <section class="principles-section section-pad" aria-labelledby="principles-title">
-      <div class="principles-intro">
-        <h2 id="principles-title">More than software.<br /><em>A better way to run business.</em></h2>
-      </div>
-      <div class="principles-grid">
-        <article><h3>One shared view</h3><p>Bring important operational information into a centralized environment.</p></article>
-        <article><h3>Work that connects</h3><p>Help teams coordinate across business functions and everyday workflows.</p></article>
-        <article><h3>Room to grow</h3><p>Connect the tools your organization needs as its operations evolve.</p></article>
-      </div>
-    </section>
-
-    <section class="final-cta" aria-labelledby="final-cta-title">
+    <div class="final-cta" role="group" aria-labelledby="final-cta-title">
       <div class="cta-glow" aria-hidden="true"></div>
       <div class="final-cta-content">
         <h2 id="final-cta-title">Take control of<br />your entire business.</h2>
@@ -437,6 +446,7 @@
         </div>
       </div>
       <div class="cta-mark" aria-hidden="true">O<span>.</span></div>
+    </div>
     </section>
   </main>
 

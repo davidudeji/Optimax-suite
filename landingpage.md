@@ -87,7 +87,12 @@ All pages must follow one centrally managed Optimax design system.
 - Trustworthy.
 - Technologically advanced.
 
-**Visual direction:** Trusted Enterprise Slate — Light Mode.
+**Visual direction:** Trusted Enterprise Slate — Light Mode for routes other
+than the homepage.
+
+**Homepage exception:** The homepage uses the scoped dark visual direction
+defined in `website_redesign.md`. This exception does not change the visual
+direction of product, pricing, resource, or other non-homepage routes.
 
 The website should take inspiration from the content clarity of Stripe, the information hierarchy of Linear, and the professional presentation of leading enterprise software platforms.
 
