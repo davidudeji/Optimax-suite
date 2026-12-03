@@ -1,6 +1,4 @@
 
-@import url('https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@400;600;700&display=swap');
-
 html,
 body {
   margin: 0;
@@ -30,7 +28,7 @@ h1 {
   line-height: 1;
   color: var(--bs-heading-color);
   margin-bottom: 1rem;
-  font-family: Roboto Slab, serif;
+  font-family: var(--font-family-base);
   font-weight: 500;
   margin-top: 0;
 }

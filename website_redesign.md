@@ -377,6 +377,31 @@ solutions, migration, pricing, and documentation.
   `OpenaiService`/`OpenAIService` import mismatch in
   `src/app/openai.service.spec.ts`.
 
+## Follow-up — site-wide ERP typography
+
+**Status: implemented — 2026-12-03.**
+
+### Research and decision
+
+- IBM Carbon's typography system uses IBM Plex and distinguishes compact,
+  task-focused “productive” styles for product interfaces from more expressive
+  styles for marketing. That balance suits an ERP spanning dense workflows and
+  public product pages.
+- IBM describes Plex as a global, versatile typeface. Use **IBM Plex Sans** as
+  the single site-wide family for clear, neutral interface and body text;
+  preserve monospace only for code samples.
+- Sources: [Carbon typography guidance](https://carbondesignsystem.com/building-blocks/foundations/typography/overview/),
+  [IBM Plex](https://www.ibm.com/plex/), and
+  [IBM Plex Sans on Google Fonts](https://fonts.google.com/specimen/IBM+Plex+Sans).
+
+### Implementation
+
+- Set IBM Plex Sans as the shared typography token, load weights 300–700 with
+  `font-display: swap`, and align Tailwind's sans stack.
+- Removed the onboarding page's separate Roboto Slab override and updated the
+  standalone deployment guide to use the same family. Form controls inherit the
+  shared font; code remains monospaced.
+
 ## Follow-up specification — centered hero and problem/dashboard layout
 
 **Status: implemented — 2026-12-03.**

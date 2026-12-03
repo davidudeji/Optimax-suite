@@ -42,7 +42,7 @@
   --brand-action: var(--color-interactive);
   --brand-action-hover: var(--brand-sea);
   --brand-focus: var(--brand-sea);
-  --font-family-base: "Rethink Sans", "Segoe UI", sans-serif;
+  --font-family-base: "IBM Plex Sans", "Segoe UI", sans-serif;
   --type-display: clamp(2.75rem, 6vw, 4.5rem);
   --type-h1: clamp(2.125rem, 4.2vw + 1rem, 3.25rem);
   --type-h2: clamp(1.75rem, 2.8vw + 0.75rem, 2.5rem);
@@ -89,6 +89,14 @@ body {
   font-family: var(--font-family-base);
   font-size: var(--type-body);
   line-height: var(--leading-body);
+}
+
+html,
+button,
+input,
+select,
+textarea {
+  font-family: var(--font-family-base);
 }
 
 @media (min-width: 1280px) {
