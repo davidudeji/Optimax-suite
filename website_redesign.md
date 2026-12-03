@@ -650,4 +650,36 @@ navigation structure, links, and mobile-menu treatment.
   foreground image.
 - Matched the Cloud dropdown icon tiles to the existing product-menu
   `customBlue` tint and hover fill.
-- Production build and route-level visual checks remain to be run.
+- Production Angular build passed with the existing optional-chain warnings
+  in blog and forum templates.
+- Browser computed-style checks confirmed the Cloud, contact, pricing,
+  accounting, industry, and Insights hero backgrounds use the same `#080b10`
+  surface; the industry background overlays are hidden while its foreground
+  image remains, and the Insights heading and copy use readable light colors.
+- Browser checks confirmed the Cloud dropdown icon tile and product-menu
+  icon tile use the same default background color.
+
+## Follow-up — consistent public-page CTA styling
+
+**Status: implemented.**
+
+Standardize public conversion CTAs to match the shared navbar's “Request a
+demo” button: a light surface, dark bold text, capsule corners, consistent
+40px minimum height, and teal hover treatment. Apply this to primary and
+secondary CTAs across the homepage, product/module pages, OptimaXCloud,
+pricing, contact, industry pages, and the shared footer. Preserve each
+button's destination, label, icon, keyboard focus, and disabled behavior.
+Keep onboarding and blog/community workflow controls outside this styling.
+
+### Implementation and verification
+
+- Added shared navbar CTA tokens and used them for both the navbar button and
+  public page CTAs.
+- Scoped the CTA treatment to public conversion actions, including hero,
+  section, pricing, contact-form, and footer actions. Updated homepage-specific
+  button rules to use the same tokens.
+- Production Angular build passed with existing optional-chain warnings in
+  blog and forum templates.
+- Browser computed-style checks on the sales module page, OptimaXCloud,
+  pricing, contact, industry, homepage, and footer confirmed the CTAs match
+  the navbar's background, text color, radius, minimum height, and typography.

@@ -82,6 +82,14 @@
   --header-height: 72px;
   --site-hero-height: 700px;
   --radius-control: 9999px;
+  --nav-cta-background: var(--brand-surface);
+  --nav-cta-border: var(--brand-surface);
+  --nav-cta-color: var(--brand-text);
+  --nav-cta-hover-background: var(--brand-accent);
+  --nav-cta-height: 40px;
+  --nav-cta-padding-inline: 17px;
+  --nav-cta-font-size: 14px;
+  --nav-cta-font-weight: 800;
   --radius-card: 0.75rem;
   --radius-panel: 1rem;
   /* Shared spacing scale: 4, 8, 12, 16, 24, 32, 48, 64, 80, 96px. */
@@ -1835,4 +1843,139 @@ button[class*="bg-[#2EB270]"]:hover {
 
 :where(app-blogpage) .site-hero.border-b {
   border-color: rgba(255, 255, 255, .12);
+}
+
+:where(
+  app-home,
+  app-accountingpage,
+  app-crmpage,
+  app-expensepage,
+  app-hrpage,
+  app-pospage,
+  app-procurementpage,
+  app-module-detail,
+  app-optima-xcloud,
+  app-pricing,
+  app-industrypage,
+  app-contactpage,
+  app-contact-us
+) :is(
+  .btn-primary,
+  .button-primary,
+  .cta-button,
+  .module-button-primary,
+  .module-button-secondary,
+  .cloud-button-primary,
+  .cloud-button-secondary,
+  .btn-secondary,
+  .button-outline,
+  .comparison-cta
+),
+:where(
+  app-home,
+  app-accountingpage,
+  app-crmpage,
+  app-expensepage,
+  app-hrpage,
+  app-pospage,
+  app-procurementpage,
+  app-module-detail,
+  app-optima-xcloud,
+  app-pricing,
+  app-industrypage,
+  app-contactpage,
+  app-contact-us
+) :is(
+  a[class*="bg-[#2e6276]"],
+  button[class*="bg-[#2e6276]"],
+  a[class*="bg-[#2EB270]"],
+  button[class*="bg-[#2EB270]"]
+),
+:where(app-site-footer) .footer-contact,
+:where(app-industrypage) .site-hero a[routerLink="/contact"],
+:where(app-contactpage) form button[type="submit"],
+:where(
+  app-accountingpage,
+  app-crmpage,
+  app-expensepage,
+  app-hrpage,
+  app-pospage,
+  app-procurementpage
+) .product-hero a[href="#"] {
+  min-height: var(--nav-cta-height) !important;
+  padding: 8px var(--nav-cta-padding-inline) !important;
+  border: 1px solid var(--nav-cta-border) !important;
+  border-radius: var(--radius-control) !important;
+  color: var(--nav-cta-color) !important;
+  background-color: var(--nav-cta-background) !important;
+  font-size: var(--nav-cta-font-size) !important;
+  font-weight: var(--nav-cta-font-weight) !important;
+  line-height: 1.25;
+  white-space: normal !important;
+  text-align: center;
+  text-decoration: none !important;
+  transition: background-color .2s ease, border-color .2s ease, color .2s ease, transform .2s ease;
+}
+
+:where(
+  app-home,
+  app-accountingpage,
+  app-crmpage,
+  app-expensepage,
+  app-hrpage,
+  app-pospage,
+  app-procurementpage,
+  app-module-detail,
+  app-optima-xcloud,
+  app-pricing,
+  app-industrypage,
+  app-contactpage,
+  app-contact-us
+) :is(
+  .btn-primary,
+  .button-primary,
+  .cta-button,
+  .module-button-primary,
+  .module-button-secondary,
+  .cloud-button-primary,
+  .cloud-button-secondary,
+  .btn-secondary,
+  .button-outline,
+  .comparison-cta
+):not(:disabled):hover,
+:where(
+  app-home,
+  app-accountingpage,
+  app-crmpage,
+  app-expensepage,
+  app-hrpage,
+  app-pospage,
+  app-procurementpage,
+  app-module-detail,
+  app-optima-xcloud,
+  app-pricing,
+  app-industrypage,
+  app-contactpage,
+  app-contact-us
+) :is(
+  a[class*="bg-[#2e6276]"],
+  button[class*="bg-[#2e6276]"],
+  a[class*="bg-[#2EB270]"],
+  button[class*="bg-[#2EB270]"]
+):not(:disabled):hover,
+:where(app-site-footer) .footer-contact:hover,
+:where(app-industrypage) .site-hero a[routerLink="/contact"]:hover,
+:where(app-contactpage) form button[type="submit"]:not(:disabled):hover,
+:where(
+  app-accountingpage,
+  app-crmpage,
+  app-expensepage,
+  app-hrpage,
+  app-pospage,
+  app-procurementpage
+) .product-hero a[href="#"]:hover {
+  border-color: var(--nav-cta-hover-background) !important;
+  color: var(--nav-cta-color) !important;
+  background-color: var(--nav-cta-hover-background) !important;
+  transform: translateY(-1px);
 }

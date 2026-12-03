@@ -627,39 +627,15 @@
 }
 
 .home-page .button-primary {
-  border: 1px solid var(--home-accent);
-  color: #07110f;
-  background: var(--home-accent);
-}
-
-.home-page .hero-section .button-primary {
-  border-color: var(--home-accent) !important;
-  color: #07110f !important;
-  background-color: var(--home-accent) !important;
+  border: 1px solid var(--nav-cta-border);
+  color: var(--nav-cta-color);
+  background: var(--nav-cta-background);
 }
 
 .home-page .button-primary:hover {
-  border-color: #58c8bb;
-  color: #07110f;
-  background: #58c8bb;
-}
-
-.home-page .hero-section .button-primary:hover {
-  border-color: #58c8bb !important;
-  color: #07110f !important;
-  background-color: #58c8bb !important;
-}
-
-.home-page .final-cta .button-primary {
-  border-color: var(--home-accent) !important;
-  color: #07110f !important;
-  background-color: var(--home-accent) !important;
-}
-
-.home-page .final-cta .button-primary:hover {
-  border-color: #58c8bb !important;
-  color: #07110f !important;
-  background-color: #58c8bb !important;
+  border-color: var(--nav-cta-hover-background);
+  color: var(--nav-cta-color);
+  background: var(--nav-cta-hover-background);
 }
 
 .home-page .button-outline {
