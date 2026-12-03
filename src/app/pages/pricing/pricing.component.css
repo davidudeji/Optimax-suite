@@ -15,6 +15,7 @@ a {
 .pricing-page {
   background: var(--brand-surface);
   color: var(--brand-text);
+  overflow-x: clip;
   padding: 32px 0 72px;
   font-family: var(--font-family-base);
 }
@@ -425,9 +426,11 @@ a {
 .module-selector {
   display: grid;
   gap: 22px;
+  min-width: 0;
 }
 
 .module-group {
+  min-width: 0;
   border: 1px solid rgba(19, 34, 56, 0.08);
   border-radius: 18px;
   background: #fff;
@@ -444,6 +447,7 @@ a {
 
 .module-option {
   width: 100%;
+  min-width: 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -467,6 +471,7 @@ a {
   display: flex;
   flex-direction: column;
   gap: 4px;
+  min-width: 0;
 }
 
 .module-info span {
@@ -808,7 +813,7 @@ a {
   }
 
   .builder-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -840,6 +845,12 @@ a {
 
   .billing-option {
     width: 100%;
+  }
+
+  .summary-actions .btn {
+    width: 100%;
+    min-width: 0;
+    white-space: normal;
   }
 
   .final-cta-inner {

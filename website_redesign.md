@@ -14,8 +14,9 @@ footer dark and consistent across every page.
 The six-section count applies to content inside the homepage `<main>`. The
 global navigation and footer are outside that count. The alternating theme
 applies to the homepage content; the shared navbar and footer stay dark on all
-routes. Other route content should retain its current appearance unless a
-separate site-wide page-theme scope is approved.
+routes. A later approved follow-up applies the homepage's shared layout and
+brand patterns to all public pages; onboarding and blog administration remain
+outside that scope.
 
 ## Research and current state
 
@@ -385,6 +386,83 @@ solutions, migration, pricing, and documentation.
   `OpenaiService`/`OpenAIService` import mismatch in
   `src/app/openai.service.spec.ts`.
 
+## Follow-up — consistent public-page layout system
+
+**Status: implemented.**
+
+### Scope and research
+
+Apply the homepage's layout language to all public routes: home, product and
+module pages, OptimaXCloud, pricing, industries, contact, blog, and community.
+Keep each route's content, section order, and suitable dark/light sequence.
+Do not redesign onboarding, blog administration, or authentication screens.
+The shared navigation and footer remain the same components across routes.
+
+The homepage audit at a 1440px viewport found full-width sections with
+content-dependent heights of approximately 1103, 762, 1674, 2142, 2017, and
+1636px. This supports a fluid-height system rather than forcing sections to
+share a fixed height. Before alignment, the homepage used a 1280px rail and
+104px section padding, global tokens used 1200px/1320px rails and 56–96px
+spacing, module pages used 1180px, Cloud used 1200px, and older Tailwind pages
+used varying gutters and vertical utilities.
+
+Use fluid grids and shared max-width rails rather than fixed widths. Carbon's
+2x Grid describes consistent gutters and an 8px spacing rhythm; MDN recommends
+responsive layouts that reflow to the available viewport; WCAG 2.2 Reflow
+requires content to work at 320 CSS pixels without two-dimensional scrolling
+for ordinary content.
+
+Sources: [Carbon 2x Grid](https://carbondesignsystem.com/building-blocks/foundations/2x-grid/overview),
+[MDN: Responsive design](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Responsive_Design),
+and [WCAG 2.2: Reflow](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html).
+
+### Shared layout rules
+
+- Use a 1200px standard content rail, a 1280px wide rail for dashboards and
+  feature layouts, and a 48rem reading rail for long-form text.
+- Use the shared fluid page gutter (`clamp(16px, 4vw, 32px)`) and section
+  spacing (`clamp(56px, 7vw, 96px)`); compact/mobile sections use
+  `clamp(48px, 6vw, 80px)`.
+- Public heroes use the existing 700px desktop minimum where appropriate.
+  Hero and section heights remain content-driven; no fixed heights are added
+  to ordinary content sections.
+- Reuse the dark and light surfaces, readable text colors, borders, and teal
+  accent already established by the homepage. Preserve contrast and any
+  page-specific content grouping.
+- Keep page-specific section order and interaction behavior. A dashboard or
+  other wide visual may use the wide rail when content needs it.
+- Keep layouts fluid at tablet/mobile sizes, with no horizontal scrolling at
+  320 CSS pixels. Preserve focus visibility, semantic order, and reduced-
+  motion behavior.
+
+### Implementation
+
+- Added public layout tokens for standard/wide/reading rails, gutters, section
+  spacing, hero minimum, and light/dark surfaces. The dark hero token is
+  scoped to public routes; onboarding and blog administration remain outside
+  the route overrides.
+- Aligned homepage sections and its comparison/counter child sections to the
+  shared rails and spacing; retained the wider problem/dashboard layout.
+- Aligned module-detail and OptimaXCloud content containers to the standard
+  rail and shared gutters at desktop and mobile breakpoints.
+- Normalized standard/wide Tailwind content rails and common section spacing
+  for public legacy product, industry, contact, blog, and community routes.
+- Kept route content and page-specific dark/light composition unchanged.
+
+### Verification
+
+- Production Angular build passed; existing optional-chain warnings remain in
+  blog and forum templates.
+- Browser checks at 1440px, 768px, and 320px covered the homepage, accounting,
+  module detail, OptimaXCloud, pricing, contact, blog, industry, and community
+  routes. No page-level horizontal overflow was observed.
+- Confirmed the legacy accounting hero uses the shared dark surface and
+  readable light heading, and its content rail is capped at 1280px.
+- Corrected the pricing custom-builder grid and mobile CTA so they reflow
+  without extending the page; comparison tables remain scrollable within
+  their own wrappers.
+- Shared navigation and footer remain present across the checked routes.
+
 ## Follow-up — site-wide ERP typography
 
 **Status: implemented — 2026-12-03.**
@@ -549,3 +627,27 @@ six-section architecture and alternating section themes:
 - Focused Jasmine tests remain blocked by the unrelated
   `OpenaiService`/`OpenAIService` import mismatch in
   `src/app/openai.service.spec.ts`.
+
+## Follow-up — consistent public hero backgrounds and Cloud menu icons
+
+**Status: implemented.**
+
+Use the shared near-black public hero surface (`--public-dark-background`)
+across public page heroes instead of route-specific light, blue, or gradient
+backgrounds. Keep the homepage's established image-backed hero unchanged.
+Ensure the Insights hero heading and copy retain readable dark-surface
+contrast; industry hero imagery remains available in its foreground visual.
+
+Use the same tinted icon-tile background and hover treatment for OptimaXCloud
+desktop dropdown icons as for the product-menu icons. Keep the existing Cloud
+navigation structure, links, and mobile-menu treatment.
+
+### Implementation and verification
+
+- Normalized public `.site-hero` backgrounds to the shared dark surface.
+- Updated the Insights hero foreground colors for dark-background contrast
+  and removed the separate industry background overlays while retaining its
+  foreground image.
+- Matched the Cloud dropdown icon tiles to the existing product-menu
+  `customBlue` tint and hover fill.
+- Production build and route-level visual checks remain to be run.

@@ -57,7 +57,7 @@
 .section-pad,
 .footer-main,
 .footer-bottom {
-  width: min(1280px, 100%);
+  width: min(var(--public-content-width-wide), 100%);
   margin-inline: auto;
 }
 
@@ -587,12 +587,12 @@
 }
 
 .home-page {
-  --home-background: #080b10;
-  --home-surface: #0e131a;
-  --home-raised: #151c25;
+  --home-background: var(--public-dark-background);
+  --home-surface: var(--public-dark-surface);
+  --home-raised: var(--public-dark-raised);
   --home-border: rgba(214, 225, 238, .14);
-  --home-text: #f3f6fa;
-  --home-muted: #b2bdc9;
+  --home-text: var(--public-dark-text);
+  --home-muted: var(--public-dark-muted);
   --home-subtle: #929eac;
   --home-accent: #36ada3;
   color: var(--home-text);
@@ -995,7 +995,7 @@
 }
 
 .section-pad {
-  padding: 104px 24px;
+  padding: var(--public-section-space) var(--public-page-gutter);
 }
 
 .section-heading {
@@ -2287,7 +2287,7 @@
   }
 
   .section-pad {
-    padding: 76px 20px;
+    padding: var(--public-section-space-compact) var(--public-page-gutter);
   }
 
   .section-heading {
@@ -2326,7 +2326,7 @@
   .ecosystem-center::before {
     position: absolute;
     z-index: 0;
-    top: 176px;
+    top: 158px;
     bottom: 0;
     left: 50%;
     width: 2px;
@@ -2593,11 +2593,11 @@
 }
 
 .home-page {
-  --home-light-background: #f5f7f8;
-  --home-light-surface: #ffffff;
-  --home-light-text: #172b36;
-  --home-light-muted: #526174;
-  --home-light-border: #dce5e8;
+  --home-light-background: var(--public-light-background);
+  --home-light-surface: var(--public-light-surface);
+  --home-light-text: var(--public-light-text);
+  --home-light-muted: var(--public-light-muted);
+  --home-light-border: var(--public-light-border);
 }
 
 .home-page .landing-section--light,
@@ -2756,7 +2756,7 @@
 }
 
 .home-page .landing-problem-section .challenge-section.section-pad {
-  padding-inline: max(calc((100vw - 1600px) / 2), 24px);
+  padding-inline: max(calc((100vw - 1600px) / 2), var(--public-page-gutter));
 }
 
 .home-page .landing-problem-section .challenge-copy {
@@ -2916,7 +2916,7 @@
   }
 
   .home-page .landing-problem-section .challenge-section.section-pad {
-    padding-inline: 20px;
+    padding-inline: var(--public-page-gutter);
   }
 
   .home-page .landing-problem-section .challenge-row {

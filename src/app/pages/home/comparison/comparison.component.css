@@ -5,12 +5,12 @@
 .comparison-section {
   contain: paint;
   overflow-x: clip;
-  padding: 92px 24px 88px;
+  padding: var(--public-section-space) var(--public-page-gutter);
   background: var(--brand-surface);
 }
 
 .comparison-container {
-  width: min(1280px, 100%);
+  width: min(var(--public-content-width-wide), 100%);
   margin-inline: auto;
 }
 

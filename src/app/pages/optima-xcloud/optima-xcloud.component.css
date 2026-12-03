@@ -29,8 +29,9 @@
 }
 
 .cloud-container {
-  width: min(1200px, calc(100% - 48px));
+  width: min(var(--public-content-width), 100%);
   margin-inline: auto;
+  padding-inline: var(--public-page-gutter);
 }
 
 .cloud-hero {
@@ -1460,7 +1461,7 @@
 
 @media (max-width: 700px) {
   .cloud-container {
-    width: min(100% - 36px, 560px);
+    width: min(560px, 100%);
   }
 
   .cloud-hero .cloud-container {
@@ -1653,7 +1654,7 @@
 
 @media (max-width: 390px) {
   .cloud-container {
-    width: calc(100% - 30px);
+    width: min(560px, 100%);
   }
 
   .cloud-hero h1 {
