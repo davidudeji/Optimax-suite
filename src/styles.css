@@ -401,7 +401,7 @@ app-home-cta .button-outline:hover {
 
 .product-hero h1 + p,
 .product-hero h1 + p + p {
-  color: rgba(255, 255, 255, 0.8) !important;
+  color: var(--public-dark-muted) !important;
 }
 
 .product-hero .uppercase {
@@ -1869,6 +1869,7 @@ button[class*="bg-[#2EB270]"]:hover {
   .cloud-button-secondary,
   .btn-secondary,
   .button-outline,
+  .button-dark,
   .comparison-cta
 ),
 :where(
@@ -1941,6 +1942,7 @@ button[class*="bg-[#2EB270]"]:hover {
   .cloud-button-secondary,
   .btn-secondary,
   .button-outline,
+  .button-dark,
   .comparison-cta
 ):not(:disabled):hover,
 :where(
@@ -1978,4 +1980,105 @@ button[class*="bg-[#2EB270]"]:hover {
   color: var(--nav-cta-color) !important;
   background-color: var(--nav-cta-hover-background) !important;
   transform: translateY(-1px);
+}
+
+:where(
+  app-accountingpage,
+  app-crmpage,
+  app-expensepage,
+  app-hrpage,
+  app-pospage,
+  app-procurementpage,
+  app-module-detail,
+  app-optima-xcloud,
+  app-pricing,
+  app-industrypage,
+  app-contactpage,
+  app-blogpage,
+  app-forum-home,
+  app-forum-category,
+  app-forum-thread
+) .site-hero h1 {
+  color: var(--public-dark-text) !important;
+}
+
+:where(
+  app-accountingpage,
+  app-crmpage,
+  app-expensepage,
+  app-hrpage,
+  app-pospage,
+  app-procurementpage,
+  app-module-detail,
+  app-optima-xcloud,
+  app-pricing,
+  app-industrypage,
+  app-contactpage,
+  app-blogpage,
+  app-forum-home,
+  app-forum-category,
+  app-forum-thread
+) .site-hero p {
+  color: var(--public-dark-muted) !important;
+}
+
+:where(
+  app-accountingpage,
+  app-crmpage,
+  app-expensepage,
+  app-hrpage,
+  app-pospage,
+  app-procurementpage,
+  app-module-detail,
+  app-optima-xcloud,
+  app-pricing,
+  app-industrypage,
+  app-contactpage,
+  app-blogpage
+) .site-hero :is(
+  .module-eyebrow,
+  .cloud-eyebrow,
+  .eyebrow-text,
+  span.uppercase
+) {
+  color: var(--brand-accent) !important;
+}
+
+:where(
+  app-accountingpage,
+  app-crmpage,
+  app-expensepage,
+  app-hrpage,
+  app-pospage,
+  app-procurementpage
+) .product-hero > div > div:first-child span.text-gray-500 {
+  color: var(--brand-accent) !important;
+}
+
+:where(app-module-detail, app-optima-xcloud) .site-hero :is(
+  .module-breadcrumb,
+  .cloud-breadcrumbs
+) {
+  color: var(--public-dark-muted) !important;
+}
+
+:where(app-module-detail, app-optima-xcloud) .site-hero :is(
+  .module-breadcrumb a,
+  .cloud-breadcrumbs a
+) {
+  color: var(--public-dark-muted) !important;
+}
+
+:where(app-module-detail, app-optima-xcloud) .site-hero :is(
+  .module-breadcrumb [aria-current="page"],
+  .cloud-breadcrumbs [aria-current="page"]
+) {
+  color: var(--public-dark-text) !important;
+}
+
+:where(app-module-detail, app-optima-xcloud) .site-hero :is(
+  .module-breadcrumb a,
+  .cloud-breadcrumbs a
+):hover {
+  color: var(--brand-accent) !important;
 }

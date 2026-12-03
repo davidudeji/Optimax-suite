@@ -874,14 +874,15 @@
 }
 
 .home-page .pricing-action .button-dark {
-  border-color: var(--home-accent);
-  color: #07110f;
-  background: var(--home-accent);
+  border-color: var(--nav-cta-border);
+  color: var(--nav-cta-color);
+  background: var(--nav-cta-background);
 }
 
 .home-page .pricing-action .button-dark:hover {
-  border-color: #58c8bb;
-  background: #58c8bb;
+  border-color: var(--nav-cta-hover-background);
+  color: var(--nav-cta-color);
+  background: var(--nav-cta-hover-background);
 }
 
 .home-page .resource-image-link {
@@ -2650,6 +2651,19 @@
   border-color: var(--home-light-border);
   background: var(--home-light-surface);
   box-shadow: 0 8px 22px rgba(31, 66, 81, .045);
+}
+
+.home-page .landing-next-steps-section .pricing-action > p {
+  color: var(--home-light-muted);
+}
+
+.home-page .landing-next-steps-section .pricing-action .text-link {
+  color: var(--home-light-text);
+}
+
+.home-page .landing-next-steps-section .pricing-action .text-link:hover {
+  color: var(--home-light-text);
+  text-decoration: underline;
 }
 
 .home-page .landing-next-steps-section .resource-image-link {

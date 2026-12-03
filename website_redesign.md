@@ -683,3 +683,25 @@ Keep onboarding and blog/community workflow controls outside this styling.
 - Browser computed-style checks on the sales module page, OptimaXCloud,
   pricing, contact, industry, homepage, and footer confirmed the CTAs match
   the navbar's background, text color, radius, minimum height, and typography.
+
+## Follow-up — public text contrast and hero consistency
+
+**Status: implemented.**
+
+Keep public dark-hero headings near-white, supporting copy muted and readable,
+and eyebrow labels on the teal brand accent. Ensure module and Cloud
+breadcrumbs remain readable on dark surfaces. On light homepage sections,
+use dark readable text rather than inheriting dark-hero colors.
+
+### Implementation and verification
+
+- Standardized public hero heading, supporting-copy, eyebrow, and breadcrumb
+  colors. Legacy product hero copy uses the same muted text token as other
+  public page families.
+- Corrected caption and text-link contrast in the homepage's light pricing
+  panel, and aligned its CTA with the shared navbar treatment.
+- Production Angular build passed with existing optional-chain warnings in
+  blog and forum templates.
+- Browser computed-style checks across product/module, Cloud, pricing,
+  contact, industry, blog, and community hero families confirmed readable
+  text colors and consistent dark hero surfaces.
