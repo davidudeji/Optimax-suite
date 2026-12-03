@@ -75,6 +75,23 @@ describe('HomeComponent', () => {
     expect(fixture.nativeElement.querySelectorAll('main > section').length).toBe(6);
   });
 
+  it('places the dashboard carousel beside the problem content, not in the hero', () => {
+    const main = fixture.nativeElement.querySelector('main');
+    const problemSection = main.querySelector('.landing-problem-section');
+
+    expect(main.querySelector('.landing-hero-section .hero-visual')).toBeNull();
+    expect(problemSection.querySelector('h2').textContent.trim()).toBe('What OptimaX ERP Solves');
+    expect(problemSection.querySelectorAll('.challenge-row').length).toBe(4);
+    expect(problemSection.querySelector('.hero-visual')).not.toBeNull();
+    expect(problemSection.textContent).not.toContain('Talk to our team');
+  });
+
+  it('keeps the benefits carousel within the connected-platform section', () => {
+    const platformSection = fixture.nativeElement.querySelector('.landing-platform-section');
+
+    expect(platformSection.querySelector('.benefit-carousel')).not.toBeNull();
+  });
+
   it('scrolls to a selected feature slide', () => {
     const viewport = document.createElement('div');
     Object.defineProperty(viewport, 'clientWidth', { value: 320 });
@@ -123,16 +140,17 @@ describe('HomeComponent', () => {
     expect(component.featuredPosts.map((post) => post.slug)).toEqual(['published-post']);
   });
 
-  it('configures the three hero dashboard slides', () => {
-    expect(component.heroSlides.length).toBe(3);
+  it('configures the dashboard slides shown in the problem section', () => {
+    expect(component.heroSlides.length).toBe(4);
     expect(component.heroSlides.map((slide) => slide.src)).toEqual([
-      '/assets/images/hero2.png',
+      '/assets/images/sales-transactions.png',
       '/assets/images/inventory-analytics.png',
       '/assets/images/hr-screenshot.png',
+      '/assets/images/sales-command-center.png',
     ]);
   });
 
-  it('selects and wraps hero carousel slides', () => {
+  it('selects and wraps dashboard carousel slides', () => {
     component.selectHeroSlide(2);
     expect(component.activeHeroIndex).toBe(2);
 

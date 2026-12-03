@@ -5,16 +5,17 @@
 This document defines the redesign of the OptimaX Suites homepage and records
 its implementation status.
 
-The goal is to give the landing page a dark, polished visual direction inspired
-by the supplied Native Teams reference while organizing the homepage into
-exactly six top-level content sections. The shared navbar and footer should
-also use this dark visual treatment consistently across every page.
+The goal is to give the landing page a polished visual direction inspired by
+the supplied Native Teams references while organizing the homepage into
+exactly six top-level content sections. Alternate dark and light backgrounds
+across those sections, beginning with a dark hero. Keep the shared navbar and
+footer dark and consistent across every page.
 
 The six-section count applies to content inside the homepage `<main>`. The
-global navigation and footer are outside that count. Dark styling applies to
-the homepage content and to the shared navbar and footer on all routes.
-Other route content should retain its current appearance unless a separate
-site-wide page-theme scope is approved.
+global navigation and footer are outside that count. The alternating theme
+applies to the homepage content; the shared navbar and footer stay dark on all
+routes. Other route content should retain its current appearance unless a
+separate site-wide page-theme scope is approved.
 
 ## Research and current state
 
@@ -46,18 +47,24 @@ site-wide page-theme scope is approved.
 4. Consolidate the existing homepage into exactly six top-level content
    sections without losing useful content, routes, or interactions.
 5. Preserve responsive behavior, accessibility, and existing Angular patterns.
-6. Keep the shared navbar and footer visually consistent on every route.
+6. Alternate light and dark surfaces across the six homepage sections while
+   keeping the shared navbar and footer consistently dark on every route.
 
 ## Visual direction
 
 ### Palette and surfaces
 
-- Use deep navy or charcoal for the page background, with a small number of
-  subtly differentiated dark panel surfaces.
+- Alternate full-width deep navy/charcoal and clean light neutral section
+  backgrounds on the homepage. Start with the dark hero and maintain clear
+  visual separation without adding decorative bands or disrupting the
+  six-section structure.
+- Use near-white text on dark sections and dark ink on light sections. Cards,
+  tables, links, focus states, and muted copy must remain legible on each
+  surface.
 - Retain the approved OptimaX teal (`#36ADA3`) as the primary accent. Use it
   selectively for emphasis, interactions, focus states, and CTA treatment.
-- Use high-contrast near-white headings and clearly legible muted text for
-  secondary copy.
+- Keep headings and secondary copy high-contrast on each surface: near-white
+  and muted-light on dark sections, dark ink and slate on light sections.
 - Use subtle borders and restrained shadows to separate content. Avoid
   excessive gradients, glowing effects, or decorative cards without a purpose.
 - Verify text, button, focus, and disabled-state contrast; do not assume that a
@@ -72,9 +79,13 @@ site-wide page-theme scope is approved.
   different page content using sufficient tint, contrast, and backdrop blur.
 - Use the same shared footer on every route, with the hero's dark palette,
   consistent text and link contrast, and no route-specific light variant.
-- Retain the current dashboard preview carousel as the primary hero visual.
-  Keep the headline, supporting proposition, and primary demo action easy to
-  scan.
+- Remove the dashboard carousel from the hero. Center the hero headline,
+  supporting proposition, and CTA group in the available width; use a bold,
+  prominent headline with clear hierarchy.
+- Place the existing dashboard preview carousel on the right side of the
+  “What OptimaX ERP Solves” section. Do not duplicate the carousel in the
+  hero. Preserve its existing slides, controls, accessible labels, and
+  autoplay/pause behavior.
 - Use one primary CTA and one secondary path at most. Keep visible keyboard
   focus and touch-friendly targets.
 - The Native Teams reference’s split composition and trust-strip placement may
@@ -98,12 +109,12 @@ site-wide page-theme scope is approved.
 
 | # | Section | Content to consolidate |
 |---|---|---|
-| 1 | **Hero and trust** | Current hero, partner logos, and counters. Keep the product dashboard, concise value proposition, demo CTA, and verified trust indicators together. Render partner logo images in a muted, semi-transparent, full-viewport-width marquee directly after the hero. |
-| 2 | **The problem OptimaX solves** | “Get to know OptimaX” introduction and the challenge/outcome rows. State the value proposition once, then connect common operational problems to their corresponding outcomes. |
-| 3 | **One connected platform** | Feature carousel and ecosystem visualization. Present the eight modules as one organized platform showcase, with concise capability descriptions and existing module links. |
-| 4 | **See the product and evaluate fit** | Product video preview and comparison content. Lead with the demonstration and present the comparison in a compact, readable form, retaining access to the full information. |
-| 5 | **Built for your business** | Industry mosaic, relevant business principles, and customer proof. Keep industry links useful and include testimonials or numerical claims only when verified and approved. |
-| 6 | **Explore and take the next step** | Pricing entry point, selected resource links, and final CTA. Organize these as clear paths for visitors who are ready to compare plans, learn more, or speak with the team. |
+| 1 | **Hero and trust — dark** | Center the bold hero proposition and CTA group; do not show the dashboard carousel here. Keep partner logos and counters in this section and render logo images in a muted, semi-transparent, full-viewport-width marquee directly after the hero. |
+| 2 | **What OptimaX ERP Solves — light** | Use a two-column layout. Fit the heading, concise introduction, and all four existing problem/outcome rows in the left column. Remove the “Talk to our team” link from this block. Move the dashboard preview carousel from the hero to the right column, retaining its current slides and accessible controls. |
+| 3 | **One connected platform — dark** | Consolidate the benefits feature carousel and ecosystem visualization. Present the eight modules as one organized platform showcase, with concise capability descriptions and existing module links. |
+| 4 | **See the product and evaluate fit — light** | Product video preview and comparison content. Lead with the demonstration and present the comparison in a compact, readable form, retaining access to the full information. |
+| 5 | **Built for your business — dark** | Industry mosaic, relevant business principles, and customer proof. Keep industry links useful and include testimonials or numerical claims only when verified and approved. |
+| 6 | **Explore and take the next step — light** | Pricing entry point, selected resource links, and final CTA. Organize these as clear paths for visitors who are ready to compare plans, learn more, or speak with the team. The final CTA is a full-bleed dark band within the light section. |
 
 The six sections should be semantic content groups with a clear heading
 hierarchy. Partner, counter, comparison, and testimonial components may remain
@@ -119,8 +130,17 @@ top-level content sections. Use appropriate internal elements such as
   content.
 - Preserve existing Angular routing and meaningful homepage anchors, updating
   anchor targets as sections are reorganized.
+- Configure and verify the OptimaXCloud overview, platform, integrations,
+  solutions, migration, pricing, and documentation routes used by navbar,
+  footer, and in-page links.
 - Preserve the dashboard and benefits carousels, video-preview behavior,
   featured-resource data, and module links.
+- Keep the dashboard carousel in exactly one location: the right column of
+  “What OptimaX ERP Solves”. Preserve carousel functionality after moving it.
+- Keep the hero text centered and prominent without a dashboard visual.
+- Keep the “What OptimaX ERP Solves” heading, introduction, and problem/outcome
+  content fitted in the left column; omit its former “Talk to our team” link.
+  Stack the columns cleanly on narrow screens without horizontal overflow.
 - Retarget or remove scroll/reveal observers when their current section
   elements move; avoid observers pointing at removed or inappropriate targets.
 - Verify customer testimonials, review counts, ratings, partner marks, and
@@ -143,12 +163,13 @@ top-level content sections. Use appropriate internal elements such as
 1. Confirm the homepage-content scope, shared shell scope across all routes,
    and reconcile the earlier light-mode brief.
 2. Define shared dark surface, text, border, accent, and interaction tokens
-   for the navbar and footer, plus homepage-scoped tokens for page content.
-   Avoid unintentionally darkening unrelated route content.
+   for the navbar and footer, plus homepage-scoped tokens for dark and light
+   sections. Avoid unintentionally changing unrelated route content.
 3. Restructure the homepage template into the six content sections, retaining
    component behavior, links, IDs, and accessible names.
-4. Apply the dark visual treatment to the homepage sections and to the shared
-   navbar and footer on every route. Keep non-homepage route content unchanged.
+4. Alternate dark and light visual treatments across the six homepage
+   sections, and apply the shared dark treatment to the navbar and footer on
+   every route. Keep non-homepage route content unchanged.
 5. Review and refine responsive layouts, contrast, content hierarchy, and
    motion preferences.
 6. Run the existing Angular build and focused tests, then verify the homepage
@@ -161,14 +182,19 @@ top-level content sections. Use appropriate internal elements such as
 - Existing homepage content and meaningful interactions are represented
   within the six sections, with no broken module, pricing, resource, or
   conversion links.
-- The dark visual treatment is cohesive, uses OptimaX branding, and does not
-  unintentionally change the appearance of unrelated routes.
+- The homepage's six top-level content sections alternate dark/light, starting
+  dark and ending light, with legible foreground and interaction contrast.
+- The palette uses OptimaX branding and does not unintentionally change the
+  appearance of unrelated route content.
 - The shared navbar and footer use the same dark theme on every route.
 - The navbar remains dark and translucent while scrolling, without switching
   to an opaque or light background; its links, dropdowns, and CTA remain
   readable and keyboard-accessible over page content.
-- The hero prioritizes the product proposition, dashboard visual, and clear
-  next action.
+- The hero presents a bold, centered proposition and clear next action without
+  the dashboard carousel.
+- The light “What OptimaX ERP Solves” section uses a balanced two-column
+  desktop layout: all problem/solution copy on the left, the existing
+  dashboard carousel on the right, and a readable stacked layout on mobile.
 - The trusted-logo strip uses partner logo images with a muted,
   semi-transparent treatment and moves continuously across the full viewport
   width; reduced-motion mode remains static and the page has no horizontal
@@ -183,29 +209,28 @@ top-level content sections. Use appropriate internal elements such as
 
 The homepage redesign is implemented. The homepage template now has six
 top-level `<section>` elements. The hero, partners, and impact metrics share
-the first section; existing benefits remain together; the platform ecosystem
-and operational challenges share a section; the product video and comparison
-share a section; industries, testimonials, and principles share a section;
-and pricing, resources, and the final CTA share the last section.
+the first section; the problem statement, four outcome rows, and dashboard
+carousel share the second section; the platform ecosystem and benefits
+carousel share a section; the product video and comparison share a section;
+industries, testimonials, and principles share a section; and pricing,
+resources, and the final CTA share the last section.
 
 The partners, counter, comparison, and testimonials components now use
 non-landmark wrappers when embedded on the homepage, preventing their content
 from adding extra section landmarks. Existing carousel, video, comparison,
-blog, route, and anchor behavior is retained. The homepage dark palette and
-component adjustments are scoped to the homepage; global section alternation
-continues to apply to unrelated page sections.
+blog, route, and anchor behavior is retained. Homepage content styles are
+scoped to the homepage; shared navigation and footer styling is scoped to the
+shared shell.
 
 ### Verification
 
 - Production Angular build passed. It reports existing optional-chain
   warnings in blog and forum templates.
-- Browser verification confirmed exactly six `main > section` elements and
-  no document-level horizontal overflow at 320, 375, 430, 768, 1024, 1280,
-  1440, and 1920px. The hero dashboard image loaded at desktop width, and the
-  homepage rendered at mobile width. Hero and feature-carousel selection
-  controls also updated their active state. The final CTA rendered with the
-  intended teal background and dark text after overriding the global button
-  styles.
+- Browser verification confirmed exactly six `main > section` elements, no
+  dashboard carousel in the hero, all four problem rows beside the dashboard
+  on desktop, and the feature carousel within the platform section. Both
+  carousel controls changed their active slide. The problem copy and dashboard
+  stack on mobile without horizontal overflow.
 - The focused homepage test command could not run because the existing
   `src/app/openai.service.spec.ts` imports `OpenaiService`, while
   `src/app/openai.service.ts` exports `OpenAIService`. Those unrelated files
@@ -316,3 +341,101 @@ shared navbar.
   content, and the homepage still contains exactly six top-level sections.
 - Verify the shared shell at mobile, tablet, and desktop widths, including
   route changes and scroll states.
+
+## Follow-up implementation — alternating homepage sections and cloud routes
+
+**Status: implemented — 2026-12-03.**
+
+The six homepage sections now alternate between dark and light surfaces,
+starting with the dark hero and ending with the light pricing/resources
+section. Dark sections retain near-white text; light sections use dark ink,
+muted slate copy, white feature cards, and teal/dark-blue links and focus
+states. The final conversion CTA uses a full-width dark band within the light
+sixth section. Navbar and footer remain dark across every route.
+
+OptimaXCloud navigation links previously pointed to valid-looking URLs, but
+none of those URLs had entries in `app-routing.module.ts`. The wildcard route
+therefore redirected every cloud destination to the homepage, and the cloud
+component never received its required `cloudPage` route data. Added explicit
+routes with the corresponding page data for overview, platform, integrations,
+solutions, migration, pricing, and documentation.
+
+### Verification
+
+- Production Angular build passed with existing optional-chain warnings in
+  blog and forum templates.
+- Browser verification confirmed the six homepage sections alternate dark,
+  light, dark, light, dark, light; the light-section headings, feature cards,
+  comparison table, and CTA panel have the intended contrasting surfaces.
+- At viewport widths 320, 375, 430, 768, 1024, 1440, and 1920px, the homepage
+  retained six sections and had no horizontal overflow.
+- Browser verification opened OptimaXCloud from its navbar menu, then used
+  all seven OptimaXCloud sub-navigation links; each displayed its matching
+  page heading and active navigation state. Trailing-slash URLs used by
+  existing footer and in-page links also resolved.
+- Focused Jasmine tests remain blocked by the unrelated
+  `OpenaiService`/`OpenAIService` import mismatch in
+  `src/app/openai.service.spec.ts`.
+
+## Follow-up specification — centered hero and problem/dashboard layout
+
+**Status: implemented — 2026-12-03.**
+
+Update the hero and the “What OptimaX ERP Solves” content while retaining the
+six-section architecture and alternating section themes:
+
+- In the dark hero, remove the dashboard preview carousel. Center the headline,
+  supporting copy, and CTA group horizontally, and make the headline bold and
+  visually prominent. Keep the existing hero wording and CTA destinations
+  unless separately approved.
+- Move the existing dashboard carousel to the right side of the light
+  “What OptimaX ERP Solves” section. Reuse its current dashboard slides,
+  controls, accessible labels, and behavior; do not render a duplicate in the
+  hero.
+- Use the section's left column for the exact heading “What OptimaX ERP
+  Solves”, its concise introductory copy, and all four existing
+  problem/outcome rows. Ensure the content fits the column without clipping
+  or crowding. Remove the “Talk to our team” link from this section.
+- Move the existing “Get to know OptimaX” feature carousel content into the
+  dark “One connected platform” section alongside the ecosystem visualization,
+  preserving its slides, links, and controls.
+- On narrow viewports, stack the copy/problem list and dashboard carousel in
+  a clear reading order, retain usable carousel controls, and prevent
+  horizontal overflow. Keep the hero proposition centered at mobile sizes.
+
+### Acceptance criteria
+
+- The hero contains centered, bold text and its existing CTA group, with no
+  dashboard carousel.
+- The “What OptimaX ERP Solves” section displays all four problem/outcome
+  rows and introductory copy on the left, no “Talk to our team” link, and the
+  existing dashboard carousel on the right at desktop widths.
+- Enlarge the dashboard preview to use the available right-column space and,
+  where desktop dimensions allow, align its height with the full problem list.
+  Keep the entire dashboard visible without cropping or distortion.
+- Dashboard carousel slides, controls, accessibility, and behavior continue
+  to work after moving; the benefits carousel remains available in the
+  connected-platform section.
+- The six top-level section count and dark/light alternation remain intact,
+  with responsive layouts free of horizontal overflow.
+
+### Implementation and verification
+
+- Moved the existing dashboard carousel from the hero into the right column
+  of “What OptimaX ERP Solves”; kept its images, accessible labels, selectors,
+  and autoplay pause behavior.
+- Centered and emphasized the hero copy and CTA group. Consolidated the
+  problem introduction and all four outcomes in the left column, removing the
+  section-specific contact link.
+- Moved the existing benefits carousel alongside the ecosystem content in the
+  dark connected-platform section, preserving its controls and feature links.
+- Expanded the problem section's desktop content width and made the dashboard
+  preview fill the right column vertically while preserving its full image;
+  narrower layouts retain a wide, stacked dashboard.
+- Production Angular build passed, with existing optional-chain warnings in
+  blog and forum templates. Browser checks confirmed six sections, both
+  carousel controls working, and no horizontal overflow at 320, 375, 430,
+  768, 1024, 1440, and 1920px.
+- Focused Jasmine tests remain blocked by the unrelated
+  `OpenaiService`/`OpenAIService` import mismatch in
+  `src/app/openai.service.spec.ts`.

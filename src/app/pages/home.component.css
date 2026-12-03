@@ -587,127 +587,6 @@
 }
 
 .home-page {
-  --home-light-background: #f5f7f8;
-  --home-light-surface: #ffffff;
-  --home-light-text: #172b36;
-  --home-light-muted: #526174;
-  --home-light-border: #dce5e8;
-}
-
-.home-page .landing-section--light,
-.home-page .benefits-section {
-  color: var(--home-light-text);
-  background: var(--home-light-background);
-}
-
-.home-page .benefits-section {
-  border-color: var(--home-light-border);
-}
-
-.home-page .benefits-section .benefits-heading,
-.home-page .benefits-section .feature-card-heading h3 {
-  color: var(--home-light-text);
-}
-
-.home-page .benefits-section .benefits-intro p,
-.home-page .benefits-section .feature-details li {
-  color: var(--home-light-muted);
-}
-
-.home-page .benefits-section .feature-card {
-  border-color: var(--home-light-border);
-  background: var(--home-light-surface);
-  box-shadow: 0 8px 22px rgba(31, 66, 81, .045);
-}
-
-.home-page .benefits-section .feature-card-heading,
-.home-page .benefits-section .feature-link {
-  border-color: #e7edef;
-}
-
-.home-page .benefits-section .benefit-arrow {
-  border-color: var(--home-light-border);
-  color: var(--home-light-text);
-  background: var(--home-light-surface);
-}
-
-.home-page .landing-demo-section .showcase-section {
-  color: var(--home-light-text);
-  background: transparent;
-}
-
-.home-page .landing-demo-section .showcase-heading h2 {
-  color: var(--home-light-text);
-}
-
-.home-page .landing-demo-section .showcase-heading > p {
-  color: var(--home-light-muted);
-}
-
-.home-page .landing-next-steps-section .pricing-section,
-.home-page .landing-next-steps-section .resources-section {
-  color: var(--home-light-text);
-  background: transparent;
-}
-
-.home-page .landing-next-steps-section .pricing-copy h2,
-.home-page .landing-next-steps-section .resources-copy h2,
-.home-page .landing-next-steps-section .resource-card-copy h3,
-.home-page .landing-next-steps-section .resource-title {
-  color: var(--home-light-text);
-}
-
-.home-page .landing-next-steps-section .pricing-copy > p,
-.home-page .landing-next-steps-section .resources-copy > p,
-.home-page .landing-next-steps-section .resource-card-copy > p {
-  color: var(--home-light-muted);
-}
-
-.home-page .landing-next-steps-section .pricing-action,
-.home-page .landing-next-steps-section .resource-card {
-  border-color: var(--home-light-border);
-  background: var(--home-light-surface);
-  box-shadow: 0 8px 22px rgba(31, 66, 81, .045);
-}
-
-.home-page .landing-next-steps-section .resource-image-link {
-  background: #eaf1f2;
-}
-
-.home-page .landing-next-steps-section .resource-link {
-  border-color: #cdd9de;
-  color: var(--home-light-text);
-}
-
-.home-page .landing-next-steps-section .resource-link:hover {
-  background: #edf4f3;
-}
-
-.home-page .landing-next-steps-section .final-cta {
-  width: min(1232px, calc(100% - 48px));
-  min-height: 340px;
-  margin: 0 auto clamp(28px, 5vw, 56px);
-  padding: 64px clamp(24px, 6vw, 72px);
-  border-radius: 20px;
-}
-
-.home-page .landing-section--light a:focus-visible,
-.home-page .landing-section--light button:focus-visible,
-.home-page .landing-section--light [tabindex]:focus-visible,
-.home-page .benefits-section a:focus-visible,
-.home-page .benefits-section button:focus-visible {
-  outline-color: #087c70;
-}
-
-@media (max-width: 760px) {
-  .home-page .landing-next-steps-section .final-cta {
-    width: calc(100% - 32px);
-    min-height: 320px;
-    padding: 48px 24px;
-  }
-}
-
-.home-page {
   --home-background: #080b10;
   --home-surface: #0e131a;
   --home-raised: #151c25;
@@ -2592,5 +2471,347 @@
     opacity: 1;
     transform: none;
     transition: none;
+  }
+}
+
+.home-page {
+  --home-light-background: #f5f7f8;
+  --home-light-surface: #ffffff;
+  --home-light-text: #172b36;
+  --home-light-muted: #526174;
+  --home-light-border: #dce5e8;
+}
+
+.home-page .landing-section--light,
+.home-page .benefits-section {
+  color: var(--home-light-text);
+  background: var(--home-light-background);
+}
+
+.home-page .benefits-section {
+  border-color: var(--home-light-border);
+}
+
+.home-page .benefits-section .benefits-heading,
+.home-page .benefits-section .feature-card-heading h3 {
+  color: var(--home-light-text);
+}
+
+.home-page .benefits-section .benefits-intro p,
+.home-page .benefits-section .feature-details li {
+  color: var(--home-light-muted);
+}
+
+.home-page .benefits-section .feature-card {
+  border-color: var(--home-light-border);
+  background: var(--home-light-surface);
+  box-shadow: 0 8px 22px rgba(31, 66, 81, .045);
+}
+
+.home-page .benefits-section .feature-card-heading,
+.home-page .benefits-section .feature-link {
+  border-color: #e7edef;
+}
+
+.home-page .benefits-section .benefit-arrow {
+  border-color: var(--home-light-border);
+  color: var(--home-light-text);
+  background: var(--home-light-surface);
+}
+
+.home-page .landing-demo-section .showcase-section {
+  color: var(--home-light-text);
+  background: transparent;
+}
+
+.home-page .landing-demo-section .showcase-heading h2 {
+  color: var(--home-light-text);
+}
+
+.home-page .landing-demo-section .showcase-heading > p {
+  color: var(--home-light-muted);
+}
+
+.home-page .landing-next-steps-section .pricing-section,
+.home-page .landing-next-steps-section .resources-section {
+  color: var(--home-light-text);
+  background: transparent;
+}
+
+.home-page .landing-next-steps-section .pricing-copy h2,
+.home-page .landing-next-steps-section .resources-copy h2,
+.home-page .landing-next-steps-section .resource-card-copy h3,
+.home-page .landing-next-steps-section .resource-title {
+  color: var(--home-light-text);
+}
+
+.home-page .landing-next-steps-section .pricing-copy > p,
+.home-page .landing-next-steps-section .resources-copy > p,
+.home-page .landing-next-steps-section .resource-card-copy > p {
+  color: var(--home-light-muted);
+}
+
+.home-page .landing-next-steps-section .pricing-action,
+.home-page .landing-next-steps-section .resource-card {
+  border-color: var(--home-light-border);
+  background: var(--home-light-surface);
+  box-shadow: 0 8px 22px rgba(31, 66, 81, .045);
+}
+
+.home-page .landing-next-steps-section .resource-image-link {
+  background: #eaf1f2;
+}
+
+.home-page .landing-next-steps-section .resource-link {
+  border-color: #cdd9de;
+  color: var(--home-light-text);
+}
+
+.home-page .landing-next-steps-section .resource-link:hover {
+  background: #edf4f3;
+}
+
+.home-page .landing-next-steps-section .final-cta {
+  width: 100%;
+  min-height: 340px;
+  margin: 0;
+  padding: 64px max(calc((100vw - 1232px) / 2), 24px);
+  border-radius: 0;
+}
+
+.home-page .landing-section--light a:focus-visible,
+.home-page .landing-section--light button:focus-visible,
+.home-page .landing-section--light [tabindex]:focus-visible,
+.home-page .benefits-section a:focus-visible,
+.home-page .benefits-section button:focus-visible {
+  outline-color: #087c70;
+}
+
+@media (max-width: 760px) {
+  .home-page .landing-next-steps-section .final-cta {
+    width: 100%;
+    min-height: 320px;
+    padding: 48px 24px;
+    border-radius: 0;
+  }
+}
+
+.home-page .hero-content--centered {
+  display: flex;
+  justify-content: center;
+  text-align: center;
+}
+
+.home-page .hero-content--centered .hero-copy {
+  width: 100%;
+  max-width: 920px;
+}
+
+.home-page .hero-content--centered .hero-copy h1 {
+  max-width: none;
+  font-size: clamp(46px, 6vw, 78px);
+  font-weight: 800;
+  letter-spacing: -.06em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+.home-page .hero-content--centered .hero-description {
+  max-width: 720px;
+  margin-inline: auto;
+}
+
+.home-page .hero-content--centered .hero-actions {
+  justify-content: center;
+}
+
+.home-page .landing-problem-section {
+  overflow: hidden;
+}
+
+.home-page .landing-problem-section .challenge-section {
+  grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr);
+  align-items: stretch;
+  gap: clamp(32px, 5vw, 76px);
+  color: var(--home-light-text);
+  background: transparent;
+}
+
+.home-page .landing-problem-section .challenge-section.section-pad {
+  padding-inline: max(calc((100vw - 1600px) / 2), 24px);
+}
+
+.home-page .landing-problem-section .challenge-copy {
+  min-width: 0;
+}
+
+.home-page .landing-problem-section .challenge-heading h2 {
+  color: var(--home-light-text);
+  font-size: clamp(34px, 3.8vw, 48px);
+  font-weight: 750;
+  text-wrap: balance;
+}
+
+.home-page .landing-problem-section .challenge-heading > p {
+  max-width: 540px;
+  margin-top: 16px;
+  color: var(--home-light-muted);
+}
+
+.home-page .landing-problem-section .challenge-list {
+  margin-top: 26px;
+  border-color: var(--home-light-border);
+}
+
+.home-page .landing-problem-section .challenge-row {
+  grid-template-columns: minmax(0, 1fr) minmax(145px, .62fr);
+  min-height: 88px;
+  border-color: var(--home-light-border);
+}
+
+.home-page .landing-problem-section .challenge-row h3 {
+  color: var(--home-light-text);
+}
+
+.home-page .landing-problem-section .challenge-row p {
+  color: var(--home-light-muted);
+}
+
+.home-page .landing-problem-section .challenge-result {
+  border-color: rgba(8, 124, 112, .25);
+  color: #075d56;
+  background: rgba(8, 124, 112, .08);
+}
+
+.home-page .problem-dashboard {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+}
+
+.home-page .problem-dashboard .hero-carousel-stage {
+  flex: 1 1 auto;
+  min-height: 0;
+  aspect-ratio: auto;
+}
+
+.home-page .problem-dashboard .dashboard-window {
+  display: grid;
+  place-items: center;
+}
+
+.home-page .problem-dashboard .dashboard-window img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.home-page .problem-dashboard .hero-carousel-selector {
+  background: rgba(23, 43, 54, .3);
+}
+
+.home-page .problem-dashboard .hero-carousel-selector.active {
+  background: #087c70;
+}
+
+.home-page .platform-benefits-section {
+  padding-block: clamp(48px, 6vw, 80px);
+  border: 0;
+  color: var(--home-text);
+  background: transparent;
+}
+
+.home-page .platform-benefits-section .benefits-heading,
+.home-page .platform-benefits-section .feature-card-heading h3 {
+  color: var(--home-text);
+}
+
+.home-page .platform-benefits-section .benefits-intro p,
+.home-page .platform-benefits-section .feature-details li {
+  color: var(--home-muted);
+}
+
+.home-page .platform-benefits-section .feature-card {
+  border-color: var(--home-border);
+  background: var(--home-raised);
+  box-shadow: none;
+}
+
+.home-page .platform-benefits-section .feature-card-heading,
+.home-page .platform-benefits-section .feature-link {
+  border-color: var(--home-border);
+}
+
+.home-page .platform-benefits-section .feature-link,
+.home-page .platform-benefits-section .feature-details li span {
+  color: var(--home-accent);
+}
+
+.home-page .platform-benefits-section .benefit-arrow {
+  border-color: var(--home-border);
+  color: var(--home-text);
+  background: var(--home-raised);
+}
+
+.home-page .platform-benefits-section .benefit-arrow:hover {
+  border-color: var(--home-accent);
+  color: #07110f;
+  background: var(--home-accent);
+}
+
+.home-page .platform-benefits-section a:focus-visible,
+.home-page .platform-benefits-section button:focus-visible,
+.home-page .platform-benefits-section [tabindex]:focus-visible {
+  outline-color: #82e1d6;
+}
+
+@media (max-width: 1279px) {
+  .home-page .landing-problem-section .challenge-section {
+    grid-template-columns: 1fr;
+    gap: 34px;
+  }
+
+  .home-page .problem-dashboard {
+    width: min(100%, 1000px);
+    margin-inline: auto;
+  }
+
+  .home-page .problem-dashboard .hero-carousel-stage {
+    flex: 0 0 auto;
+    aspect-ratio: 16 / 9;
+  }
+}
+
+@media (max-width: 760px) {
+  .home-page .platform-benefits-section {
+    padding: 44px 24px;
+  }
+}
+
+@media (max-width: 640px) {
+  .home-page .hero-content--centered .hero-actions .button {
+    width: 100%;
+    max-width: 320px;
+  }
+
+  .home-page .landing-problem-section .challenge-section.section-pad {
+    padding-inline: 20px;
+  }
+
+  .home-page .landing-problem-section .challenge-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    padding-block: 18px;
+  }
+
+  .home-page .landing-problem-section .challenge-result {
+    justify-self: start;
+  }
+
+  .home-page .platform-benefits-section {
+    padding: 40px 16px;
   }
 }

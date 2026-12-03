@@ -6,7 +6,7 @@
       <div class="hero-glow hero-glow-one" aria-hidden="true"></div>
       <div class="hero-glow hero-glow-two" aria-hidden="true"></div>
 
-      <div class="hero-content">
+      <div class="hero-content hero-content--centered">
         <div class="hero-copy">
           <h1 id="hero-title">Your entire business.<br /><span>One connected platform.</span></h1>
           <p class="hero-description">
@@ -22,11 +22,43 @@
             </a>
             <a class="button button-outline" href="#platform">Explore Optimax ERP</a>
           </div>
+        </div>
+      </div>
+    </div>
 
+    <app-partners></app-partners>
+    <app-counter></app-counter>
+    </section>
+
+    <section class="landing-section landing-section--light landing-problem-section" aria-labelledby="challenge-title">
+      <div class="challenge-section section-pad" #challengeSection>
+        <div class="challenge-copy">
+          <div class="challenge-heading">
+            <h2 id="challenge-title">What OptimaX ERP Solves</h2>
+            <p>Bring people and processes into one shared view, and spend less time piecing together what’s happening.</p>
+          </div>
+          <div class="challenge-list">
+            <article class="challenge-row">
+              <div><h3>Disconnected systems</h3><p>Information lives across different tools and teams.</p></div>
+              <span class="challenge-result">Connected business data</span>
+            </article>
+            <article class="challenge-row">
+              <div><h3>Limited visibility</h3><p>Getting a clear view of daily operations takes too long.</p></div>
+              <span class="challenge-result">Centralized dashboards</span>
+            </article>
+            <article class="challenge-row">
+              <div><h3>Manual processes</h3><p>Routine work creates friction across departments.</p></div>
+              <span class="challenge-result">Coordinated workflows</span>
+            </article>
+            <article class="challenge-row">
+              <div><h3>Decisions without context</h3><p>Teams need timely information to move with confidence.</p></div>
+              <span class="challenge-result">Reports in one place</span>
+            </article>
+          </div>
         </div>
 
         <div
-          class="hero-visual"
+          class="hero-visual problem-dashboard"
           role="region"
           aria-roledescription="carousel"
           aria-label="OptimaX dashboard previews"
@@ -71,13 +103,54 @@
           </div>
         </div>
       </div>
-    </div>
-
-    <app-partners></app-partners>
-    <app-counter></app-counter>
     </section>
 
-    <section class="landing-section landing-section--light benefits-section" aria-labelledby="benefits-title">
+    <section class="landing-section landing-platform-section" id="platform" aria-labelledby="platform-title">
+    <div class="ecosystem-section section-pad">
+      <div class="section-heading ecosystem-heading" #ecosystemHeading>
+        <h2 id="platform-title">Power every part<br /><em>of your business.</em></h2>
+        <p>
+          Explore our integrated ERP modules designed to connect your finance, people,
+          sales and operations. Discover how every part of your business works better together.
+        </p>
+      </div>
+
+      <div class="ecosystem-layout" [class.has-active-module]="activeEcosystemModule">
+        <div class="ecosystem-center" aria-label="Eight connected OptimaX business modules">
+          <div class="ecosystem-ring ring-outer" aria-hidden="true"></div>
+          <div class="ecosystem-ring ring-inner" aria-hidden="true"></div>
+          <div class="ecosystem-core">
+            <img src="/assets/images/optimax-app-logo.png" alt="" width="72" height="72" />
+            <b>OPTIMAX</b>
+            <span>One platform.<br />Every function.</span>
+          </div>
+          <div class="ecosystem-orbit">
+            <a
+              *ngFor="let module of ecosystemModules"
+              class="ecosystem-module"
+              [ngClass]="'position-' + module.position"
+              [class.active]="activeEcosystemModule === module.title"
+              [href]="module.href"
+              [attr.aria-label]="'Explore ' + module.title + ': ' + module.description"
+              (mouseenter)="activeEcosystemModule = module.title"
+              (mouseleave)="activeEcosystemModule = ''"
+              (focus)="activeEcosystemModule = module.title"
+              (blur)="activeEcosystemModule = ''"
+            >
+              <span class="ecosystem-module-icon" aria-hidden="true">
+                <i class="fa-solid" [ngClass]="'fa-' + module.icon"></i>
+              </span>
+              <span class="ecosystem-module-copy">
+                <b>{{ module.title }}</b>
+                <small>{{ module.description }}</small>
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="benefits-section platform-benefits-section">
       <div class="benefits-container">
         <div class="benefits-intro">
           <h2 class="benefits-heading" id="benefits-title">Get to know OptimaX</h2>
@@ -186,77 +259,6 @@
             </div>
           </div>
         </div>
-      </div>
-    </section>
-
-    <section class="landing-section landing-platform-section" id="platform" aria-labelledby="platform-title">
-    <div class="ecosystem-section section-pad">
-      <div class="section-heading ecosystem-heading" #ecosystemHeading>
-        <h2 id="platform-title">Power every part<br /><em>of your business.</em></h2>
-        <p>
-          Explore our integrated ERP modules designed to connect your finance, people,
-          sales and operations. Discover how every part of your business works better together.
-        </p>
-      </div>
-
-      <div class="ecosystem-layout" [class.has-active-module]="activeEcosystemModule">
-        <div class="ecosystem-center" aria-label="Eight connected OptimaX business modules">
-          <div class="ecosystem-ring ring-outer" aria-hidden="true"></div>
-          <div class="ecosystem-ring ring-inner" aria-hidden="true"></div>
-          <div class="ecosystem-core">
-            <img src="/assets/images/optimax-app-logo.png" alt="" width="72" height="72" />
-            <b>OPTIMAX</b>
-            <span>One platform.<br />Every function.</span>
-          </div>
-          <div class="ecosystem-orbit">
-            <a
-              *ngFor="let module of ecosystemModules"
-              class="ecosystem-module"
-              [ngClass]="'position-' + module.position"
-              [class.active]="activeEcosystemModule === module.title"
-              [href]="module.href"
-              [attr.aria-label]="'Explore ' + module.title + ': ' + module.description"
-              (mouseenter)="activeEcosystemModule = module.title"
-              (mouseleave)="activeEcosystemModule = ''"
-              (focus)="activeEcosystemModule = module.title"
-              (blur)="activeEcosystemModule = ''"
-            >
-              <span class="ecosystem-module-icon" aria-hidden="true">
-                <i class="fa-solid" [ngClass]="'fa-' + module.icon"></i>
-              </span>
-              <span class="ecosystem-module-copy">
-                <b>{{ module.title }}</b>
-                <small>{{ module.description }}</small>
-              </span>
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="challenge-section section-pad" #challengeSection>
-      <div class="challenge-heading">
-        <h2 id="challenge-title">Complex operations<br />don’t need to feel complicated.</h2>
-        <p>Bring people and processes into one shared view, and spend less time piecing together what’s happening.</p>
-        <a class="text-link text-link-light" href="/contact">Talk to our team <span aria-hidden="true">↗</span></a>
-      </div>
-      <div class="challenge-list">
-        <article class="challenge-row">
-          <div><h3>Disconnected systems</h3><p>Information lives across different tools and teams.</p></div>
-          <span class="challenge-result">Connected business data</span>
-        </article>
-        <article class="challenge-row">
-          <div><h3>Limited visibility</h3><p>Getting a clear view of daily operations takes too long.</p></div>
-          <span class="challenge-result">Centralized dashboards</span>
-        </article>
-        <article class="challenge-row">
-          <div><h3>Manual processes</h3><p>Routine work creates friction across departments.</p></div>
-          <span class="challenge-result">Coordinated workflows</span>
-        </article>
-        <article class="challenge-row">
-          <div><h3>Decisions without context</h3><p>Teams need timely information to move with confidence.</p></div>
-          <span class="challenge-result">Reports in one place</span>
-        </article>
       </div>
     </div>
     </section>
