@@ -1,9 +1,8 @@
-import { DOCUMENT } from '@angular/common';
-import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { Meta, Title } from '@angular/platform-browser';
 import { Subscription } from 'rxjs';
 import { ProductPageMotionDirective } from '../../product-page-motion.directive';
+import { SeoMetadataService } from '../../seo-metadata.service';
 
 type ModuleId = 'inventory' | 'sales' | 'vendor';
 
@@ -290,9 +289,7 @@ export class ModuleDetailComponent implements OnInit, OnDestroy {
 
   constructor(
     private readonly route: ActivatedRoute,
-    private readonly titleService: Title,
-    private readonly metaService: Meta,
-    @Inject(DOCUMENT) private readonly document: Document
+    private readonly seoMetadataService: SeoMetadataService
   ) {}
 
   ngOnInit(): void {
@@ -307,19 +304,15 @@ export class ModuleDetailComponent implements OnInit, OnDestroy {
   }
 
   private updateSeo(): void {
-    const canonicalUrl = `https://optimaxsuites.com/${this.page.id === 'inventory' ? 'inventory-management' : this.page.id === 'sales' ? 'sales-management' : 'vendor-management'}`;
-    this.titleService.setTitle(this.page.seoTitle);
-    this.metaService.updateTag({ name: 'description', content: this.page.description });
-    this.metaService.updateTag({ property: 'og:title', content: this.page.seoTitle });
-    this.metaService.updateTag({ property: 'og:description', content: this.page.description });
-    this.metaService.updateTag({ property: 'og:url', content: canonicalUrl });
-
-    let canonical = this.document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
-    if (!canonical) {
-      canonical = this.document.createElement('link');
-      canonical.rel = 'canonical';
-      this.document.head.appendChild(canonical);
-    }
-    canonical.href = canonicalUrl;
+    const path = this.page.id === 'inventory'
+      ? '/inventory-management'
+      : this.page.id === 'sales'
+        ? '/sales-management'
+        : '/vendor-management';
+    this.seoMetadataService.update({
+      title: this.page.seoTitle,
+      description: this.page.description,
+      path,
+    });
   }
 }

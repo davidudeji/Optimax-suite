@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
+import { SeoMetadataService } from '../../seo-metadata.service';
 
 @Component({
   selector: 'app-industrypage',
@@ -93,12 +94,25 @@ export class IndustrypageComponent implements OnInit {
     },
   };
 
-  constructor(private route: ActivatedRoute) {}
+  constructor(
+    private route: ActivatedRoute,
+    private router: Router,
+    private seoMetadataService: SeoMetadataService
+  ) {}
 
   ngOnInit() {
     this.route.paramMap.subscribe(params => {
       this.slug = params.get('slug') || '';
-      this.industry = this.industries[this.slug] || this.industries['retail'];
+      this.industry = this.industries[this.slug] || null;
+      if (!this.industry) {
+        this.router.navigateByUrl('/not-found');
+        return;
+      }
+      this.seoMetadataService.update({
+        title: `${this.industry.name} ERP Solutions | OptimaX Suites`,
+        description: this.industry.description,
+        path: `/industries/${this.slug}`,
+      });
     });
   }
 }

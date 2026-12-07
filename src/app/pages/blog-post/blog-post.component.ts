@@ -5,6 +5,7 @@ import { BlogPost, BlogService } from '../../services/blog.service';
 import { ForumService, BlogEngagement, BlogComment } from '../../services/forum.service';
 import { ForumAuthService, ForumUser } from '../../services/forum-auth.service';
 import { SocialShareService } from '../../services/social-share.service';
+import { SeoMetadataService } from '../../seo-metadata.service';
 
 
 @Component({
@@ -40,7 +41,8 @@ export class BlogPostComponent implements OnInit, OnDestroy {
     private blogService: BlogService,
     private forumService: ForumService,
     public forumAuthService: ForumAuthService,
-    public share: SocialShareService
+    public share: SocialShareService,
+    private seoMetadataService: SeoMetadataService
   ) {}
 
   ngOnInit(): void {
@@ -53,6 +55,11 @@ export class BlogPostComponent implements OnInit, OnDestroy {
       this.engagement = null;
       this.comments = [];
       this.newComment = '';
+      this.seoMetadataService.update({
+        title: 'Article | OptimaX Insights',
+        description: 'Read business technology insights and ERP guides from OptimaX Suites.',
+        path: `/blog/${slug}`,
+      });
 
       const dataSub = combineLatest([
         this.blogService.posts$,
@@ -63,6 +70,12 @@ export class BlogPostComponent implements OnInit, OnDestroy {
         if (this.post) {
           this.loading = false;
           this.notFound = false;
+          this.seoMetadataService.update({
+            title: `${this.post.title} | OptimaX Insights`,
+            description: this.post.excerpt,
+            path: `/blog/${slug}`,
+            image: this.post.image,
+          });
           this.relatedPosts = posts
             .filter((p) => p.category === this.post!.category && p.slug !== slug)
             .slice(0, 3);
@@ -70,6 +83,12 @@ export class BlogPostComponent implements OnInit, OnDestroy {
         } else if (ready) {
           this.loading = false;
           this.notFound = true;
+          this.seoMetadataService.update({
+            title: 'Article Not Found | OptimaX Insights',
+            description: 'The requested article could not be found.',
+            path: `/blog/${slug}`,
+            robots: 'noindex,follow',
+          });
         }
       });
 

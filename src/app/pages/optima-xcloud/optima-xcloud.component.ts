@@ -1,8 +1,7 @@
-import { DOCUMENT } from '@angular/common';
-import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { Meta, Title } from '@angular/platform-browser';
 import { Subscription } from 'rxjs';
+import { SeoMetadataService } from '../../seo-metadata.service';
 
 type CloudPageId =
   | 'overview'
@@ -594,9 +593,7 @@ export class OptimaXCloudComponent implements OnInit, OnDestroy {
   constructor(
     private readonly route: ActivatedRoute,
     private readonly router: Router,
-    private readonly titleService: Title,
-    private readonly metaService: Meta,
-    @Inject(DOCUMENT) private readonly document: Document
+    private readonly seoMetadataService: SeoMetadataService
   ) {}
 
   ngOnInit(): void {
@@ -616,35 +613,11 @@ export class OptimaXCloudComponent implements OnInit, OnDestroy {
   }
 
   private updateSeo(): void {
-    const canonicalUrl = `https://optimaxsuites.com${this.pagePath(this.page.id)}`;
-    this.titleService.setTitle(this.page.title);
-    this.metaService.updateTag({
-      name: 'description',
-      content: this.page.description,
+    this.seoMetadataService.update({
+      title: this.page.title,
+      description: this.page.description,
+      path: this.pagePath(this.page.id),
     });
-    this.metaService.updateTag({
-      property: 'og:title',
-      content: this.page.title,
-    });
-    this.metaService.updateTag({
-      property: 'og:description',
-      content: this.page.description,
-    });
-    this.metaService.updateTag({ property: 'og:url', content: canonicalUrl });
-
-    this.setCanonicalUrl(canonicalUrl);
-  }
-
-  private setCanonicalUrl(url: string): void {
-    let canonical = this.document.querySelector<HTMLLinkElement>(
-      'link[rel="canonical"]'
-    );
-    if (!canonical) {
-      canonical = this.document.createElement('link');
-      canonical.rel = 'canonical';
-      this.document.head.appendChild(canonical);
-    }
-    canonical.href = url;
   }
 
   private pagePath(pageId: CloudPageId): string {

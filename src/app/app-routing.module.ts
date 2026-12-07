@@ -26,6 +26,7 @@ import { ForumThreadComponent } from './pages/forum-thread/forum-thread.componen
 import { ForumNewThreadComponent } from './pages/forum-new-thread/forum-new-thread.component';
 import { ForumVerifyComponent } from './pages/forum-verify/forum-verify.component';
 import { OptimaXCloudComponent } from './pages/optima-xcloud/optima-xcloud.component';
+import { NotFoundComponent } from './pages/not-found/not-found.component';
 
 const routes: Routes = [
   { path: '', component: HomeComponent },
@@ -66,8 +67,7 @@ const routes: Routes = [
   { path: 'community/category/:slug', component: ForumCategoryComponent },
   { path: 'community/thread/:slug', component: ForumThreadComponent },
 
-  // Catch-all redirect
-  { path: '**', redirectTo: '' },
+  { path: '**', component: NotFoundComponent },
 ];
 
 @NgModule({

@@ -528,8 +528,8 @@ textarea::placeholder {
 [class~="bg-[#2eb270]" i],
 [class~="bg-[#688a65]" i],
 [class~="bg-[#28a745]" i] {
-  background-color: var(--brand-teal) !important;
-  color: var(--brand-blue-deep) !important;
+  background-color: var(--brand-action) !important;
+  color: var(--brand-white) !important;
 }
 
 [class~="bg-[#fafafa]" i],
@@ -1905,10 +1905,7 @@ button[class*="bg-[#2EB270]"]:hover {
 ) .product-hero a[href="#"] {
   min-height: var(--nav-cta-height) !important;
   padding: 8px var(--nav-cta-padding-inline) !important;
-  border: 1px solid var(--nav-cta-border) !important;
   border-radius: var(--radius-control) !important;
-  color: var(--nav-cta-color) !important;
-  background-color: var(--nav-cta-background) !important;
   font-size: var(--nav-cta-font-size) !important;
   font-weight: var(--nav-cta-font-weight) !important;
   line-height: 1.25;
@@ -1977,9 +1974,19 @@ button[class*="bg-[#2EB270]"]:hover {
   app-procurementpage
 ) .product-hero a[href="#"]:hover {
   border-color: var(--nav-cta-hover-background) !important;
+  transform: translateY(-1px);
+}
+
+:where(app-site-footer) .footer-contact {
+  border-color: var(--nav-cta-border) !important;
+  color: var(--nav-cta-color) !important;
+  background-color: var(--nav-cta-background) !important;
+}
+
+:where(app-site-footer) .footer-contact:hover {
+  border-color: var(--nav-cta-hover-background) !important;
   color: var(--nav-cta-color) !important;
   background-color: var(--nav-cta-hover-background) !important;
-  transform: translateY(-1px);
 }
 
 :where(

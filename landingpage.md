@@ -1,683 +1,244 @@
-# OPTIMAX WEBSITE — FINAL DESIGN SYSTEM, BRANDING & UX CONSISTENCY OVERHAUL
-
-**Project:** Optimax Corporate Website  
-**Phase:** Final Website Improvement & UX Optimization  
-**Objective:** Establish a unified, premium enterprise design language across every page, eliminate inconsistent branding and layouts, and deliver a cohesive, intuitive, responsive website.
-
----
-
-# 1. PROJECT VISION
-
-Transform the existing Optimax website into a polished enterprise technology platform with a consistent visual identity, predictable navigation, refined user experience, and reusable design architecture.
-
-The website should communicate:
-
-- Enterprise credibility.
-- Technological innovation.
-- Operational efficiency.
-- Business scalability.
-- Professional software engineering.
-- Connected business management.
-
-The website must feel like one unified product ecosystem, not a collection of independently designed pages.
-
-**Core brand message:**
-
-"One platform. Your entire business, connected."
-
-**Supporting brand positioning:**
-
-"Engineering digital solutions that scale."
-
-# 2. PHASE ONE — COMPLETE WEBSITE AUDIT
-
-IMPORTANT: Do not start redesigning individual pages immediately.
-
-First, inspect the entire existing codebase and identify every publicly accessible page.
-
-Create a page inventory containing:
-
-- Page name and route.
-- Page purpose.
-- Target audience.
-- Existing layout structure.
-- Header and footer implementation.
-- Typography and color usage.
-- Button and CTA styles.
-- Image and illustration styles.
-- Spacing and alignment.
-- Responsive behavior.
-- Existing interactions.
-- Missing or inconsistent elements.
-
-Identify pages that have:
-
-1. Different header heights or navigation styles.
-2. Inconsistent logo positioning and sizing.
-3. Different typography systems.
-4. Inconsistent heading sizes.
-5. Different button shapes and treatments.
-6. Unpredictable section spacing.
-7. Different content container widths.
-8. Inconsistent footer structures.
-9. Different card designs.
-10. Inconsistent icon styles.
-11. Poor mobile navigation.
-12. Unnecessary decorative elements.
-13. Broken or inconsistent responsive layouts.
-14. Inconsistent branding and color application.
-15. Weak or confusing navigation hierarchy.
-
-Produce an audit report before implementation.
-
-Do not remove existing content, features, routes, or working integrations during the redesign.
-
-# 3. ESTABLISH A UNIFIED BRAND IDENTITY
-
-All pages must follow one centrally managed Optimax design system.
-
-## Brand direction
-
-**Design personality:**
-- Professional.
-- Modern.
-- Intelligent.
-- Enterprise-focused.
-- Minimalist.
-- Trustworthy.
-- Technologically advanced.
-
-**Visual direction:** Trusted Enterprise Slate — Light Mode for routes other
-than the homepage.
-
-**Homepage exception:** The homepage uses the scoped dark visual direction
-defined in `website_redesign.md`. This exception does not change the visual
-direction of product, pricing, resource, or other non-homepage routes.
-
-The website should take inspiration from the content clarity of Stripe, the information hierarchy of Linear, and the professional presentation of leading enterprise software platforms.
-
-Do not copy their interfaces.
-
-## Color system
-
-Establish global design tokens.
-
-| Token | Intended use |
-|---|---|
-| Primary Navy | — primary brand identity |
-| White |  — primary page background |
-| Teal | Existing approved Optimax  — interactive accent |
-| Brand Accent | Approved logo accent — selective emphasis |
-| Slate 900 | Primary headings |
-| Slate 700 | Body text |
-| Slate 500 | Supporting text |
-| Slate 200 | Borders and dividers |
-| Slate 50 | Subtle section backgrounds |
-
-Rules:
-
-- Navy must establish brand recognition.
-- White should remain the dominant background.
-- Teal should communicate interaction and important actions.
-- Any orange or secondary logo color must be used selectively and only where consistent with the approved brand assets.
-- Avoid introducing new colors on individual pages.
-- No random gradients.
-- No excessive colored backgrounds.
-- No unnecessary shadows.
-
-## Typography
-
-Implement one global typography system.
-
-Use a modern professional sans-serif family consistent with the existing Optimax brand.
-
-Define reusable typography tokens:
-
-- Display heading.
-- H1.
-- H2.
-- H3.
-- H4.
-- Body large.
-- Body regular.
-- Body small.
-- Caption.
-- Navigation.
-- Button text.
-
-Establish consistent font weights, line heights, letter spacing, and responsive scaling.
-
-Headings must have a clear visual hierarchy.
-
-Avoid oversized headings that overwhelm the content.
-
-# 4. GLOBAL WEBSITE STRUCTURE
-
-Every public-facing page must follow a consistent structural foundation.
-
-## Global header
-
-Create one shared responsive header component.
-
-Requirements:
-
-- Consistent logo size and positioning.
-- Consistent header height.
-- Identical navigation typography.
-- Consistent spacing between navigation items.
-- Consistent dropdown behavior.
-- One primary CTA style.
-- Mobile navigation with accessible interactions.
-
-The navigation should communicate the Optimax ecosystem clearly.
-
-Maintain the existing navigation routes and organize them logically into categories such as:
-
-- Products.
-- Solutions.
-- Industries.
-- Projects.
-- Company.
-- Resources.
-
-Do not introduce unnecessary navigation categories or remove existing destinations.
-
-## Dropdown menus
-
-All dropdown menus must share one visual system.
-
-Requirements:
-
-- White background.
-- Consistent width and spacing.
-- Clear category hierarchy.
-- Consistent typography.
-- Subtle borders.
-- Controlled hover and focus states.
-- Smooth opening and closing transitions.
-- Keyboard accessibility.
-
-Avoid inconsistent dropdown designs across the website.
-
-## Global footer
-
-Implement one reusable footer component.
-
-Every page must share:
-
-- Identical logo treatment.
-- Consistent company description.
-- Consistent navigation groups.
-- Consistent contact information.
-- Social media links.
-- Legal links.
-- Copyright information.
-
-Only page-specific footer content should vary when genuinely necessary.
-
-# 5. STANDARDIZED PAGE ARCHITECTURE
-
-Every page should follow a recognizable content structure without forcing every page into an identical layout.
-
-Establish reusable page templates.
-
-## Template A — Corporate pages
-
-Recommended structure:
-
-1. Global header.
-2. Hero section.
-3. Supporting introduction.
-4. Main content sections.
-5. Supporting visuals.
-6. Benefits or capabilities.
-7. Relevant CTA.
-8. Global footer.
-
-Applicable to About, Company, Contact, and similar pages.
-
-## Template B — Product and ERP module pages
-
-Recommended structure:
-
-1. Global header.
-2. Product-specific hero.
-3. Product overview.
-4. Key capabilities.
-5. Feature demonstrations.
-6. Business benefits.
-7. Related modules.
-8. Product-specific CTA.
-9. Global footer.
-
-Applicable to Inventory, Sales, Vendor Management, Finance, HR, Commerce, and other ERP modules.
-
-## Template C — Solution and industry pages
-
-Recommended structure:
-
-1. Global header.
-2. Solution-focused hero.
-3. Industry/business challenge.
-4. Optimax solution.
-5. Relevant capabilities.
-6. Business outcomes.
-7. Related products.
-8. Conversion CTA.
-9. Global footer.
-
-## Template D — Resource and content pages
-
-Recommended structure:
-
-1. Global header.
-2. Page introduction.
-3. Content navigation or filtering where applicable.
-4. Main content.
-5. Related resources.
-6. CTA.
-7. Global footer.
-
-IMPORTANT: Templates are structural guidelines, not rigid restrictions. Preserve unique page experiences where they serve a legitimate purpose.
-
-# 6. OPTIMAX CENTRAL HUB — PRODUCT ECOSYSTEM VISUALIZATION
-
-Establish a recognizable visual experience for presenting the Optimax ERP ecosystem.
-
-The Optimax logo should serve as the central hub, with the different business modules positioned around it in a circular ecosystem.
-
-## Visual composition
-
-- Position the Optimax logo centrally.
-- Arrange module representations around the central logo.
-- Use a balanced circular radius.
-- Each module should have its own relevant image or visual representation.
-- Display the module title clearly.
-- Maintain consistent image dimensions.
-- Use consistent card proportions.
-- Ensure the layout remains visually balanced.
-
-## Interaction
-
-Each module should behave as an interactive element.
-
-On hover:
-- Subtle elevation or visual emphasis.
-- Smooth transition.
-- Slight image transformation where appropriate.
-- Clear indication that the module is clickable.
-
-On click:
-- Navigate to the corresponding module page.
-
-On mobile:
-- Replace the desktop circular composition with a responsive, organized grid or alternative radial layout.
-- Never allow modules to overlap.
-- Maintain clear visual hierarchy and accessible touch targets.
-
-The central logo must remain the primary focal point.
-
-Avoid excessive animation, decorative lines, unnecessary labels, and visual clutter.
-
-# 7. STANDARDIZED COMPONENT DESIGN SYSTEM
-
-Identify and consolidate reusable components across the application.
-
-Create or standardize:
-
-- Header.
-- Navigation.
-- Dropdown.
-- Footer.
-- Page container.
-- Section heading.
-- Hero section.
-- Primary button.
-- Secondary button.
-- Feature card.
-- Module card.
-- Image showcase.
-- Statistics section.
-- Testimonial.
-- CTA section.
-- Breadcrumb.
-- Accordion.
-- Form fields.
-- Loading states.
-- Empty states.
-
-Every reusable component must have consistent:
-
-- Typography.
-- Spacing.
-- Border radius.
-- Colors.
-- Responsive behavior.
-- Hover states.
-- Focus states.
-- Accessibility.
-
-Avoid duplicating components simply because individual pages were originally developed separately.
-
-Where possible, consolidate shared components without introducing unnecessary architectural complexity.
-
-# 8. SPACING, ALIGNMENT AND LAYOUT
-
-Establish a consistent spacing scale.
-
-Suggested spacing tokens:
-
-- 4px.
-- 8px.
-- 12px.
-- 16px.
-- 24px.
-- 32px.
-- 48px.
-- 64px.
-- 80px.
-- 96px.
-
-Establish consistent:
-
-- Maximum content width.
-- Horizontal page padding.
-- Section spacing.
-- Heading-to-description spacing.
-- Card gaps.
-- Image alignment.
-- Text alignment.
-
-All page sections should align to a shared content grid.
-
-Avoid inconsistent left and right margins between sections.
-
-Use whitespace intentionally to improve readability and establish visual hierarchy.
-
-# 9. IMAGE AND VISUAL ASSET CONSISTENCY
-
-Review every existing image and illustration.
-
-Ensure:
-
-- Images match the section they represent.
-- Image aspect ratios are intentional.
-- Image quality is professional.
-- Module images are visually consistent.
-- Product screenshots are presented clearly.
-- Image positioning is consistent.
-- No stretched or distorted images.
-- No broken image assets.
-- No irrelevant stock imagery.
-
-Prioritize actual Optimax products, dashboards, software interfaces, and company-related visuals.
-
-Do not replace meaningful existing product screenshots with generic illustrations.
-
-Use consistent image treatments, border radii, and background surfaces.
-
-# 10. UX AND INTERACTION IMPROVEMENTS
-
-Review the entire website from the perspective of a first-time visitor.
-
-The user should always understand:
-
-- Where they are.
-- What Optimax offers.
-- What each product does.
-- Who the product is designed for.
-- What action to take next.
-
-Improve:
-
-### Navigation
-- Clear hierarchy.
-- Predictable dropdown behavior.
-- Visible active states.
-- Accessible keyboard navigation.
-- Logical grouping.
-
-### Conversion
-- Clear page-specific CTAs.
-- Consistent button styling.
-- No competing primary actions.
-- Meaningful CTA labels.
-- Short, accessible forms.
-
-### Interaction
-- Smooth but restrained transitions.
-- Consistent hover feedback.
-- Clickable areas.
-- Loading feedback.
-- Form validation.
-- Error and success feedback.
-
-### Accessibility
-- Semantic HTML.
-- Proper heading order.
-- Keyboard navigation.
-- Visible focus indicators.
-- Appropriate color contrast.
-- Descriptive image alt text.
-- Accessible interactive elements.
-
-# 11. RESPONSIVE DESIGN
-
-The website must be tested across:
-
-- 320px mobile.
-- 375px mobile.
-- 430px mobile.
-- 768px tablet.
-- 1024px laptop.
-- 1280px desktop.
-- 1440px desktop.
-- 1920px large display.
-
-Requirements:
-
-- No horizontal overflow.
-- No overlapping elements.
-- No broken navigation.
-- No clipped headings.
-- No distorted images.
-- Consistent spacing.
-- Readable typography.
-- Properly sized touch targets.
-- Responsive module ecosystem.
-- Consistent mobile footer.
-
-Do not simply shrink desktop layouts. Adapt the content structure to each screen size.
-
-# 12. MOTION AND MICRO-INTERACTIONS
-
-Use motion to improve usability and perceived quality.
-
-Approved interaction patterns:
-
-- Subtle hero entrance animations.
-- Smooth dropdown transitions.
-- Image reveal transitions.
-- Section entrance animations.
-- Button hover transitions.
-- Module card interactions.
-- Subtle scroll-based reveals where appropriate.
-
-Motion should be purposeful, lightweight, and consistent.
-
-Requirements:
-
-- Avoid excessive animation.
-- Avoid unnecessary parallax.
-- Avoid long entrance delays.
-- Avoid animation that blocks interaction.
-- Respect reduced-motion preferences.
-- Maintain performance on lower-powered devices.
-
-# 13. TECHNICAL IMPLEMENTATION
-
-Before modifying the codebase:
-
-1. Inspect the existing framework and dependencies.
-2. Understand the current routing structure.
-3. Identify existing shared components.
-4. Identify duplicate styles and components.
-5. Identify existing design tokens.
-6. Identify existing animation libraries.
-7. Review image asset organization.
-8. Identify potential regressions.
-
-Implementation principles:
-
-- Preserve the current framework.
-- Preserve existing routes.
-- Reuse existing dependencies where possible.
-- Establish centralized design tokens.
-- Build reusable components.
-- Avoid unnecessary packages.
-- Avoid rewriting functioning features.
-- Maintain clean component boundaries.
-- Keep page-specific styling intentional.
-- Ensure all navigation and interactive elements work.
-
-If using Angular, centralize shared styles and use reusable standalone components where appropriate. If using React, centralize the design system and shared components using the existing project architecture.
-
-Do not migrate frameworks as part of this task.
-
-# 14. PERFORMANCE AND QUALITY ASSURANCE
-
-The final website must be tested for:
-
-- Broken routes.
-- Broken links.
-- Missing assets.
-- Console errors.
-- Failed network requests.
-- Navigation failures.
-- Responsive layout issues.
-- Animation performance.
-- Form functionality.
-- Accessibility problems.
-- Unnecessary layout shifts.
-- Image loading performance.
-
-Review:
-
-- Image optimization.
-- Lazy loading.
-- Font loading.
-- Unused CSS.
-- Unnecessary JavaScript.
-- Component duplication.
-
-Run the existing build and available tests after implementation.
-
-Do not declare the project complete if the production build fails.
-
-# 15. IMPLEMENTATION WORKFLOW
-
-Execute the project in the following order.
-
-**Phase 1 — Audit**
-- Inspect all pages.
-- Generate page inventory.
-- Identify inconsistencies.
-- Identify shared components.
-- Report the proposed changes.
-
-**Phase 2 — Design System**
-- Establish brand tokens.
-- Standardize typography.
-- Standardize spacing.
-- Standardize buttons and cards.
-- Define global layout rules.
-
-**Phase 3 — Global Components**
-- Update header.
-- Update navigation.
-- Update dropdowns.
-- Update footer.
-- Implement reusable components.
-
-**Phase 4 — Page Standardization**
-- Update corporate pages.
-- Update product pages.
-- Update ERP module pages.
-- Update solution pages.
-- Update resource pages.
-- Preserve unique page functionality.
-
-**Phase 5 — Visual Refinement**
-- Improve image treatments.
-- Standardize section layouts.
-- Improve the central Optimax module ecosystem.
-- Refine animations.
-- Correct alignment and spacing.
-
-**Phase 6 — Responsive Optimization**
-- Test mobile.
-- Test tablet.
-- Test desktop.
-- Correct all layout issues.
-
-**Phase 7 — Final QA**
-- Test every route.
-- Test every CTA.
-- Test navigation.
-- Run production build.
-- Resolve errors.
-- Deliver a final audit report.
-
-# 16. DESIGN QUALITY RULES — NON-NEGOTIABLE
-
-1. Consistency takes priority over individual page creativity.
-2. Do not introduce new branding without approval.
-3. Do not use random gradients.
-4. Do not add decorative cards without a functional purpose.
-5. Do not introduce unnecessary badges or labels.
-6. Do not use inconsistent icon libraries or styles.
-7. Do not overcrowd sections.
-8. Do not use oversized typography without purpose.
-9. Do not introduce inconsistent button styles.
-10. Do not create different headers for different pages.
-11. Do not duplicate shared components.
-12. Do not sacrifice usability for animation.
-13. Do not remove existing functionality.
-14. Do not use generic imagery where actual Optimax product imagery exists.
-15. Do not force every page into the same content layout.
-
-# 17. FINAL ACCEPTANCE CRITERIA
-
-The project is complete only when:
-
-- Every public page follows the approved Optimax brand identity.
-- The entire website shares one coherent design system.
-- Navigation and footer are consistent.
-- Typography and spacing are standardized.
-- Buttons and interactive elements behave consistently.
-- Product and module pages follow recognizable templates.
-- The central Optimax ecosystem is visually balanced and interactive.
-- All pages work on mobile, tablet, and desktop.
-- All existing routes and functionality are preserved.
-- No broken images or navigation links remain.
-- No critical console errors remain.
-- Production build succeeds.
-- Accessibility and performance have been reviewed.
-
-# FINAL INSTRUCTION TO THE IMPLEMENTATION AGENT
-
-Approach this as a senior product designer, UX architect, and frontend engineer working together.
-
-Do not merely make the website prettier.
-
-Improve the underlying design consistency, usability, information architecture, and frontend maintainability.
-
-Start with a comprehensive audit. Identify the root causes of inconsistencies before making changes.
-
-Use the existing Optimax identity and approved visual assets as the source of truth.
-
-Make deliberate design decisions. Avoid unnecessary redesign, feature invention, and visual decoration.
-
-The final result should feel like a unified, premium enterprise technology company with a mature and recognizable digital identity.
-
-**The desired outcome: One Optimax brand. One consistent experience. Every page professionally connected.**
+# Website Audit and Landing-Page UI Standard
+
+**Audit date:** 2026-12-07  
+**Project:** OptimaX Suites marketing and product website  
+**Status:** Audit complete; initial remediation verified; page-family alignment remains  
+**Reference standard:** the current homepage at `/`
+
+## Purpose
+
+Use the homepage as the visual and interaction standard when refactoring the
+rest of the website. Align the design language, not every page's layout:
+preserve each route's content, information architecture, product interactions,
+and specialized workflows. This document replaces the empty landing-page
+brief as the implementation reference. The older `design-audit.md` contains
+historical findings and implementation notes that must be rechecked against
+the current source before they are treated as current.
+
+## Audit scope and confidence
+
+Reviewed the Angular route table, app shell, root document, global styles,
+navigation/footer, and templates for the homepage, product pages, pricing,
+OptimaXCloud, contact, industries, onboarding, blog, and community. Ran the
+local development build and exercised all 31 declared route patterns in the
+browser. Checked the 320px viewport across those routes and 375, 768, 1024,
+and 1440px on 11 representative routes.
+
+This is a route, source, visual, and responsive audit—not a full WCAG
+conformance audit, backend/integration test, content/legal approval, or
+production performance review. Example slugs used for blog/community routes
+were not guaranteed to exist in connected data.
+
+## Current route and shell inventory
+
+The Angular router declares 31 route patterns:
+
+- **Home:** `/`
+- **Onboarding:** `/get-started`
+- **ERP pricing:** `/pricing`
+- **OptimaXCloud:** `/optima-xcloud` plus `/platform`, `/integrations`,
+  `/solutions`, `/migration`, `/pricing`, and `/documentation` beneath it
+- **Products:** `/pos`, `/hr`, `/accounting`, `/procurement`, `/expense`,
+  `/crm`, `/inventory-management`, `/sales-management`, `/vendor-management`
+- **Blog and administration:** `/blog`, `/blog/:slug`,
+  `/blog/admin/login`, `/blog/admin`, `/blog/admin/new`
+- **Contact and industries:** `/contact`, `/industries/:slug`
+- **Community:** `/community`, `/community/verify`, `/community/new`,
+  `/community/category/:slug`, `/community/thread/:slug`
+
+`AppComponent` mounts navigation and the site footer around the router outlet,
+so both are shared across public routes, onboarding, and blog-admin routes.
+Blog admin routes are guarded; unauthenticated visits to `/blog/admin` and
+`/blog/admin/new` redirect to `/blog/admin/login`. Unknown routes now render a
+branded, `noindex` not-found page; invalid industry slugs route there as well.
+
+## Homepage design language to preserve
+
+Treat the existing homepage as the source of truth for shared visual
+decisions:
+
+- Dark navy, image-led hero with a clear, large headline and restrained teal
+  emphasis.
+- A small, consistent set of high-contrast calls to action; light buttons with
+  dark text work well on the dark hero.
+- Spacious, readable content sections with alternating light surfaces,
+  consistent content widths, and clear heading hierarchy.
+- Simple cards, subtle borders, rounded controls, and purposeful use of motion.
+- Shared IBM Plex Sans typography and the existing global color, type, spacing,
+  and radius tokens.
+- Shared navigation/footer, visible focus states, and mobile navigation.
+
+Current global tokens include navy `#07071D`, interactive blue `#232F72`,
+sea blue `#2F578A`, teal `#36ADA3`, page surface `#F3F6FB`, and IBM Plex Sans.
+Use these existing tokens as the initial palette; only revise them through an
+explicit design decision. Preserve page-specific composition when it supports
+the task: the Cloud product pages, pricing builder/comparison, editorial
+content, and onboarding flow should not be flattened into copies of the home
+page.
+
+## Verified findings and priority
+
+### P0 — Correct the root document before visual refactoring (completed)
+
+The stray text before `<!doctype html>` has been removed. Browser verification
+confirms the document now uses standards mode (`CSS1Compat`) and does not render
+the stray prefix.
+
+### P1 — Establish consistent, accessible shared styling
+
+1. **Legacy color and component drift:** the homepage/global tokens use navy,
+   blue, and teal, while numerous product/contact/industry/blog templates
+   still hard-code bright green (`#2EB270`, `#47E797`), blue-green
+   (`#2e6276`), charcoal (`#272725`), and independent surface colors. A source
+   scan found roughly 980 color/gradient declarations across 73 component CSS
+   files. Consolidate shared decisions into tokens and shared patterns; avoid a
+   mechanical replacement of every page-local value.
+2. **Text contrast on legacy actions:** legacy `#2EB270`/`#47E797` primary
+   classes now map to the shared blue action and hover colors with white text.
+   The shared override that flattened primary and secondary controls to one
+   pale style has also been corrected. Browser checks confirm the contact
+   submit action renders blue with white text and a distinct hover state; keep
+   checking every control state during the page-family pass.
+3. **Typography and control drift:** global styles declare IBM Plex Sans and
+   common type/spacing/radius tokens, but templates frequently use individual
+   Tailwind sizes, colors, and rounded-card treatments. Make shared hierarchy,
+   spacing, buttons, form controls, and focus rings consistent while retaining
+   tailored content layouts.
+
+### P1 — Repair route identity and content integrity
+
+1. **Route metadata (initial remediation complete):** a shared SEO service
+   now updates route-specific titles, descriptions, canonical URLs, and social
+   metadata. Dynamic blog/industry routes retain component-derived metadata;
+   onboarding, admin, and not-found states are `noindex`. Continue verifying
+   metadata coverage as page families are migrated.
+2. **Marketing claims need evidence review:** industry data includes precise
+   outcome percentages and an “uptime guaranteed” claim. Other templates state
+   “zero data loss,” implementation in two weeks, hundreds/990+ customers,
+   and a 14-day free trial. Confirm each claim, its scope, and evidence with
+   the business owner before carrying it into a refreshed design. Do not
+   strengthen, generalize, or convert claims into badges/certifications during
+   visual cleanup.
+3. **Placeholder and legacy links:** a source scan found 27 hash-prefixed href
+   references. Some are intentional in-page anchors; others are `#`
+   placeholders, including app-store badges and links in older/unmounted
+   templates. Inventory runtime usage before changing them. Replace a
+   placeholder only with a verified destination; do not invent store, policy,
+   or product URLs.
+4. **Not-found behavior (completed):** unknown routes now show a branded
+   recovery page, preserve the requested URL, and apply `noindex,follow`.
+5. **Empty data routes:** the unmatched blog post and community category/thread
+   examples used during smoke testing did not show a page-level heading in
+   the short browser snapshot. Confirm the loading, empty, and not-found
+   states with valid and invalid data before restyling; each state should give
+   the user an understandable next step.
+
+### P2 — Align page families without erasing their purpose
+
+- **Product pages:** align hero typography, section rhythm, cards, CTAs, and
+  forms to the homepage tokens. Keep product-specific demonstrations and
+  feature content.
+- **Pricing:** retain plan selection, comparisons, package builder, FAQs, and
+  pricing disclosures. Use shared controls and responsive table treatment.
+- **OptimaXCloud:** retain its own page hierarchy and conceptual/availability
+  qualifications while sharing the main site's typography, spacing, actions,
+  and focus behavior.
+- **Contact and industries:** align their hero/forms and CTA states. Confirm
+  industry-specific proof points before presenting numerical stats.
+- **Blog/community:** align typography, surfaces, links, metadata, loading and
+  empty states; preserve editorial, discussion, and account interactions.
+- **Onboarding/admin:** treat as task-focused application flows, not marketing
+  landing pages. Keep the shared brand and accessibility primitives, and
+  decide deliberately whether these routes should use the full marketing
+  navigation/footer.
+- **Shared shell:** keep a single source for the live navigation/footer.
+  Identify deprecated components and templates before spending effort on
+  styling them; do not accidentally revive legacy footer or mobile-nav code.
+
+## Responsive and runtime baseline
+
+- No document-level horizontal overflow was observed at 320px across the 31
+  route-pattern visits.
+- No document-level horizontal overflow was observed at 375, 768, 1024, or
+  1440px on the 11 sampled routes: home, pricing, POS, accounting, inventory,
+  OptimaXCloud overview, contact, retail industry, blog, community, and
+  onboarding.
+- This updates the older `design-audit.md` report: its pricing and retail
+  overflow findings did not reproduce on the current source/build. Follow-up
+  checks after restoring standards mode found no document overflow at 320px or
+  375px on home, pricing, contact, OptimaXCloud, inventory, onboarding, and
+  not-found routes.
+- The homepage mobile view showed the responsive menu and a third-party chat
+  widget near the lower viewport. Include the widget in mobile overlap checks,
+  especially around primary content and fixed controls.
+- The development server compiled successfully. Angular emitted optional-chain
+  template warnings in blog/community pages; browser runtime also emitted
+  reactive-form `disabled`-attribute warnings. These are recorded as baseline
+  cleanup candidates, not part of this visual-spec change.
+
+## Recommended implementation sequence
+
+1. **Document correctness (complete):** removed the leading stray text,
+   restored standards mode, and reran responsive checks.
+2. **Design-system contract (in progress):** document and adopt homepage tokens for
+   typography, color, spacing, content widths, surfaces, borders, radii,
+   buttons, forms, focus, and motion. Define contrast-safe action states.
+3. **Metadata and routing (initial remediation complete):** implement
+   consistent per-route metadata and a deliberate not-found experience;
+   validate guard and deep-link behavior.
+4. **Shared shell and primitives:** refactor navigation, footer, links,
+   buttons, cards, and form styles once. Resolve whether onboarding/admin need
+   a reduced shell before changing their layout.
+5. **Page-family migration:** update product pages first, then pricing,
+   contact/industries, Cloud, and blog/community in reviewable groups.
+   Preserve existing routes, content, workflows, and interactions.
+6. **Content/link verification:** replace only confirmed placeholder links and
+   validate all quantitative marketing/product claims with their owners.
+7. **Quality pass:** build, run focused tests, audit keyboard and focus
+   behavior, calculate color contrast, verify empty/error/loading states, and
+   inspect route families at 320, 375, 768, 1024, 1440, and 1920px.
+
+## Acceptance criteria for the refactor
+
+- The root document starts with a valid doctype and runs in standards mode.
+- Public routes use the homepage's shared visual language without losing
+  route-specific information architecture or functioning interactions.
+- Shared typography, colors, spacing, surfaces, buttons, and focus states use
+  the agreed tokens; normal text meets WCAG AA contrast.
+- Each public route has accurate page metadata; unknown routes and unavailable
+  content have explicit, useful states.
+- No placeholder links remain in user-visible journeys; unknown destinations
+  are confirmed rather than guessed.
+- Business/product claims are owner-approved and qualified appropriately.
+- No horizontal overflow or fixed-widget obstruction at the agreed mobile,
+  tablet, and desktop widths; keyboard navigation and reduced-motion behavior
+  remain usable.
+- Build and focused regression checks pass, with any remaining baseline
+  warnings documented separately.
+
+## Initial implementation update
+
+- Removed the stray text before the doctype in `src/index.html`; the browser
+  now reports standards mode (`CSS1Compat`) and the prefix is no longer
+  rendered.
+- Added a shared SEO metadata service and route-specific metadata for the
+  marketing, contact, blog, community, and onboarding routes. OptimaXCloud and
+  module-detail pages now use the same service as the rest of the site.
+- Replaced the catch-all redirect with a branded not-found page. Invalid
+  industry slugs now lead to that page instead of displaying retail content.
+- Mapped legacy green primary-action classes onto the shared blue action
+  palette, preserving white text and the shared hover treatment.
+- Corrected the shared action override so primary/secondary classes retain
+  their intended hierarchy instead of inheriting the same low-emphasis fill.
+  Verified contact CTA default/hover colors and homepage, Cloud, and product
+  hero treatments in the browser.
+- Added a screen-reader-only onboarding page heading and corrected the
+  contact-page account-start CTA label to match its `/get-started` destination.
+- The branded 404, route-specific metadata, and the sampled 320px/375px routes
+  were rechecked in the browser; no document-level overflow was observed.
+- The final production build passed after the latest style/accessibility
+  changes. Angular's existing optional-chain warnings remain. Focused Karma
+  tests are blocked before execution by the pre-existing
+  `openai.service.spec.ts` import mismatch (`OpenaiService` vs exported
+  `OpenAIService`); that unrelated test was not changed. Existing
+  optional-chain and reactive-form warnings remain.

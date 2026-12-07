@@ -61,6 +61,7 @@ import { ForumVerifyComponent } from './pages/forum-verify/forum-verify.componen
 import { OptimaXCloudComponent } from './pages/optima-xcloud/optima-xcloud.component';
 import { ModuleDetailComponent } from './pages/module-detail/module-detail.component';
 import { SiteFooterComponent } from './footer/site-footer.component';
+import { NotFoundComponent } from './pages/not-found/not-found.component';
 
 @NgModule({
   declarations: [
@@ -111,6 +112,7 @@ import { SiteFooterComponent } from './footer/site-footer.component';
     OptimaXCloudComponent,
     ModuleDetailComponent,
     SiteFooterComponent,
+    NotFoundComponent,
   ],
   imports: [
     BrowserModule,
