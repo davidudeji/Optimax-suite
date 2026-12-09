@@ -10,8 +10,8 @@ import { ForumAuthService, ForumUser } from '../../services/forum-auth.service';
 const ADMIN_API = 'https://be.optimaxsuites.com/x/api/v2/ai';
 
 const PRESET_COLORS = [
-  '#2e6276', '#2EB270', '#7c3aed', '#ef4444',
-  '#f97316', '#0ea5e9', '#d97706', '#db2777',
+  '#057A90', '#02356B', '#018BA3', '#077A69',
+  '#143753', '#011E34', '#293F55', '#B42318',
 ];
 
 @Component({
@@ -107,10 +107,10 @@ export class BlogAdminComponent implements OnInit, OnDestroy {
 
   getCategoryDot(category: string): string {
     const map: Record<string, string> = {
-      ERP: '#2e6276', Finance: '#2e6276', 'HR & Payroll': '#7c3aed',
-      Technology: '#2EB270', Procurement: '#f97316', CRM: '#2EB270',
+      ERP: '#057A90', Finance: '#018BA3', 'HR & Payroll': '#024B74',
+      Technology: '#077A69', Procurement: '#011E34', CRM: '#06ADAB',
     };
-    return map[category] || '#9ca3af';
+    return map[category] || '#778C98';
   }
 
   // ── Tab switching ──────────────────────────────────────────────────

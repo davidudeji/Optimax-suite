@@ -4,12 +4,12 @@ import { BlogAuthService, AuthUser } from '../../services/blog-auth.service';
 import { BlogService } from '../../services/blog.service';
 
 const CATEGORY_COLORS: Record<string, string> = {
-  ERP: '#2e6276',
-  Finance: '#2e6276',
-  'HR & Payroll': '#7c3aed',
-  Technology: '#2EB270',
-  Procurement: '#f97316',
-  CRM: '#2EB270',
+  ERP: '#057A90',
+  Finance: '#018BA3',
+  'HR & Payroll': '#024B74',
+  Technology: '#077A69',
+  Procurement: '#011E34',
+  CRM: '#06ADAB',
 };
 
 @Component({

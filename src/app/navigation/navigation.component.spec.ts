@@ -67,4 +67,34 @@ describe('NavigationComponent', () => {
 
     expect(component.activeDropdown).toBeNull();
   });
+
+  it('defines all 9 platform modules with unique SVGs and routes', () => {
+    expect(component.products.length).toBe(9);
+    const icons = new Set(component.products.map((p) => p.icon));
+    const paths = new Set(component.products.map((p) => p.path));
+    expect(icons.size).toBe(9);
+    expect(paths.size).toBe(9);
+  });
+
+  it('supports keyboard navigation across the theme radiogroup', () => {
+    component.setThemePreference('light');
+    expect(component.themeService.preference()).toBe('light');
+
+    const button = document.createElement('button');
+    const event = new KeyboardEvent('keydown', { key: 'ArrowRight' });
+    Object.defineProperty(event, 'currentTarget', { value: button });
+
+    component.onThemeKeydown(event, 'light');
+    expect(component.themeService.preference()).toBe('system');
+
+    const endEvent = new KeyboardEvent('keydown', { key: 'End' });
+    Object.defineProperty(endEvent, 'currentTarget', { value: button });
+    component.onThemeKeydown(endEvent, 'system');
+    expect(component.themeService.preference()).toBe('dark');
+
+    const homeEvent = new KeyboardEvent('keydown', { key: 'Home' });
+    Object.defineProperty(homeEvent, 'currentTarget', { value: button });
+    component.onThemeKeydown(homeEvent, 'dark');
+    expect(component.themeService.preference()).toBe('light');
+  });
 });

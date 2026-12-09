@@ -83,7 +83,7 @@ ul li {
   justify-content: center;
   border-radius: 999px;
   background: #25d366;
-  color: #fff;
+  color: #F2F7F8;
   transition: transform 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
 }
 

@@ -31,10 +31,10 @@
     <button
       *ngFor="let cat of categories"
       (click)="applyFilter(cat)"
-      class="px-5 py-2 rounded-full text-sm font-semibold transition-all"
+      class="px-5 py-2 rounded-full text-sm font-semibold border transition-all"
       [ngClass]="activeCategory === cat
-        ? 'bg-[#2e6276] text-white'
-        : 'bg-white border border-gray-200 text-gray-600 hover:bg-[#2e6276] hover:text-white'"
+        ? 'bg-[var(--cta-bg)] border-[var(--cta-bg)] text-[var(--cta-fg)]'
+        : 'bg-[var(--surface)] border-[var(--divider)] text-[var(--text)] hover:border-[var(--accent)] hover:text-[var(--accent)]'"
     >{{ cat }}</button>
   </div>
 </section>
