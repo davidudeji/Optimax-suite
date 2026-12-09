@@ -175,7 +175,7 @@ describe('HomeComponent', () => {
     component.selectHeroSlide(2);
     expect(component.activeHeroIndex).toBe(2);
 
-    component.activeHeroIndex = 2;
+    component.activeHeroIndex = component.heroSlides.length - 1;
     component.activeHeroIndex = (component.activeHeroIndex + 1) % component.heroSlides.length;
     expect(component.activeHeroIndex).toBe(0);
   });

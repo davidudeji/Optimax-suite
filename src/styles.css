@@ -1066,10 +1066,16 @@ textarea[class*="border-"] {
 }
 
 /* ng-select theme support (light, dark & CSS fallback) */
-.ng-select .ng-select-container {
+.ng-select .ng-select-container,
+.ng-select.ng-select-opened > .ng-select-container {
   background-color: var(--surface);
   color: var(--text);
   border-color: var(--input-border);
+}
+
+.ng-select.ng-select-multiple .ng-select-container .ng-value-container .ng-input > input,
+.ng-select .ng-select-container .ng-value-container .ng-input > input {
+  color: var(--text);
 }
 
 .ng-dropdown-panel {
