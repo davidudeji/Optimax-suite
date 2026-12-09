@@ -6,6 +6,7 @@ import { HeroComponent } from './pages/home/hero/hero.component';
 import { FeaturesComponent } from './pages/home/features/features.component';
 import { CommonModule } from '@angular/common';
 import { TawkService } from './tawk.service';
+import { ThemeService } from './theme.service';
 import { NavigationEnd, Router } from '@angular/router';
 import { filter } from 'rxjs';
 
@@ -24,6 +25,7 @@ export class AppComponent {
 
   constructor(
     tawkService: TawkService,
+    _themeService: ThemeService,
     router: Router,
     titleService: Title,
     metaService: Meta,

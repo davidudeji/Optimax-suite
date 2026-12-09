@@ -67,7 +67,7 @@
               <h3 class="text-sm font-semibold text-[#272725] group-hover:text-[#2e6276] transition-colors leading-snug">
                 {{ thread.title }}
               </h3>
-              <span *ngIf="thread.pinned" class="text-xs font-semibold text-amber-600 bg-amber-50 px-2 py-0.5 rounded-full flex-shrink-0">Pinned</span>
+              <span *ngIf="thread.pinned" class="text-xs font-semibold text-[var(--text)] bg-[#06ADAB]/15 border border-[#06ADAB]/35 px-2.5 py-0.5 rounded-full flex-shrink-0">Pinned</span>
             </div>
             <div class="flex items-center gap-3 text-xs text-gray-400 flex-wrap">
               <span>{{ thread.authorName }}</span>

@@ -1,10 +1,10 @@
 
 <main>
-  <section class="site-hero relative overflow-hidden bg-[#0B1B33] pt-36 pb-20 px-6 md:px-12">
-    <div class="absolute inset-0 opacity-20" style="background-image: linear-gradient(rgba(71,231,151,.14) 1px, transparent 1px), linear-gradient(90deg, rgba(71,231,151,.14) 1px, transparent 1px); background-size: 40px 40px;"></div>
-    <div class="absolute -right-32 -top-32 h-96 w-96 rounded-full bg-[#2EB270]/20 blur-3xl"></div>
+  <section class="site-hero band-navy relative overflow-hidden pt-36 pb-20 px-6 md:px-12">
+    <div class="absolute inset-0 opacity-20" style="background-image: linear-gradient(rgba(68,237,196,.12) 1px, transparent 1px), linear-gradient(90deg, rgba(68,237,196,.12) 1px, transparent 1px); background-size: 40px 40px;"></div>
+    <div class="absolute -right-32 -top-32 h-96 w-96 rounded-full bg-[#06ADAB]/20 blur-3xl"></div>
     <div class="relative max-w-6xl mx-auto">
-      <span class="inline-flex items-center rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.18em] text-[#47E797]">Request a demo</span>
+      <span class="inline-flex items-center rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.18em] text-[#44EDC4]">Request a demo</span>
       <h1 class="mt-6 max-w-3xl text-4xl sm:text-5xl md:text-6xl font-extrabold leading-[1.05] text-white">
         See how OptimaX can support your business.
       </h1>
@@ -88,7 +88,7 @@
           </div>
           <div *ngIf="successMessage" role="status" class="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">{{ successMessage }}</div>
 
-          <button type="submit" [disabled]="isLoading" class="inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-[#2EB270] px-6 py-3.5 text-sm font-bold text-white shadow-[0_10px_25px_rgba(46,178,112,.22)] transition hover:bg-[#47E797] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto">
+          <button type="submit" [disabled]="isLoading" class="btn btn-primary w-full sm:w-auto disabled:cursor-not-allowed disabled:opacity-60">
             {{ isLoading ? 'Sending demo request...' : 'Request a demo' }}
             <span *ngIf="!isLoading" aria-hidden="true" class="ml-2">→</span>
           </button>
@@ -113,16 +113,16 @@
           </a>
         </div>
 
-        <div class="rounded-2xl bg-[#0B1B33] p-6 text-white">
-          <p class="text-xs font-bold uppercase tracking-[0.16em] text-[#47E797]">How a demo works</p>
+        <div class="band-navy rounded-2xl p-6">
+          <p class="text-xs font-bold uppercase tracking-[0.16em] text-[#44EDC4]">How a demo works</p>
           <ol class="mt-4 space-y-4 text-sm">
-            <li class="flex gap-3"><span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#0F4350] text-xs font-bold">1</span><span>We tailor the demo to your modules and industry.</span></li>
-            <li class="flex gap-3"><span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#0F4350] text-xs font-bold">2</span><span>We show the workflows used in your business.</span></li>
-            <li class="flex gap-3"><span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#0F4350] text-xs font-bold">3</span><span>We help you plan setup and rollout.</span></li>
+            <li class="flex gap-3"><span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#024B74] text-xs font-bold text-[#EAF2F4]">1</span><span>We tailor the demo to your modules and industry.</span></li>
+            <li class="flex gap-3"><span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#024B74] text-xs font-bold text-[#EAF2F4]">2</span><span>We show the workflows used in your business.</span></li>
+            <li class="flex gap-3"><span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#024B74] text-xs font-bold text-[#EAF2F4]">3</span><span>We help you plan setup and rollout.</span></li>
           </ol>
         </div>
 
-        <a routerLink="/get-started" class="block rounded-2xl bg-[#2EB270] px-6 py-4 text-center text-sm font-bold text-white shadow-[0_10px_25px_rgba(46,178,112,.18)] transition hover:bg-[#47E797]">
+        <a routerLink="/get-started" class="btn btn-secondary w-full justify-center">
           Book a free demo →
         </a>
       </aside>

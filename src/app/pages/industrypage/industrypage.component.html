@@ -2,18 +2,18 @@
 <div *ngIf="industry">
 
   <!-- Hero -->
-  <section class="site-hero relative overflow-hidden bg-[#0b1b33] pt-28 pb-20 px-6 md:px-20">
+  <section class="site-hero band-navy relative overflow-hidden pt-28 pb-20 px-6 md:px-20">
     <!-- Background image overlay -->
     <div
       class="absolute inset-0 bg-cover bg-center opacity-20"
       [style.backgroundImage]="'url(' + industry.image + ')'"
     ></div>
-    <!-- Gradient overlay -->
-    <div class="absolute inset-0 bg-gradient-to-r from-[#0b1b33] via-[#0b3549]/90 to-[#0f4350]/60"></div>
+    <!-- Gradient overlay (>= 0.85 navy opacity) -->
+    <div class="absolute inset-0 bg-gradient-to-r from-[#011E34]/95 via-[#011E34]/88 to-[#011E34]/82"></div>
 
     <div class="relative max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
       <div>
-        <span class="inline-block px-4 py-1 rounded-full bg-[#2EB270]/20 text-[#2EB270] text-xs font-semibold tracking-widest uppercase mb-5">Industry Solution</span>
+        <span class="inline-block px-4 py-1 rounded-full bg-[#44EDC4]/15 text-[#44EDC4] text-xs font-semibold tracking-widest uppercase mb-5">Industry Solution</span>
         <h1 class="text-4xl md:text-5xl font-extrabold text-white leading-tight mb-4">
           {{ industry?.name }}
         </h1>
@@ -25,7 +25,7 @@
           <a routerLink="/get-started" class="button button-primary px-7 py-3.5 font-bold rounded-xl text-sm">
             Get Started Free
           </a>
-          <a routerLink="/contact" class="px-7 py-3.5 bg-white/10 hover:bg-white/20 border border-white/30 text-white font-semibold rounded-xl transition-colors text-sm">
+          <a routerLink="/contact" class="button button-outline">
             Book a Demo
           </a>
         </div>
@@ -41,7 +41,7 @@
   </section>
 
   <!-- Stats Row -->
-  <section class="bg-[#0f4350] py-10 px-6 md:px-20">
+  <section class="band-navy border-t border-white/10 py-10 px-6 md:px-20">
     <div class="max-w-4xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-0 divide-y divide-white/20 sm:divide-x sm:divide-y-0">
       <div class="text-center px-4 sm:px-6 py-3 sm:py-0">
         <div class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white mb-1">{{ industry?.stat1 }}</div>
@@ -127,7 +127,7 @@
   </section>
 
   <!-- CTA Section -->
-  <section class="py-20 px-6 md:px-20" style="background:var(--brand-hero);">
+  <section class="band-navy py-20 px-6 md:px-20">
     <div class="max-w-3xl mx-auto text-center">
       <h2 class="text-3xl md:text-4xl font-extrabold text-white mb-4">
         Ready to transform your {{ industry?.name }} business?
@@ -139,7 +139,7 @@
         <a routerLink="/get-started" class="button button-primary px-8 py-4 font-bold rounded-xl text-base">
           Get Started Free
         </a>
-        <a routerLink="/contact" class="px-8 py-4 bg-white/10 hover:bg-white/20 border border-white/30 text-white font-semibold rounded-xl transition-colors text-base">
+        <a routerLink="/contact" class="button button-outline">
           Talk to Sales
         </a>
       </div>
@@ -151,14 +151,14 @@
     <div class="max-w-6xl mx-auto">
       <h2 class="text-2xl font-bold text-[#272725] mb-8 text-center">Explore other industries</h2>
       <div class="flex flex-wrap justify-center gap-3">
-        <a routerLink="/industries/retail" class="px-5 py-2.5 bg-white border border-gray-200 rounded-xl text-sm font-semibold text-gray-600 hover:bg-[#2e6276] hover:text-white hover:border-[#2e6276] transition-all">Retail &amp; E-commerce</a>
-        <a routerLink="/industries/manufacturing" class="px-5 py-2.5 bg-white border border-gray-200 rounded-xl text-sm font-semibold text-gray-600 hover:bg-[#2e6276] hover:text-white hover:border-[#2e6276] transition-all">Manufacturing</a>
-        <a routerLink="/industries/healthcare" class="px-5 py-2.5 bg-white border border-gray-200 rounded-xl text-sm font-semibold text-gray-600 hover:bg-[#2e6276] hover:text-white hover:border-[#2e6276] transition-all">Healthcare</a>
-        <a routerLink="/industries/logistics" class="px-5 py-2.5 bg-white border border-gray-200 rounded-xl text-sm font-semibold text-gray-600 hover:bg-[#2e6276] hover:text-white hover:border-[#2e6276] transition-all">Logistics &amp; Supply Chain</a>
-        <a routerLink="/industries/hospitality" class="px-5 py-2.5 bg-white border border-gray-200 rounded-xl text-sm font-semibold text-gray-600 hover:bg-[#2e6276] hover:text-white hover:border-[#2e6276] transition-all">Hospitality &amp; Restaurants</a>
-        <a routerLink="/industries/professional-services" class="px-5 py-2.5 bg-white border border-gray-200 rounded-xl text-sm font-semibold text-gray-600 hover:bg-[#2e6276] hover:text-white hover:border-[#2e6276] transition-all">Professional Services</a>
-        <a routerLink="/industries/education" class="px-5 py-2.5 bg-white border border-gray-200 rounded-xl text-sm font-semibold text-gray-600 hover:bg-[#2e6276] hover:text-white hover:border-[#2e6276] transition-all">Education</a>
-        <a routerLink="/industries/construction" class="px-5 py-2.5 bg-white border border-gray-200 rounded-xl text-sm font-semibold text-gray-600 hover:bg-[#2e6276] hover:text-white hover:border-[#2e6276] transition-all">Construction</a>
+        <a routerLink="/industries/retail" class="px-5 py-2.5 bg-white border border-gray-200 rounded-xl text-sm font-semibold text-gray-600 hover:border-[var(--accent)] hover:text-[var(--accent)] transition-all">Retail &amp; E-commerce</a>
+        <a routerLink="/industries/manufacturing" class="px-5 py-2.5 bg-white border border-gray-200 rounded-xl text-sm font-semibold text-gray-600 hover:border-[var(--accent)] hover:text-[var(--accent)] transition-all">Manufacturing</a>
+        <a routerLink="/industries/healthcare" class="px-5 py-2.5 bg-white border border-gray-200 rounded-xl text-sm font-semibold text-gray-600 hover:border-[var(--accent)] hover:text-[var(--accent)] transition-all">Healthcare</a>
+        <a routerLink="/industries/logistics" class="px-5 py-2.5 bg-white border border-gray-200 rounded-xl text-sm font-semibold text-gray-600 hover:border-[var(--accent)] hover:text-[var(--accent)] transition-all">Logistics &amp; Supply Chain</a>
+        <a routerLink="/industries/hospitality" class="px-5 py-2.5 bg-white border border-gray-200 rounded-xl text-sm font-semibold text-gray-600 hover:border-[var(--accent)] hover:text-[var(--accent)] transition-all">Hospitality &amp; Restaurants</a>
+        <a routerLink="/industries/professional-services" class="px-5 py-2.5 bg-white border border-gray-200 rounded-xl text-sm font-semibold text-gray-600 hover:border-[var(--accent)] hover:text-[var(--accent)] transition-all">Professional Services</a>
+        <a routerLink="/industries/education" class="px-5 py-2.5 bg-white border border-gray-200 rounded-xl text-sm font-semibold text-gray-600 hover:border-[var(--accent)] hover:text-[var(--accent)] transition-all">Education</a>
+        <a routerLink="/industries/construction" class="px-5 py-2.5 bg-white border border-gray-200 rounded-xl text-sm font-semibold text-gray-600 hover:border-[var(--accent)] hover:text-[var(--accent)] transition-all">Construction</a>
       </div>
     </div>
   </section>

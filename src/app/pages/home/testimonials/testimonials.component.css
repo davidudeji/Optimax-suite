@@ -2,44 +2,51 @@
   display: block;
 }
 
-:host-context(.home-page) .testimonials-section {
-  color: var(--home-text);
-  background: var(--home-background) !important;
+.testimonials-section {
+  background: var(--bg);
+  color: var(--text);
+  border-top: 1px solid var(--divider);
 }
 
-:host-context(.home-page) .testimonials-section h2,
-:host-context(.home-page) .testimonials-section .font-bold,
-:host-context(.home-page) .testimonials-section .font-semibold {
-  color: var(--home-text) !important;
+.testimonial-eyebrow {
+  background: rgba(var(--brand-teal-rgb), 0.12);
+  border: 1px solid rgba(var(--brand-teal-rgb), 0.28);
+  color: var(--text);
 }
 
-:host-context(.home-page) .testimonials-section > div > div:first-child > span {
-  border-color: rgba(54, 173, 163, .25);
-  color: var(--home-accent);
-  background: rgba(54, 173, 163, .12);
+.testimonial-title,
+.testimonial-name {
+  color: var(--text);
 }
 
-:host-context(.home-page) .testimonials-section > div > div:first-child > p:last-child,
-:host-context(.home-page) .testimonials-section blockquote,
-:host-context(.home-page) .testimonials-section [class*="text-gray-400"],
-:host-context(.home-page) .testimonials-section [class*="text-gray-500"] {
-  color: var(--home-muted) !important;
+.testimonial-subtitle,
+.testimonial-quote,
+.testimonial-role,
+.testimonial-trust {
+  color: var(--muted);
 }
 
-:host-context(.home-page) .testimonials-section > div > div.grid > div {
-  border-color: var(--home-border) !important;
-  background: var(--home-raised) !important;
-  box-shadow: none !important;
+.testimonial-card {
+  background: var(--surface);
+  border: 1px solid var(--divider);
+  box-shadow: var(--shadow);
 }
 
-:host-context(.home-page) .testimonials-section .border-t {
-  border-color: var(--home-border) !important;
+.testimonial-stars {
+  color: var(--accent);
 }
 
-:host-context(.home-page) .testimonials-section > div > div:last-child p {
-  color: var(--home-muted) !important;
+.testimonial-author {
+  border-top: 1px solid var(--divider);
 }
 
-:host-context(.home-page) .testimonials-section > div > div:last-child .font-bold {
-  color: var(--home-text) !important;
+.testimonial-avatar {
+  color: var(--on-navy);
 }
+
+.testimonial-avatar--1 { background: #011E34; }
+.testimonial-avatar--2 { background: #024B74; }
+.testimonial-avatar--3 { background: #026A91; }
+.testimonial-avatar--4 { background: #018BA3; }
+.testimonial-avatar--5 { background: #057A90; }
+.testimonial-avatar--6 { background: #033F62; }

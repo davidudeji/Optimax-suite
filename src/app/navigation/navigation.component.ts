@@ -40,14 +40,14 @@ export class NavigationComponent {
     {
       name: 'Sales Management',
       description: 'Orders, quotations, invoicing and sales reporting',
-      icon: 'M3 3h2l.4 2M7 13h10l4-8H5.4M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z',
+      icon: 'M3 17l6-6 4 4 8-8m0 0h-5m5 0v5',
       active: true,
       path: 'sales-management',
     },
     {
       name: 'Vendor Management',
       description: 'Supplier records, purchasing and vendor operations',
-      icon: 'M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z',
+      icon: 'M3 21h18M5 21V7l7-4 7 4v14M9 9h1m4 0h1m-6 4h1m4 0h1m-5 8v-5h4v5',
       active: true,
       path: 'vendor-management',
     },
@@ -75,7 +75,7 @@ export class NavigationComponent {
     {
       name: 'Procurement',
       description: 'Purchasing and supplier workflow automation',
-      icon: 'M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4',
+      icon: 'M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4',
       active: true,
       path: 'procurement',
     },
@@ -162,19 +162,28 @@ export class NavigationComponent {
   }
 
   onThemeKeydown(event: KeyboardEvent, preference: ThemePreference): void {
-    if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', ' '].includes(event.key)) {
+    const keys = ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End', ' ', 'Enter'];
+    if (!keys.includes(event.key)) {
       return;
     }
 
     event.preventDefault();
     const index = this.themePreferences.indexOf(preference);
-    if (event.key === ' ') {
+    if (event.key === ' ' || event.key === 'Enter') {
       this.setThemePreference(preference);
       return;
     }
 
-    const direction = event.key === 'ArrowLeft' || event.key === 'ArrowUp' ? -1 : 1;
-    const nextIndex = (index + direction + this.themePreferences.length) % this.themePreferences.length;
+    let nextIndex = index;
+    if (event.key === 'Home') {
+      nextIndex = 0;
+    } else if (event.key === 'End') {
+      nextIndex = this.themePreferences.length - 1;
+    } else {
+      const direction = event.key === 'ArrowLeft' || event.key === 'ArrowUp' ? -1 : 1;
+      nextIndex = (index + direction + this.themePreferences.length) % this.themePreferences.length;
+    }
+
     const nextPreference = this.themePreferences[nextIndex];
     this.setThemePreference(nextPreference);
 

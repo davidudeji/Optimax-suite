@@ -13,8 +13,8 @@
       [style.opacity]="activeSlide === i ? '1' : '0'"
     ></div>
 
-    <!-- Gradient: light at top (for logo legibility), dark at bottom (for text) -->
-    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-black/40"></div>
+    <!-- Gradient: navy overlay for text legibility -->
+    <div class="absolute inset-0 bg-gradient-to-t from-[#011E34]/90 via-[#011E34]/35 to-[#011E34]/50"></div>
 
     <!-- Spacer -->
     <div class="flex-1"></div>
@@ -55,7 +55,7 @@
   <!-- ═══════════════════════════════════════════════════════
        RIGHT PANEL
   ═══════════════════════════════════════════════════════ -->
-  <div class="bg-gray-50 h-full w-full md:w-[55%] flex flex-col">
+  <div class="bg-[var(--bg)] h-full w-full md:w-[55%] flex flex-col">
 
     <!-- Top bar: logo (mobile) + plan badge -->
     <div class="flex items-center justify-between px-6 pt-5 pb-0 flex-shrink-0">
@@ -65,9 +65,9 @@
       <div>
         <span
           *ngIf="incomingPlan() === 'self-hosted'"
-          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 border border-amber-200"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-[var(--surface)] text-[var(--text)] border border-[var(--divider)]"
         >
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg class="w-3.5 h-3.5 text-[var(--accent)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
               d="M5 12h14M12 5l7 7-7 7"/>
           </svg>
@@ -75,9 +75,9 @@
         </span>
         <span
           *ngIf="incomingPlan() === 'dedicated'"
-          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-purple-100 text-purple-800 border border-purple-200"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-[var(--surface)] text-[var(--text)] border border-[var(--divider)]"
         >
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg class="w-3.5 h-3.5 text-[var(--accent)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
               d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/>
           </svg>
@@ -85,9 +85,9 @@
         </span>
         <span
           *ngIf="incomingPlan() === 'saas'"
-          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-blue-100 text-customBlue border border-blue-200"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-[var(--surface)] text-[var(--text)] border border-[var(--divider)]"
         >
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg class="w-3.5 h-3.5 text-[var(--accent)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
               d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
           </svg>
@@ -105,10 +105,10 @@
       <div class="relative mb-6 w-full px-4 md:px-8 max-w-2xl">
 
         <!-- Track -->
-        <div class="absolute -top-3 left-4 right-4 md:left-8 md:right-8 h-0.5 bg-gray-200 rounded-full transform -translate-y-1/2"></div>
+        <div class="absolute -top-3 left-4 right-4 md:left-8 md:right-8 h-0.5 bg-[var(--divider)] rounded-full transform -translate-y-1/2"></div>
         <!-- Fill -->
         <div
-          class="absolute -top-3 left-4 md:left-8 h-0.5 bg-customBlue rounded-full transform -translate-y-1/2 transition-all duration-700 ease-out"
+          class="absolute -top-3 left-4 md:left-8 h-0.5 bg-[var(--accent)] rounded-full transform -translate-y-1/2 transition-all duration-700 ease-out"
           [style.width.%]="((step() - 1) / (steps().length - 1)) * 100 * (1 - 8/100)"
         ></div>
 
@@ -121,23 +121,23 @@
             <div
               class="flex items-center justify-center w-9 h-9 rounded-full border-2 font-bold transition-all duration-500 shadow-sm"
               [ngClass]="{
-                'bg-customBlue text-white border-customBlue shadow-customBlue/30': i + 1 <= step(),
-                'bg-white text-gray-400 border-gray-200': i + 1 > step()
+                'bg-[var(--cta-bg)] text-[var(--cta-fg)] border-[var(--cta-bg)]': i + 1 <= step(),
+                'bg-[var(--surface)] text-[var(--muted)] border-[var(--divider)]': i + 1 > step()
               }"
             >
-              <svg *ngIf="i + 1 < step()" class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg *ngIf="i + 1 < step()" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/>
               </svg>
               <span *ngIf="i + 1 >= step()" class="text-sm"
-                [ngClass]="{ 'text-white': step() === i + 1, 'text-gray-400': i + 1 > step() }"
+                [ngClass]="{ 'text-[var(--cta-fg)]': step() === i + 1, 'text-[var(--muted)]': i + 1 > step() }"
               >{{ i + 1 }}</span>
             </div>
 
             <!-- Labels -->
             <span class="mt-2 text-xs font-semibold text-center px-1 hidden sm:block"
-              [ngClass]="{ 'text-customBlue': i + 1 <= step(), 'text-gray-400': i + 1 > step() }"
+              [ngClass]="{ 'text-[var(--accent)]': i + 1 <= step(), 'text-[var(--muted)]': i + 1 > step() }"
             >{{ label.name }}</span>
-            <span class="text-[10px] font-normal text-center px-1 text-gray-400 hidden sm:block">{{ label.label }}</span>
+            <span class="text-[10px] font-normal text-center px-1 text-[var(--muted)] hidden sm:block">{{ label.label }}</span>
           </div>
         </div>
       </div>
@@ -154,16 +154,10 @@
 
     <!-- ── Success screen ── -->
     <div *ngIf="isSucessful()" class="flex-1 overflow-y-auto">
-      <div class="flex flex-col items-center justify-start min-h-full bg-gray-50 text-center p-8 pt-12">
+      <div class="flex flex-col items-center justify-start min-h-full bg-[var(--bg)] text-center p-8 pt-12">
 
         <!-- Icon -->
-        <div class="flex items-center justify-center rounded-full w-20 h-20 mb-5 shadow-lg"
-          [ngClass]="{
-            'bg-amber-500': incomingPlan() === 'self-hosted',
-            'bg-purple-600': incomingPlan() === 'dedicated',
-            'bg-green-500': incomingPlan() === 'saas'
-          }"
-        >
+        <div class="flex items-center justify-center rounded-full w-20 h-20 mb-5 shadow-lg bg-[#018BA3] text-[#EAF2F4]">
           <svg *ngIf="incomingPlan() === 'saas'" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-10 h-10 text-white animate-bounce">
             <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
           </svg>
@@ -208,7 +202,7 @@
 
         <button
           (click)="goToMail()"
-          class="px-6 py-3 bg-customBlue text-white rounded-xl font-semibold text-sm hover:opacity-90 transition mb-3"
+          class="btn btn-primary mb-3"
         >
           Open My Email App
         </button>
