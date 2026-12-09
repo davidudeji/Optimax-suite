@@ -152,6 +152,82 @@
   margin-inline: auto;
 }
 
+:host #products-menu {
+  max-height: calc(100dvh - var(--header-height));
+  overflow-y: auto;
+  padding-top: 0;
+}
+
+:host #products-menu > div {
+  border-top: 1px solid rgba(var(--brand-teal-rgb), .42);
+  border-radius: 0 0 14px 14px;
+}
+
+:host #products-menu .products-menu-header,
+:host #products-menu .products-menu-footer,
+:host #products-menu .products-menu-grid {
+  width: min(1180px, calc(100vw - 48px));
+  margin-inline: auto;
+}
+
+:host #products-menu .products-menu-header {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, .025);
+}
+
+:host #products-menu .products-menu-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding-block: 14px 16px;
+}
+
+:host #products-menu .product-menu-item {
+  min-height: 72px;
+  border: 1px solid transparent;
+  background: rgba(255, 255, 255, .018);
+}
+
+:host #products-menu .product-menu-item:hover {
+  border-color: rgba(var(--brand-teal-rgb), .28);
+  background: rgba(var(--brand-teal-rgb), .075);
+  transform: translateY(-1px);
+}
+
+:host #products-menu .product-menu-icon {
+  border: 1px solid rgba(var(--brand-teal-rgb), .16);
+  background: rgba(var(--brand-teal-rgb), .1);
+}
+
+:host #products-menu .products-menu-footer {
+  min-height: 62px;
+  background: rgba(255, 255, 255, .022);
+}
+
+:host #products-menu .products-menu-primary {
+  border: 1px solid var(--nav-cta-border);
+  color: var(--nav-cta-color);
+  background: var(--nav-cta-background);
+  transition: background .2s ease, transform .2s ease;
+}
+
+:host #products-menu .products-menu-primary:hover {
+  background: var(--nav-cta-hover-background);
+  transform: translateY(-1px);
+}
+
+:host #products-menu .products-menu-secondary {
+  border: 1px solid rgba(255, 255, 255, .18);
+  color: var(--brand-white);
+  background: transparent;
+  transition: border-color .2s ease, background .2s ease;
+}
+
+:host #products-menu .products-menu-secondary:hover {
+  border-color: var(--brand-accent);
+  background: rgba(var(--brand-teal-rgb), .08);
+}
+
 :host .desktop-dropdown-panel > div > div:first-child {
   border-color: rgba(255, 255, 255, .12);
   background: rgba(255, 255, 255, .035);
