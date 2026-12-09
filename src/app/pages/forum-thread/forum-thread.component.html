@@ -49,7 +49,7 @@
           <div
             class="w-9 h-9 rounded-full flex items-center justify-center text-white text-sm font-bold flex-shrink-0"
             [style.background-color]="detail.thread.categoryColor || '#2e6276'"
-          >{{ detail.thread.authorName?.charAt(0)?.toUpperCase() || '?' }}</div>
+          >{{ detail.thread.authorName.charAt(0).toUpperCase() || '?' }}</div>
           <div>
             <p class="text-sm font-semibold text-[#272725]">{{ detail.thread.authorName }}</p>
             <p class="text-xs text-gray-400">{{ formatDate(detail.thread.createdAt) }}</p>
@@ -125,7 +125,7 @@
               <div
                 class="w-8 h-8 rounded-full flex items-center justify-center text-white text-sm font-bold flex-shrink-0"
                 [style.background-color]="detail.thread.categoryColor || '#2e6276'"
-              >{{ comment.authorName?.charAt(0)?.toUpperCase() || '?' }}</div>
+              >{{ comment.authorName.charAt(0).toUpperCase() || '?' }}</div>
               <div class="flex-1">
                 <div class="flex items-center justify-between mb-2">
                   <div class="flex items-center gap-2">
@@ -193,7 +193,7 @@
                     <div
                       class="w-7 h-7 rounded-full flex items-center justify-center text-white text-xs font-bold flex-shrink-0"
                       [style.background-color]="detail.thread.categoryColor || '#2e6276'"
-                    >{{ reply.authorName?.charAt(0)?.toUpperCase() || '?' }}</div>
+                    >{{ reply.authorName.charAt(0).toUpperCase() || '?' }}</div>
                     <div class="flex-1">
                       <div class="flex items-center gap-2 mb-1">
                         <span class="text-xs font-semibold text-[#272725]">{{ reply.authorName }}</span>

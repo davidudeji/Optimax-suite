@@ -1,6 +1,7 @@
 import { Component, HostListener, Input } from '@angular/core';
 import { NavigationEnd, Router } from '@angular/router';
 import { filter } from 'rxjs';
+import { ThemePreference, ThemeService } from '../theme.service';
 
 type DropdownName = 'products' | 'industries' | 'cloud';
 
@@ -145,10 +146,42 @@ export class NavigationComponent {
     },
   ];
 
-  constructor(router: Router) {
+  readonly themePreferences: ThemePreference[] = ['light', 'system', 'dark'];
+
+  constructor(
+    router: Router,
+    public readonly themeService: ThemeService
+  ) {
     router.events
       .pipe(filter((event): event is NavigationEnd => event instanceof NavigationEnd))
       .subscribe(() => this.closeMenus());
+  }
+
+  setThemePreference(preference: ThemePreference): void {
+    this.themeService.setPreference(preference);
+  }
+
+  onThemeKeydown(event: KeyboardEvent, preference: ThemePreference): void {
+    if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', ' '].includes(event.key)) {
+      return;
+    }
+
+    event.preventDefault();
+    const index = this.themePreferences.indexOf(preference);
+    if (event.key === ' ') {
+      this.setThemePreference(preference);
+      return;
+    }
+
+    const direction = event.key === 'ArrowLeft' || event.key === 'ArrowUp' ? -1 : 1;
+    const nextIndex = (index + direction + this.themePreferences.length) % this.themePreferences.length;
+    const nextPreference = this.themePreferences[nextIndex];
+    this.setThemePreference(nextPreference);
+
+    const control = event.currentTarget as HTMLElement;
+    const radiogroup = control.closest('[role="radiogroup"]');
+    const buttons = radiogroup?.querySelectorAll<HTMLButtonElement>('[role="radio"]');
+    buttons?.[nextIndex]?.focus();
   }
 
   @HostListener('window:scroll')

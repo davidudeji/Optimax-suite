@@ -6,6 +6,24 @@
   <title>Optimax ERP | One platform for your business</title>
   <base href="/" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#08091F" />
+  <script>
+    (function () {
+      var preference = 'system';
+      try {
+        var stored = localStorage.getItem('theme');
+        if (stored === 'light' || stored === 'dark') preference = stored;
+      } catch (error) {}
+
+      var resolved = preference === 'system'
+        ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+        : preference;
+      var root = document.documentElement;
+      root.setAttribute('data-theme', resolved);
+      root.setAttribute('data-theme-preference', preference);
+    })();
+  </script>
   <link rel="canonical" href="https://optimaxsuites.com/" />
   <!-- Tawk.to public widget IDs from the Tawk.to dashboard. -->
   <meta name="tawk-property-id" content="65a7cdc10ff6374032c16024" />

@@ -7,8 +7,8 @@ module.exports = {
         sans: ['IBM Plex Sans', 'Segoe UI', 'sans-serif'],
       },
       colors: {
-        customBlue: '#232F72',
-        customGreen: '#36ADA3',
+        customBlue: '#08091F',
+        customGreen: '#03C3B7',
         customBlueHover: '#2F578A',
         customGreenHover: '#2F578A',
       },

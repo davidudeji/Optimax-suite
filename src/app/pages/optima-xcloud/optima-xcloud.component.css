@@ -15,6 +15,54 @@
   background: var(--brand-white);
 }
 
+:host-context([data-theme="dark"]) .cloud-page {
+  --cloud-blue: var(--accent);
+  --cloud-blue-deep: var(--text);
+  --cloud-green: var(--accent);
+  --cloud-text: var(--text);
+  --cloud-muted: var(--muted);
+  --cloud-line: var(--divider);
+  --cloud-surface: var(--surface);
+  background: var(--bg);
+}
+
+:host-context([data-theme="dark"]) .cloud-subnav,
+:host-context([data-theme="dark"]) .cloud-card,
+:host-context([data-theme="dark"]) .workload-item,
+:host-context([data-theme="dark"]) .preview-panels article,
+:host-context([data-theme="dark"]) .integration-symbol,
+:host-context([data-theme="dark"]) .detail-card,
+:host-context([data-theme="dark"]) .migration-phase,
+:host-context([data-theme="dark"]) .resource-card,
+:host-context([data-theme="dark"]) .pricing-panel,
+:host-context([data-theme="dark"]) .faq-item {
+  background: var(--surface);
+}
+
+:host-context([data-theme="dark"]) .cloud-tint-section,
+:host-context([data-theme="dark"]) .cloud-cta {
+  background: var(--bg);
+}
+
+:host-context([data-theme="dark"]) .cloud-subnav a,
+:host-context([data-theme="dark"]) .subnav-label,
+:host-context([data-theme="dark"]) .cloud-lead,
+:host-context([data-theme="dark"]) .cloud-section-heading > p {
+  color: var(--muted);
+}
+
+:host-context([data-theme="dark"]) .cloud-subnav a:hover,
+:host-context([data-theme="dark"]) .cloud-subnav a.active,
+:host-context([data-theme="dark"]) .cloud-card a,
+:host-context([data-theme="dark"]) .cloud-text-link,
+:host-context([data-theme="dark"]) .cloud-section-kicker {
+  color: var(--accent);
+}
+
+:host-context([data-theme="dark"]) .workload-item:hover {
+  background: var(--raised);
+}
+
 .cloud-page *,
 .cloud-page *::before,
 .cloud-page *::after {

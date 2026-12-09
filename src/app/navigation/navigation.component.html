@@ -339,6 +339,27 @@
 
     <!-- Right: Register + Mobile Toggle -->
     <div class="flex items-center gap-3">
+      <div
+        class="theme-toggle hidden xl:flex"
+        role="radiogroup"
+        aria-label="Color theme"
+      >
+        <button
+          *ngFor="let preference of themePreferences"
+          type="button"
+          role="radio"
+          [attr.aria-checked]="themeService.preference() === preference"
+          [attr.tabindex]="themeService.preference() === preference ? 0 : -1"
+          [attr.aria-label]="preference === 'system' ? 'Match system theme' : preference + ' theme'"
+          [attr.data-pref]="preference"
+          (click)="setThemePreference(preference)"
+          (keydown)="onThemeKeydown($event, preference)"
+        >
+          <span aria-hidden="true">
+            {{ preference === 'light' ? '☀' : preference === 'system' ? '◐' : '☾' }}
+          </span>
+        </button>
+      </div>
       <a
         routerLink="/contact"
         class="nav-demo-btn hidden xl:inline-flex items-center"
@@ -397,6 +418,28 @@
     "
   >
     <div class="pt-4 pb-6 space-y-1 border-t border-white/10 mt-3">
+      <div
+        class="theme-toggle mobile-theme-toggle mb-2"
+        role="radiogroup"
+        aria-label="Color theme"
+      >
+        <button
+          *ngFor="let preference of themePreferences"
+          type="button"
+          role="radio"
+          [attr.aria-checked]="themeService.preference() === preference"
+          [attr.tabindex]="themeService.preference() === preference ? 0 : -1"
+          [attr.aria-label]="preference === 'system' ? 'Match system theme' : preference + ' theme'"
+          [attr.data-pref]="preference"
+          (click)="setThemePreference(preference)"
+          (keydown)="onThemeKeydown($event, preference)"
+        >
+          <span aria-hidden="true">
+            {{ preference === 'light' ? '☀' : preference === 'system' ? '◐' : '☾' }}
+          </span>
+          <span>{{ preference === 'system' ? 'System' : (preference | titlecase) }}</span>
+        </button>
+      </div>
       <!-- Mobile Products Accordion -->
       <div>
         <button
