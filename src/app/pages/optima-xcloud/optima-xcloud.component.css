@@ -39,6 +39,37 @@
   background: var(--surface);
 }
 
+:host-context([data-theme="dark"]) .platform-flow,
+:host-context([data-theme="dark"]) .architecture-layer,
+:host-context([data-theme="dark"]) .integration-card,
+:host-context([data-theme="dark"]) .architecture-principles,
+:host-context([data-theme="dark"]) .requirements-panel,
+:host-context([data-theme="dark"]) .migration-sequence,
+:host-context([data-theme="dark"]) .pricing-card,
+:host-context([data-theme="dark"]) .cloud-button-outline,
+:host-context([data-theme="dark"]) .pricing-disclaimer {
+  background: var(--surface);
+}
+
+:host-context([data-theme="dark"]) .platform-flow span,
+:host-context([data-theme="dark"]) .architecture-layer span,
+:host-context([data-theme="dark"]) .availability-note,
+:host-context([data-theme="dark"]) .solution-mark,
+:host-context([data-theme="dark"]) .resource-card {
+  color: var(--muted);
+  background: var(--raised);
+}
+
+:host-context([data-theme="dark"]) .detail-card li,
+:host-context([data-theme="dark"]) .migration-list li,
+:host-context([data-theme="dark"]) .pricing-card li,
+:host-context([data-theme="dark"]) .requirements-panel li,
+:host-context([data-theme="dark"]) .detail-card .detail-note,
+:host-context([data-theme="dark"]) .integration-card .integration-use-case,
+:host-context([data-theme="dark"]) .integration-preview-list > div > span:last-child {
+  color: var(--muted) !important;
+}
+
 :host-context([data-theme="dark"]) .cloud-tint-section,
 :host-context([data-theme="dark"]) .cloud-cta {
   background: var(--bg);
