@@ -167,7 +167,7 @@
 :host-context(.home-page) .partners-section {
   padding: 22px 0 20px;
   border-block: 1px solid rgba(255, 255, 255, 0.07);
-  background: rgba(5, 8, 13, 0.82);
+  background: #07071D;
   backdrop-filter: blur(12px);
 }
 

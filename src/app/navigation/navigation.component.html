@@ -50,7 +50,7 @@
 
         <div
           id="products-menu"
-          class="absolute top-full left-1/2 -translate-x-1/2 pt-3 desktop-dropdown-panel transition-all duration-300 origin-top"
+          class="desktop-dropdown-panel transition-all duration-300 origin-top"
           [ngClass]="
             activeDropdown === 'products'
               ? 'opacity-100 scale-y-100 translate-y-0 pointer-events-auto'
@@ -60,10 +60,10 @@
           [attr.inert]="activeDropdown === 'products' ? null : ''"
         >
           <div
-            class="bg-white rounded-2xl shadow-2xl shadow-black/20 border border-gray-100 overflow-hidden"
+            class="desktop-dropdown-surface overflow-hidden"
           >
 
-            <div class="px-6 py-4 border-b border-gray-100 bg-gray-50/50">
+            <div             class="desktop-dropdown-content px-6 py-4 border-b border-gray-100 bg-gray-50/50">
               <p
                 class="text-xs font-semibold text-gray-400 uppercase tracking-widest"
               >
@@ -71,7 +71,7 @@
               </p>
             </div>
 
-            <div class="p-4 grid grid-cols-3 gap-2">
+            <div class="desktop-dropdown-content p-4 grid grid-cols-3 gap-2">
               <ng-container *ngFor="let product of products">
                 <a
                  [href]="product.path || '#'"
@@ -165,17 +165,17 @@
         </button>
         <div
           id="optima-xcloud-menu"
-          class="absolute top-full left-1/2 -translate-x-1/2 pt-3 desktop-dropdown-panel transition-all duration-200 origin-top"
+          class="desktop-dropdown-panel transition-all duration-200 origin-top"
           [ngClass]="activeDropdown === 'cloud' ? 'opacity-100 scale-y-100 translate-y-0 pointer-events-auto' : 'opacity-0 scale-y-95 -translate-y-2 pointer-events-none'"
           [attr.aria-hidden]="activeDropdown !== 'cloud'"
           [attr.inert]="activeDropdown === 'cloud' ? null : ''"
         >
-          <div class="bg-white rounded-xl shadow-2xl shadow-black/20 border border-gray-100 overflow-hidden">
-            <div class="px-5 py-4 border-b border-gray-100 bg-gray-50/70">
+          <div class="desktop-dropdown-surface overflow-hidden">
+            <div class="desktop-dropdown-content px-5 py-4 border-b border-gray-100 bg-gray-50/70">
               <p class="text-[10px] font-extrabold text-[#2e6276] uppercase tracking-[.16em]">OPTIMAXCLOUD</p>
               <p class="mt-1 text-sm text-gray-600">Cloud infrastructure and application operations.</p>
             </div>
-            <div class="grid grid-cols-2 gap-1 p-3">
+            <div class="desktop-dropdown-content grid grid-cols-2 gap-1 p-3">
               <a
                 *ngFor="let cloudPage of cloudPages"
                 [routerLink]="cloudPage.path"
@@ -192,7 +192,7 @@
                 <span class="flex-1">{{ cloudPage.name }}</span>
               </a>
             </div>
-            <div class="flex items-center justify-between gap-3 border-t border-gray-100 px-5 py-3">
+            <div class="desktop-dropdown-content flex items-center justify-between gap-3 border-t border-gray-100 px-5 py-3">
               <a routerLink="/optima-xcloud/" (click)="closeMenus()" class="text-sm font-bold text-[#2e6276]">Explore OptimaXCloud</a>
               <a routerLink="/contact" (click)="closeMenus()" class="rounded-md bg-[#2e6276] px-3 py-2 text-xs font-bold text-white hover:bg-[#1f4251]">Request a Consultation</a>
             </div>
@@ -246,7 +246,7 @@
         <!-- Industries Dropdown -->
         <div
           id="industries-menu"
-          class="absolute top-full left-1/2 -translate-x-1/2 pt-3 desktop-dropdown-panel transition-all duration-300 origin-top"
+          class="desktop-dropdown-panel transition-all duration-300 origin-top"
           [ngClass]="
             activeDropdown === 'industries'
               ? 'opacity-100 scale-y-100 translate-y-0 pointer-events-auto'
@@ -256,16 +256,16 @@
           [attr.inert]="activeDropdown === 'industries' ? null : ''"
         >
           <div
-            class="bg-white rounded-2xl shadow-2xl shadow-black/20 border border-gray-100 overflow-hidden"
+            class="desktop-dropdown-surface overflow-hidden"
           >
-            <div class="px-6 py-4 border-b border-gray-100 bg-gray-50/50">
+            <div class="desktop-dropdown-content px-6 py-4 border-b border-gray-100 bg-gray-50/50">
               <p
                 class="text-xs font-semibold text-gray-400 uppercase tracking-widest"
               >
                 Industries We Serve
               </p>
             </div>
-            <div class="p-4 grid grid-cols-2 gap-1">
+            <div class="desktop-dropdown-content p-4 grid grid-cols-2 gap-1">
               <a
                 *ngFor="let industry of industries"
                 [routerLink]="['/industries', industry.slug]"

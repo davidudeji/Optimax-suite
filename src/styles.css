@@ -47,7 +47,7 @@
   --brand-accent: var(--accent);
   --brand-green: var(--color-brand-accent);
   --brand-green-hover: var(--brand-sea);
-  --brand-hero: var(--brand-blue);
+  --brand-hero: #07071D;
   --brand-surface: var(--bg);
   --brand-surface-nav: var(--brand-blue-deep);
   --brand-surface-hover: #E5F4F3;
@@ -87,7 +87,7 @@
   --public-section-space: var(--section-space);
   --public-section-space-compact: clamp(3rem, 6vw, 5rem);
   --public-hero-min-height: var(--site-hero-height);
-  --public-dark-background: #080b10;
+  --public-dark-background: #07071D;
   --public-dark-surface: #0e131a;
   --public-dark-raised: #151c25;
   --public-dark-text: #f3f6fa;
@@ -2042,6 +2042,35 @@ button[class*="bg-[#2EB270]"]:hover {
 
 :where(app-blogpage) .site-hero.border-b {
   border-color: rgba(255, 255, 255, .12);
+}
+
+/* Unified navy for every public-page hero and introductory banner. */
+:where(
+  app-accountingpage,
+  app-crmpage,
+  app-expensepage,
+  app-hrpage,
+  app-pospage,
+  app-procurementpage,
+  app-module-detail,
+  app-optima-xcloud,
+  app-pricing,
+  app-industrypage,
+  app-contactpage,
+  app-blogpage,
+  app-blog-post,
+  app-forum-home,
+  app-forum-category,
+  app-forum-thread,
+  app-forum-verify,
+  app-forum-new-thread
+) .site-hero,
+:where(app-pricing) .page-header,
+:where(app-optima-xcloud) .cloud-hero,
+:where(app-module-detail) .product-hero,
+:where(app-forum-home) .site-hero {
+  background: #07071D !important;
+  background-image: none !important;
 }
 
 :where(

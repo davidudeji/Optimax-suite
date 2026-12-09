@@ -587,7 +587,7 @@
 }
 
 .home-page {
-  --home-background: var(--public-dark-background);
+  --home-background: #07071D;
   --home-surface: var(--public-dark-surface);
   --home-raised: var(--public-dark-raised);
   --home-border: rgba(214, 225, 238, .14);
@@ -618,7 +618,7 @@
   padding-top: calc(var(--header-height) + 56px);
   padding-bottom: 72px;
   background:
-    linear-gradient(105deg, rgba(5, 8, 13, .94) 0%, rgba(5, 8, 13, .79) 52%, rgba(5, 8, 13, .48) 100%),
+    linear-gradient(105deg, rgba(7, 7, 29, .94) 0%, rgba(7, 7, 29, .79) 52%, rgba(7, 7, 29, .48) 100%),
     url("/assets/images/london-city-hero.webp") center 44% / cover no-repeat;
 }
 
@@ -724,7 +724,7 @@
 
 .home-page .landing-platform-section {
   overflow: hidden;
-  background: #0a0e14;
+  background: #07071D;
 }
 
 .home-page .ecosystem-section {
@@ -816,7 +816,7 @@
 }
 
 .home-page .landing-industries-section {
-  background: #0a0e14;
+  background: #07071D;
 }
 
 .home-page .industries-section {

@@ -1,5 +1,14 @@
 :host .desktop-dropdown-panel {
-  width: min(620px, calc(100vw - 2rem));
+  position: fixed !important;
+  z-index: 60;
+  top: var(--header-height);
+  left: 0;
+  width: 100vw;
+  max-height: calc(100dvh - var(--header-height));
+  padding-top: 0;
+  overflow-y: auto;
+  transform-origin: top center;
+  scrollbar-width: thin;
 }
 
 :host .site-navigation {
@@ -128,14 +137,32 @@
 }
 
 :host .desktop-dropdown-panel > div {
-  border-color: rgba(255, 255, 255, .12);
-  color: var(--brand-white);
-  background: #10132b;
+  width: 100%;
+  border: 0;
+  border-top: 1px solid var(--on-navy-accent);
+  border-bottom: 1px solid rgba(255, 255, 255, .16);
+  border-radius: 0 0 16px 16px;
+  color: var(--on-navy);
+  background: #07071D;
+  box-shadow: 0 22px 40px rgba(0, 0, 0, .32);
+}
+
+:host .desktop-dropdown-content {
+  width: min(var(--public-content-width-wide), calc(100vw - 2 * var(--page-gutter)));
+  margin-inline: auto;
 }
 
 :host .desktop-dropdown-panel > div > div:first-child {
-  border-color: rgba(255, 255, 255, .1);
-  background: rgba(255, 255, 255, .05);
+  border-color: rgba(255, 255, 255, .12);
+  background: rgba(255, 255, 255, .035);
+}
+
+:host .desktop-dropdown-panel > div > div:nth-child(2) {
+  border-color: rgba(255, 255, 255, .12);
+}
+
+:host .desktop-dropdown-panel > div > div.border-t {
+  border-color: rgba(255, 255, 255, .12);
 }
 
 :host .desktop-dropdown-panel > div > div:first-child p:first-child,
@@ -161,7 +188,18 @@
 
 :host .desktop-dropdown-panel a.group:hover {
   color: var(--brand-white);
-  background: rgba(255, 255, 255, .08);
+  background: rgba(255, 255, 255, .07);
+}
+
+:host .desktop-dropdown-panel a.group {
+  min-height: 100%;
+  border: 1px solid transparent;
+  border-radius: 10px;
+}
+
+:host .desktop-dropdown-panel a.group:hover,
+:host .desktop-dropdown-panel a.group:focus-visible {
+  border-color: rgba(3, 195, 183, .28);
 }
 
 :host .desktop-dropdown-panel a.router-link-active {
