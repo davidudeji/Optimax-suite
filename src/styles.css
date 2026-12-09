@@ -261,6 +261,7 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
@@ -269,6 +270,13 @@ body {
   font-family: var(--font-family-base);
   font-size: var(--type-body);
   line-height: var(--leading-body);
+  overflow-x: clip;
+}
+
+@media (max-width: 640px) {
+  :root {
+    --header-height: 68px;
+  }
 }
 
 html,
@@ -1091,4 +1099,16 @@ textarea[class*="border-"] {
 .ng-dropdown-panel .ng-dropdown-panel-items .ng-option.ng-option-marked {
   background-color: var(--surface);
   color: var(--accent);
+}
+
+/* Keep vendor Tawk floating orange bubble hidden; replaced by branded OptimaX chat launcher */
+body:not(.tawk-chat-open) .widget-visible {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  visibility: hidden !important;
+}
+
+body.tawk-chat-open .widget-visible iframe[title*="chat widget" i] {
+  border-radius: 16px !important;
+  box-shadow: 0 24px 64px rgb(1 30 52 / 0.45), 0 0 0 1px rgb(68 237 196 / 0.28) !important;
 }

@@ -114,4 +114,37 @@ describe('TawkService', () => {
     expect(addTags).toHaveBeenCalledOnceWith(['human-request']);
     expect(addEvent).toHaveBeenCalledOnceWith('human-agent-requested');
   });
+
+  it('hides the vendor bubble on load and controls open/close state from the OptimaX launcher', async () => {
+    setMetaContent('tawk-property-id', 'property-id');
+    setMetaContent('tawk-widget-id', 'widget-id');
+    const hideWidget = jasmine.createSpy('hideWidget');
+    const showWidget = jasmine.createSpy('showWidget');
+    const maximize = jasmine.createSpy('maximize');
+    const minimize = jasmine.createSpy('minimize');
+    window.Tawk_API = { hideWidget, showWidget, maximize, minimize };
+    service.initialize();
+
+    await router.navigateByUrl('/pricing');
+    expect(service.launcherVisible()).toBeTrue();
+
+    window.Tawk_API.onLoad?.();
+    expect(hideWidget).toHaveBeenCalled();
+    expect(service.chatOpen()).toBeFalse();
+
+    window.Tawk_API.onUnreadCountChanged?.(2);
+    expect(service.unreadCount()).toBe(2);
+
+    service.openChat();
+    expect(showWidget).toHaveBeenCalled();
+    expect(maximize).toHaveBeenCalled();
+    expect(service.chatOpen()).toBeTrue();
+    expect(service.unreadCount()).toBe(0);
+    expect(document.body.classList.contains('tawk-chat-open')).toBeTrue();
+
+    window.Tawk_API.onChatMinimized?.();
+    expect(service.chatOpen()).toBeFalse();
+    expect(document.body.classList.contains('tawk-chat-open')).toBeFalse();
+    expect(hideWidget.calls.count()).toBeGreaterThanOrEqual(2);
+  });
 });

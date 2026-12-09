@@ -1,5 +1,5 @@
 import { DOCUMENT } from '@angular/common';
-import { Inject, Injectable } from '@angular/core';
+import { Inject, Injectable, signal } from '@angular/core';
 import { NavigationEnd, Router } from '@angular/router';
 import { filter } from 'rxjs';
 
@@ -7,12 +7,30 @@ const TAWK_SCRIPT_ID = 'tawk-messenger-script';
 const HUMAN_REQUEST_PATTERN =
   /\b(?:speak|talk|chat|connect)\b.{0,40}\b(?:human|person|staff|representative|agent)\b|\b(?:human|person|staff|representative|agent)\b.{0,30}\b(?:please|available|join|help|support)\b/i;
 
-interface TawkApi {
+export interface TawkApi {
   addEvent?: (eventName: string) => void;
   addTags?: (tags: string[]) => void;
+  customStyle?: {
+    visibility?: {
+      desktop?: { position?: string; xOffset?: number; yOffset?: number };
+      mobile?: { position?: string; xOffset?: number; yOffset?: number };
+    };
+    zIndex?: number;
+  };
   hideWidget?: () => void;
+  maximize?: () => void;
+  minimize?: () => void;
+  onBeforeLoad?: () => void;
+  onChatEnded?: () => void;
+  onChatHidden?: () => void;
+  onChatMaximized?: () => void;
   onChatMessageVisitor?: (message: string) => void;
+  onChatMinimized?: () => void;
+  onLoad?: () => void;
+  onStatusChange?: (status: string) => void;
+  onUnreadCountChanged?: (unreadCount: number) => void;
   showWidget?: () => void;
+  toggle?: () => void;
 }
 
 declare global {
@@ -26,9 +44,17 @@ declare global {
   providedIn: 'root',
 })
 export class TawkService {
+  readonly launcherVisible = signal(false);
+  readonly chatOpen = signal(false);
+  readonly widgetReady = signal(false);
+  readonly unreadCount = signal(0);
+  readonly agentStatus = signal<'online' | 'away' | 'offline'>('online');
+
   private initialized = false;
   private humanRequestMarked = false;
   private scriptLoadFailed = false;
+  private pendingOpen = false;
+  private isPublic = false;
 
   constructor(
     @Inject(DOCUMENT) private readonly document: Document,
@@ -46,19 +72,65 @@ export class TawkService {
       .subscribe((event) => this.syncRoute(event.urlAfterRedirects));
   }
 
+  toggleChat(): void {
+    if (this.chatOpen()) {
+      this.closeChat();
+      return;
+    }
+    this.openChat();
+  }
+
+  openChat(): void {
+    const view = this.document.defaultView;
+    const api = view?.Tawk_API;
+
+    if (this.scriptLoadFailed || (!this.document.getElementById(TAWK_SCRIPT_ID) && !api?.maximize)) {
+      void this.router.navigateByUrl('/contact');
+      return;
+    }
+
+    if (!this.widgetReady() || !api?.maximize) {
+      this.pendingOpen = true;
+      return;
+    }
+
+    this.pendingOpen = false;
+    this.syncBodyChatState(true);
+    api.showWidget?.();
+    api.maximize();
+    this.unreadCount.set(0);
+  }
+
+  closeChat(): void {
+    this.pendingOpen = false;
+    this.syncBodyChatState(false);
+    const api = this.document.defaultView?.Tawk_API;
+    api?.minimize?.();
+    api?.hideWidget?.();
+  }
+
   private syncRoute(url: string): void {
-    if (!this.isPublicRoute(url)) {
+    this.isPublic = this.isPublicRoute(url);
+    if (!this.isPublic) {
+      this.launcherVisible.set(false);
+      this.pendingOpen = false;
+      this.syncBodyChatState(false);
       this.document.defaultView?.Tawk_API?.hideWidget?.();
       return;
     }
 
     const config = this.readConfiguration();
     if (!config) {
+      this.launcherVisible.set(false);
       return;
     }
 
+    this.launcherVisible.set(true);
+
     if (this.document.getElementById(TAWK_SCRIPT_ID)) {
-      this.document.defaultView?.Tawk_API?.showWidget?.();
+      if (this.chatOpen()) {
+        this.document.defaultView?.Tawk_API?.showWidget?.();
+      }
       return;
     }
 
@@ -94,6 +166,58 @@ export class TawkService {
 
     view.Tawk_API = view.Tawk_API || {};
     view.Tawk_LoadStart = new Date();
+    view.Tawk_API.customStyle = {
+      visibility: {
+        desktop: { position: 'br', xOffset: 24, yOffset: 24 },
+        mobile: { position: 'br', xOffset: 16, yOffset: 16 },
+      },
+      zIndex: 45,
+    };
+
+    const existingOnLoad = view.Tawk_API.onLoad;
+    view.Tawk_API.onBeforeLoad = () => {
+      view.Tawk_API?.hideWidget?.();
+    };
+    view.Tawk_API.onLoad = () => {
+      existingOnLoad?.();
+      this.widgetReady.set(true);
+      if (!this.isPublic) {
+        this.syncBodyChatState(false);
+        view.Tawk_API?.hideWidget?.();
+        return;
+      }
+      if (this.pendingOpen) {
+        this.openChat();
+      } else {
+        this.syncBodyChatState(false);
+        view.Tawk_API?.hideWidget?.();
+      }
+    };
+    view.Tawk_API.onChatMaximized = () => {
+      this.syncBodyChatState(true);
+      this.unreadCount.set(0);
+    };
+    view.Tawk_API.onChatMinimized = () => {
+      this.syncBodyChatState(false);
+      view.Tawk_API?.hideWidget?.();
+    };
+    view.Tawk_API.onChatHidden = () => {
+      this.syncBodyChatState(false);
+    };
+    view.Tawk_API.onChatEnded = () => {
+      if (!this.chatOpen()) {
+        view.Tawk_API?.hideWidget?.();
+      }
+    };
+    view.Tawk_API.onUnreadCountChanged = (unreadCount: number) => {
+      const normalized = Math.max(0, Number(unreadCount) || 0);
+      this.unreadCount.set(normalized);
+    };
+    view.Tawk_API.onStatusChange = (status: string) => {
+      if (status === 'online' || status === 'away' || status === 'offline') {
+        this.agentStatus.set(status);
+      }
+    };
     view.Tawk_API.onChatMessageVisitor = (message: string) => {
       if (HUMAN_REQUEST_PATTERN.test(message)) {
         this.markHumanRequest(view.Tawk_API);
@@ -108,10 +232,21 @@ export class TawkService {
     script.src = `https://embed.tawk.to/${encodeURIComponent(propertyId)}/${encodeURIComponent(widgetId)}`;
     script.onerror = () => {
       this.scriptLoadFailed = true;
+      this.widgetReady.set(false);
+      const shouldRedirect = this.pendingOpen;
+      this.pendingOpen = false;
       console.error('Tawk.to chat failed to load. Check network access and widget configuration.');
       script.remove();
+      if (shouldRedirect) {
+        void this.router.navigateByUrl('/contact');
+      }
     };
     this.document.head.appendChild(script);
+  }
+
+  private syncBodyChatState(isOpen: boolean): void {
+    this.chatOpen.set(isOpen);
+    this.document.body?.classList.toggle('tawk-chat-open', isOpen);
   }
 
   private markHumanRequest(api: TawkApi | undefined): void {

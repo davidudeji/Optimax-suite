@@ -3,11 +3,13 @@
   class="site-navigation band-navy fixed top-0 left-0 right-0 z-50 transition-all duration-300 px-6 md:px-12"
 >
   <div class="nav-shell max-w-8xl mx-auto flex items-center justify-between gap-4">
-    <a routerLink="/" class="nav-brand flex items-center gap-2 shrink-0" aria-label="OptimaX home">
+    <a routerLink="/" class="nav-brand flex items-center shrink-0" aria-label="OptimaX home">
       <img
-        src="/assets/images/logo.png"
-        alt="OptimaX Logo"
-        class="h-12 w-auto no-dim"
+        src="/assets/images/optimax-mark.png"
+        alt="OptimaX"
+        width="44"
+        height="44"
+        class="brand-mark-img no-dim"
       />
     </a>
 
@@ -448,7 +450,7 @@
           [attr.aria-hidden]="mobileAccordion !== 'products'"
           [attr.inert]="mobileAccordion === 'products' ? null : ''"
           class="overflow-hidden transition-all duration-300"
-          [ngClass]="mobileAccordion === 'products' ? 'max-h-[460px]' : 'max-h-0'"
+          [ngClass]="mobileAccordion === 'products' ? 'max-h-[760px]' : 'max-h-0'"
         >
           <div class="pl-4 pr-2 py-2 space-y-1">
             <a
@@ -531,7 +533,7 @@
           [attr.aria-hidden]="mobileAccordion !== 'industries'"
           [attr.inert]="mobileAccordion === 'industries' ? null : ''"
           class="overflow-hidden transition-all duration-300"
-          [ngClass]="mobileAccordion === 'industries' ? 'max-h-[420px] overflow-y-auto' : 'max-h-0'"
+          [ngClass]="mobileAccordion === 'industries' ? 'max-h-[680px] overflow-y-auto' : 'max-h-0'"
         >
           <div class="pl-4 pr-2 py-2 space-y-1">
             <a

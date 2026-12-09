@@ -14,6 +14,7 @@ import { RouterModule } from '@angular/router';
 
 // Navigation
 import { NavigationComponent } from './navigation/navigation.component';
+import { TawkLauncherComponent } from './components/tawk-launcher/tawk-launcher.component';
 
 // Home page + sections
 import { HomeComponent } from './pages/home.component';
@@ -121,6 +122,7 @@ import { SiteFooterComponent } from './footer/site-footer.component';
     ContactmapComponent,
     ReactiveFormsModule,
     NgSelectModule,
+    TawkLauncherComponent,
     HttpClientModule,
     RecaptchaModule,
     RecaptchaV3Module,
