@@ -352,8 +352,8 @@ main li a:not(.btn):not(.button):hover,
   opacity: 0.88;
 }
 
-/* Dark mode photo adjustment without affecting navy band logos */
-:root[data-theme="dark"] main img:not(.no-dim) {
+/* Dark mode photo adjustment without affecting navy band or partner logos */
+:where(:root[data-theme="dark"]) main img:not(.no-dim):not(.partner-logo) {
   filter: brightness(0.94);
 }
 
@@ -431,25 +431,25 @@ h6 {
   line-height: var(--leading-heading);
 }
 
-app-root h1 {
-  font-size: clamp(2.25rem, 4vw, 3rem) !important;
-  font-weight: 600 !important;
-  line-height: 1.1 !important;
-  letter-spacing: -0.04em !important;
+:where(app-root main h1) {
+  font-size: clamp(2.25rem, 4vw, 3rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
 }
 
-app-root h2 {
-  font-size: clamp(1.75rem, 2.5vw, 2.25rem) !important;
-  font-weight: 700 !important;
-  line-height: 1.2 !important;
-  letter-spacing: -0.035em !important;
+:where(app-root main h2) {
+  font-size: clamp(1.75rem, 2.5vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.035em;
 }
 
-app-root h3 {
-  font-size: clamp(1.125rem, 1.5vw, 1.375rem) !important;
-  font-weight: 700 !important;
-  line-height: 1.25 !important;
-  letter-spacing: -0.02em !important;
+:where(app-root main h3) {
+  font-size: clamp(1.125rem, 1.5vw, 1.375rem);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
 }
 
 .type-display {

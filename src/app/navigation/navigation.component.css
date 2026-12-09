@@ -427,6 +427,13 @@
   max-height: calc(100dvh - var(--header-height));
   overflow-y: auto;
   overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgb(68 237 196 / 0.35) transparent;
+}
+
+:host .mobile-sub-link {
+  padding-top: 0.45rem !important;
+  padding-bottom: 0.45rem !important;
 }
 
 :host .mobile-nav-link,
