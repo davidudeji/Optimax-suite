@@ -1073,6 +1073,15 @@ textarea[class*="border-"] {
   max-width: var(--public-content-width-reading);
 }
 
+.site-content-container {
+  width: min(
+    var(--public-content-width),
+    calc(100% - var(--public-page-gutter) - var(--public-page-gutter))
+  );
+  margin-inline: auto;
+  box-sizing: border-box;
+}
+
 /* ng-select theme support (light, dark & CSS fallback) */
 .ng-select .ng-select-container,
 .ng-select.ng-select-opened > .ng-select-container {
